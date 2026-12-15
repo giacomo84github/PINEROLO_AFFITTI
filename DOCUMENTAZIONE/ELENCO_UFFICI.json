@@ -1,0 +1,1411 @@
+{
+  "schema_versione": "1.0",
+  "generato_il": "2026-12-15",
+  "ambito": "Comune di Pinerolo (TO) – locazioni abitative, cedolare secca, contratti 4+4/3+2/4+2/5+2/6+2",
+  "avvertenze": [
+    "Gli orari delle associazioni non sono pubblicati nelle fonti ufficiali: verificarli telefonicamente prima della visita.",
+    "Coordinate: © OpenStreetMap contributors, ODbL 1.0 – l'attribuzione è obbligatoria nell'app. Il campo 'precisione' indica edificio/civico, civico_approssimato o via.",
+    "Ogni associazione firmataria può assistere alla stipula e rilasciare l'attestazione; per l'attestazione bilaterale servono un'associazione 'proprietari' e una 'inquilini' (Q-02).",
+    "Formato orari: chiavi lun..ven, intervalli HH:MM-HH:MM in ora locale Europe/Rome; null = non disponibile."
+  ],
+  "uffici": [
+    {
+      "id": "COM-MUNICIPIO",
+      "tipo": "ente_pubblico",
+      "nome": "Comune di Pinerolo – Municipio (centralino)",
+      "indirizzo": {
+        "via": "Piazza Vittorio Veneto 1",
+        "cap": "10064",
+        "comune": "Pinerolo",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 0121 361111"
+      ],
+      "email": [],
+      "pec": "protocollo.pinerolo@cert.ruparpiemonte.it",
+      "fax": "+39 0121 361283",
+      "orari": null,
+      "orari_stato": "vedi i singoli uffici",
+      "competenze": [
+        "deposito dell'Accordo territoriale",
+        "sede degli uffici comunali"
+      ],
+      "coordinate": {
+        "lat": 44.8873035,
+        "lon": 7.3323154,
+        "precisione": "edificio",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "COM-TRIBUTI",
+      "tipo": "ente_pubblico",
+      "nome": "Comune di Pinerolo – Ufficio Tributi (IMU, TARI)",
+      "indirizzo": {
+        "via": "Piazza Vittorio Veneto 1 (1° piano, stanza 142)",
+        "cap": "10064",
+        "comune": "Pinerolo",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 0121 361279",
+        "+39 0121 361315",
+        "+39 0121 361321",
+        "+39 0121 361331",
+        "+39 0121 361338",
+        "+39 0121 361401"
+      ],
+      "email": [
+        "tributi@comune.pinerolo.to.it"
+      ],
+      "pec": "protocollo.pinerolo@cert.ruparpiemonte.it",
+      "orari": {
+        "lun": [
+          "10:00-13:00"
+        ],
+        "mar": [],
+        "mer": [
+          "14:30-17:30"
+        ],
+        "gio": [
+          "09:00-12:00"
+        ],
+        "ven": [
+          "09:00-11:30"
+        ]
+      },
+      "orari_stato": "su appuntamento (Carta dei servizi Tributi)",
+      "prenotazione": {
+        "telefono_fasce": {
+          "lun": [
+            "14:00-16:00"
+          ],
+          "mar": [
+            "09:00-12:00",
+            "14:00-16:00"
+          ],
+          "gio": [
+            "14:00-16:00"
+          ]
+        },
+        "online": "https://prenotazioni.comune.pinerolo.to.it/servizi/prenotazioni"
+      },
+      "competenze": [
+        "IMU: dichiarazione sostitutiva per aliquota agevolata contratti concordati",
+        "consegna copia del contratto (Accordo cap. X)",
+        "comunicazione perdita agevolazioni"
+      ],
+      "coordinate": {
+        "lat": 44.8873035,
+        "lon": 7.3323154,
+        "precisione": "edificio",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/amministrazione/ufficio-tributi",
+        "documento": "FONTI/03_comune_pinerolo_uffici/Carta_servizio_tributi.pdf",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "COM-ANAGRAFE",
+      "tipo": "ente_pubblico",
+      "nome": "Comune di Pinerolo – Ufficio Anagrafe e AIRE",
+      "indirizzo": {
+        "via": "Piazza Vittorio Veneto 1",
+        "cap": "10064",
+        "comune": "Pinerolo",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 0121 361218",
+        "+39 0121 361216"
+      ],
+      "email": [
+        "anagrafe@comune.pinerolo.to.it"
+      ],
+      "pec": "protocollo.pinerolo@cert.ruparpiemonte.it",
+      "orari": {
+        "lun": [
+          "09:00-13:00"
+        ],
+        "mar": [
+          "09:00-11:30"
+        ],
+        "mer": [
+          "09:00-11:30",
+          "14:30-17:30"
+        ],
+        "gio": [
+          "09:00-11:30"
+        ],
+        "ven": [
+          "09:00-11:30"
+        ]
+      },
+      "orari_stato": "in vigore da luglio 2025 (Decreto del Sindaco n. 41/2025); lunedì 14:30-16:00 solo carte d'identità su prenotazione",
+      "competenze": [
+        "dichiarazione di residenza del conduttore (entro 20 giorni dal trasferimento; Accordo: entro 30 giorni dalla registrazione)"
+      ],
+      "coordinate": {
+        "lat": 44.8873035,
+        "lon": 7.3323154,
+        "precisione": "edificio",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/amministrazione/ufficio-anagrafe-aire",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "COM-URP",
+      "tipo": "ente_pubblico",
+      "nome": "Comune di Pinerolo – Ufficio Relazioni con il Pubblico (URP)",
+      "indirizzo": {
+        "via": "Piazza Vittorio Veneto 1",
+        "cap": "10064",
+        "comune": "Pinerolo",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 0121 361325",
+        "+39 0121 361352",
+        "+39 0121 361290"
+      ],
+      "email": [
+        "urp@comune.pinerolo.to.it"
+      ],
+      "pec": "protocollo.pinerolo@cert.ruparpiemonte.it",
+      "orari": {
+        "lun": [
+          "09:00-13:00",
+          "14:30-16:00"
+        ],
+        "mar": [
+          "09:00-12:30"
+        ],
+        "mer": [
+          "09:00-12:30",
+          "14:30-17:30"
+        ],
+        "gio": [
+          "09:00-12:30"
+        ],
+        "ven": [
+          "09:00-12:30"
+        ]
+      },
+      "orari_stato": "pubblicati sul sito",
+      "competenze": [
+        "informazioni e modulistica",
+        "prenotazione appuntamenti"
+      ],
+      "coordinate": {
+        "lat": 44.8873035,
+        "lon": 7.3323154,
+        "precisione": "edificio",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/amministrazione/ufficio-relazioni-pubblico-urp",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "COM-PROTOCOLLO",
+      "tipo": "ente_pubblico",
+      "nome": "Comune di Pinerolo – Ufficio Protocollo",
+      "indirizzo": {
+        "via": "Piazza Vittorio Veneto 1",
+        "cap": "10064",
+        "comune": "Pinerolo",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 0121 361314",
+        "+39 0121 361209"
+      ],
+      "email": [
+        "protocollo@comune.pinerolo.to.it"
+      ],
+      "pec": "protocollo.pinerolo@cert.ruparpiemonte.it",
+      "orari": null,
+      "orari_stato": "da verificare",
+      "competenze": [
+        "consegna a mano di istanze e dichiarazioni con ricevuta"
+      ],
+      "coordinate": {
+        "lat": 44.8873035,
+        "lon": 7.3323154,
+        "precisione": "edificio",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/amministrazione/ufficio-protocollo-archivio",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "COM-CASA",
+      "tipo": "ente_pubblico",
+      "nome": "Comune di Pinerolo – Ufficio politiche sociali, abitative e del lavoro (Ufficio Casa)",
+      "indirizzo": {
+        "via": "Via Cesare Battisti 6",
+        "cap": "10064",
+        "comune": "Pinerolo",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 0121 361227",
+        "+39 0121 361229",
+        "+39 0121 361232"
+      ],
+      "email": [
+        "casa@comune.pinerolo.to.it",
+        "pol.sociali@comune.pinerolo.to.it"
+      ],
+      "pec": "protocollo.pinerolo@cert.ruparpiemonte.it",
+      "orari": null,
+      "orari_stato": "ricevimento telefonico: lun 14:30-15:30; mar 9:30-11:30 e 14:30-15:30; mer 9:30-11:30; gio 9:30-11:30 e 14:30-15:30",
+      "orari_telefonici": {
+        "lun": [
+          "14:30-15:30"
+        ],
+        "mar": [
+          "09:30-11:30",
+          "14:30-15:30"
+        ],
+        "mer": [
+          "09:30-11:30"
+        ],
+        "gio": [
+          "09:30-11:30",
+          "14:30-15:30"
+        ]
+      },
+      "competenze": [
+        "ASLO / LOCARE – Agenzia sociale per la locazione (contratti concordati con riduzione dei minimi)",
+        "FIMI – Fondo inquilini morosi incolpevoli",
+        "contributi affitto art. 11 L. 431/1998"
+      ],
+      "coordinate": {
+        "lat": 44.8877826,
+        "lon": 7.3349218,
+        "precisione": "via",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15",
+        "note": "geocodifica a livello di via (numero civico non trovato)"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/amministrazione/ufficio-politiche-sociali-abitative-lavoro",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "AE-UT-PINEROLO",
+      "tipo": "ente_pubblico",
+      "nome": "Agenzia delle Entrate – Direzione Provinciale I di Torino – Ufficio Territoriale di Pinerolo",
+      "codice_ufficio": "TTB",
+      "indirizzo": {
+        "via": "Via Martiri del 1921 n. 92",
+        "cap": "10064",
+        "comune": "Pinerolo",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 011 19469111"
+      ],
+      "fax": "+39 011 19469500",
+      "email": [
+        "dp.itorino.utpinerolo@agenziaentrate.it"
+      ],
+      "pec": "dp.1torino@pce.agenziaentrate.it",
+      "orari": {
+        "lun": [],
+        "mar": [
+          "09:00-13:00"
+        ],
+        "mer": [
+          "09:00-13:00"
+        ],
+        "gio": [
+          "09:00-13:00"
+        ],
+        "ven": []
+      },
+      "orari_stato": "pubblicati (Trova l'ufficio); chiuso il 27 agosto (santo patrono); servizi su prenotazione",
+      "competenze": [
+        "registrazione contratti (RLI) in ufficio",
+        "opzione/revoca cedolare",
+        "proroghe, cessioni, risoluzioni",
+        "assistenza fiscale"
+      ],
+      "coordinate": {
+        "lat": 44.8926061,
+        "lon": 7.3472918,
+        "precisione": "via",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15",
+        "note": "geocodifica a livello di via (Via Martiri del XXI); numero civico non trovato in OSM"
+      },
+      "fonte": {
+        "url": "https://www.agenziaentrate.gov.it/portale/trova-ufficio",
+        "documento": "FONTI/06_agenzia_entrate/pagine_web/trova_ufficio_Pinerolo_servizi_fiscali.txt",
+        "verificato_il": "2026-12-15"
+      },
+      "servizi_online": {
+        "rli_web": "https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/cedolare-secca",
+        "numero_verde": "800 90 96 96"
+      }
+    },
+    {
+      "id": "AE-SPI-PINEROLO",
+      "tipo": "ente_pubblico",
+      "nome": "Agenzia delle Entrate – Servizi di Pubblicità Immobiliare di Pinerolo",
+      "codice_ufficio": "KT7",
+      "indirizzo": {
+        "via": "Strada Antica di Collegno 259",
+        "cap": "10146",
+        "comune": "Torino",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 011 0822111"
+      ],
+      "email": [
+        "upt.torino.spipinerolo@agenziaentrate.it"
+      ],
+      "pec": null,
+      "orari": {
+        "lun": [
+          "08:30-13:00"
+        ],
+        "mar": [
+          "08:30-13:00"
+        ],
+        "mer": [
+          "08:30-13:00"
+        ],
+        "gio": [
+          "08:30-13:00"
+        ],
+        "ven": [
+          "08:30-13:00"
+        ]
+      },
+      "orari_stato": "pubblicati (Trova l'ufficio)",
+      "competenze": [
+        "visure catastali e ipotecarie (rendita catastale per IMU e reddito minimo)"
+      ],
+      "coordinate": {
+        "lat": 45.0818085,
+        "lon": 7.610786,
+        "precisione": "civico",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15"
+      },
+      "fonte": {
+        "url": "https://www.agenziaentrate.gov.it/portale/trova-ufficio",
+        "documento": "FONTI/06_agenzia_entrate/pagine_web/trova_ufficio_Pinerolo_pubblicita_immobiliare.txt",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "ASS-APE-PIN",
+      "tipo": "associazione_firmataria",
+      "nome": "APE Confedilizia – sede di Pinerolo",
+      "lato": "proprietari",
+      "sede": "Pinerolo",
+      "indirizzo": {
+        "via": "Via Virginio 45",
+        "cap": "10064",
+        "comune": "Pinerolo",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 0121 375060"
+      ],
+      "email": [],
+      "pec": null,
+      "orari": null,
+      "orari_stato": "da verificare (non pubblicati nelle fonti ufficiali)",
+      "competenze": [
+        "assistenza alla stipula di contratti concordati",
+        "attestazione di congruità (All. 8 Accordo)"
+      ],
+      "coordinate": {
+        "lat": 44.8829844,
+        "lon": 7.3349516,
+        "precisione": "via",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/media/2355",
+        "documento": "FONTI/01_comune_pinerolo_accordo_territoriale_2024/Lista_organizzazioni_firmatarie.pdf",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "ASS-APE-TO",
+      "tipo": "associazione_firmataria",
+      "nome": "APE Confedilizia – Torino",
+      "lato": "proprietari",
+      "sede": "Torino",
+      "indirizzo": {
+        "via": "Corso Valdocco 3",
+        "cap": "10122",
+        "comune": "Torino",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 011 5214218"
+      ],
+      "email": [
+        "segreteria@apetorino.it"
+      ],
+      "pec": null,
+      "orari": null,
+      "orari_stato": "da verificare (non pubblicati nelle fonti ufficiali)",
+      "competenze": [
+        "assistenza alla stipula di contratti concordati",
+        "attestazione di congruità (All. 8 Accordo)"
+      ],
+      "coordinate": {
+        "lat": 45.0760197,
+        "lon": 7.6737114,
+        "precisione": "civico",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/media/2355",
+        "documento": "FONTI/01_comune_pinerolo_accordo_territoriale_2024/Lista_organizzazioni_firmatarie.pdf",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "ASS-UPPI-PIN",
+      "tipo": "associazione_firmataria",
+      "nome": "UPPI – sede di Pinerolo",
+      "lato": "proprietari",
+      "sede": "Pinerolo",
+      "indirizzo": {
+        "via": "Via Trieste 21",
+        "cap": "10064",
+        "comune": "Pinerolo",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 0121 78480"
+      ],
+      "email": [],
+      "pec": null,
+      "orari": null,
+      "orari_stato": "da verificare (non pubblicati nelle fonti ufficiali)",
+      "competenze": [
+        "assistenza alla stipula di contratti concordati",
+        "attestazione di congruità (All. 8 Accordo)"
+      ],
+      "coordinate": {
+        "lat": 44.8870525,
+        "lon": 7.3315548,
+        "precisione": "via",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/media/2355",
+        "documento": "FONTI/01_comune_pinerolo_accordo_territoriale_2024/Lista_organizzazioni_firmatarie.pdf",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "ASS-UPPI-TO",
+      "tipo": "associazione_firmataria",
+      "nome": "UPPI – Torino",
+      "lato": "proprietari",
+      "sede": "Torino",
+      "indirizzo": {
+        "via": "Corso Palestro 8",
+        "cap": "10122",
+        "comune": "Torino",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 011 5613580"
+      ],
+      "email": [
+        "uppi.torino@gmail.com"
+      ],
+      "pec": null,
+      "orari": null,
+      "orari_stato": "da verificare (non pubblicati nelle fonti ufficiali)",
+      "competenze": [
+        "assistenza alla stipula di contratti concordati",
+        "attestazione di congruità (All. 8 Accordo)"
+      ],
+      "coordinate": {
+        "lat": 45.0743097,
+        "lon": 7.6726369,
+        "precisione": "civico",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/media/2355",
+        "documento": "FONTI/01_comune_pinerolo_accordo_territoriale_2024/Lista_organizzazioni_firmatarie.pdf",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "ASS-ASPPI-TO",
+      "tipo": "associazione_firmataria",
+      "nome": "ASPPI – Torino",
+      "lato": "proprietari",
+      "sede": "Torino",
+      "indirizzo": {
+        "via": "Via Giuseppe Piazzi 35",
+        "cap": "10129",
+        "comune": "Torino",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 011 5818094"
+      ],
+      "email": [
+        "asppitorino@libero.it",
+        "asppitorino@asppi.it"
+      ],
+      "pec": null,
+      "orari": null,
+      "orari_stato": "da verificare (non pubblicati nelle fonti ufficiali)",
+      "competenze": [
+        "assistenza alla stipula di contratti concordati",
+        "attestazione di congruità (All. 8 Accordo)"
+      ],
+      "coordinate": {
+        "lat": 45.0539169,
+        "lon": 7.6597886,
+        "precisione": "civico",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/media/2355",
+        "documento": "FONTI/01_comune_pinerolo_accordo_territoriale_2024/Lista_organizzazioni_firmatarie.pdf",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "ASS-CONFABITARE-PIN",
+      "tipo": "associazione_firmataria",
+      "nome": "Confabitare – sede di Pinerolo",
+      "lato": "proprietari",
+      "sede": "Pinerolo",
+      "indirizzo": {
+        "via": "Via Carlo Alberto 2",
+        "cap": "10064",
+        "comune": "Pinerolo",
+        "provincia": "TO"
+      },
+      "telefoni": [],
+      "email": [],
+      "pec": null,
+      "orari": null,
+      "orari_stato": "da verificare (non pubblicati nelle fonti ufficiali)",
+      "competenze": [
+        "assistenza alla stipula di contratti concordati",
+        "attestazione di congruità (All. 8 Accordo)"
+      ],
+      "coordinate": {
+        "lat": 44.8830839,
+        "lon": 7.33368,
+        "precisione": "via",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/media/2355",
+        "documento": "FONTI/01_comune_pinerolo_accordo_territoriale_2024/Lista_organizzazioni_firmatarie.pdf",
+        "verificato_il": "2026-12-15"
+      },
+      "note": "Nessun recapito telefonico pubblicato per la sede di Pinerolo"
+    },
+    {
+      "id": "ASS-CONFABITARE-TO",
+      "tipo": "associazione_firmataria",
+      "nome": "Confabitare – Torino",
+      "lato": "proprietari",
+      "sede": "Torino",
+      "indirizzo": {
+        "via": "Via Gorizia 83",
+        "cap": "10139",
+        "comune": "Torino",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 011 3971767"
+      ],
+      "email": [
+        "torino@confabitare.it"
+      ],
+      "pec": null,
+      "orari": null,
+      "orari_stato": "da verificare (non pubblicati nelle fonti ufficiali)",
+      "competenze": [
+        "assistenza alla stipula di contratti concordati",
+        "attestazione di congruità (All. 8 Accordo)"
+      ],
+      "coordinate": {
+        "lat": 45.0476767,
+        "lon": 7.6410616,
+        "precisione": "civico",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15",
+        "note": "OSM indica CAP 10136"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/media/2355",
+        "documento": "FONTI/01_comune_pinerolo_accordo_territoriale_2024/Lista_organizzazioni_firmatarie.pdf",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "ASS-CONFAPPI-PIN",
+      "tipo": "associazione_firmataria",
+      "nome": "Confappi – sede di Pinerolo",
+      "lato": "proprietari",
+      "sede": "Pinerolo",
+      "indirizzo": {
+        "via": "Corso Porporato 2",
+        "cap": "10064",
+        "comune": "Pinerolo",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 335 5623638"
+      ],
+      "email": [
+        "Renzo4696@gmail.com"
+      ],
+      "pec": null,
+      "orari": null,
+      "orari_stato": "da verificare (non pubblicati nelle fonti ufficiali)",
+      "competenze": [
+        "assistenza alla stipula di contratti concordati",
+        "attestazione di congruità (All. 8 Accordo)"
+      ],
+      "coordinate": {
+        "lat": 44.88764,
+        "lon": 7.333344,
+        "precisione": "civico",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/media/2355",
+        "documento": "FONTI/01_comune_pinerolo_accordo_territoriale_2024/Lista_organizzazioni_firmatarie.pdf",
+        "verificato_il": "2026-12-15"
+      },
+      "note": "Recapiti come pubblicati nell'elenco ufficiale delle organizzazioni firmatarie"
+    },
+    {
+      "id": "ASS-CONFAPPI-TO",
+      "tipo": "associazione_firmataria",
+      "nome": "Confappi – Torino",
+      "lato": "proprietari",
+      "sede": "Torino",
+      "indirizzo": {
+        "via": "Corso Peschiera 177/A",
+        "cap": "10141",
+        "comune": "Torino",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 011 3294822"
+      ],
+      "email": [
+        "segreteria@fnaconfappi.it",
+        "confappi.to@gmail.com"
+      ],
+      "pec": null,
+      "orari": null,
+      "orari_stato": "da verificare (non pubblicati nelle fonti ufficiali)",
+      "competenze": [
+        "assistenza alla stipula di contratti concordati",
+        "attestazione di congruità (All. 8 Accordo)"
+      ],
+      "coordinate": {
+        "lat": 45.0652838,
+        "lon": 7.6473149,
+        "precisione": "civico_approssimato",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15",
+        "note": "geocodificato al civico 177"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/media/2355",
+        "documento": "FONTI/01_comune_pinerolo_accordo_territoriale_2024/Lista_organizzazioni_firmatarie.pdf",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "ASS-APPC-TO",
+      "tipo": "associazione_firmataria",
+      "nome": "APPC – Torino",
+      "lato": "proprietari",
+      "sede": "Torino",
+      "indirizzo": {
+        "via": "Piazza Vittorio Veneto 5",
+        "cap": "10124",
+        "comune": "Torino",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 011 8127420"
+      ],
+      "email": [
+        "segreteria@studiopedone.com"
+      ],
+      "pec": null,
+      "orari": null,
+      "orari_stato": "da verificare (non pubblicati nelle fonti ufficiali)",
+      "competenze": [
+        "assistenza alla stipula di contratti concordati",
+        "attestazione di congruità (All. 8 Accordo)"
+      ],
+      "coordinate": {
+        "lat": 45.0661442,
+        "lon": 7.6944342,
+        "precisione": "civico",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/media/2355",
+        "documento": "FONTI/01_comune_pinerolo_accordo_territoriale_2024/Lista_organizzazioni_firmatarie.pdf",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "ASS-FEDERCASA-TO",
+      "tipo": "associazione_firmataria",
+      "nome": "Federcasa – Torino",
+      "lato": "proprietari",
+      "sede": "Torino",
+      "indirizzo": {
+        "via": "Corso Siccardi 6",
+        "cap": "10122",
+        "comune": "Torino",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 011 0864155"
+      ],
+      "email": [
+        "info@immobiliarepinelli.it"
+      ],
+      "pec": null,
+      "orari": null,
+      "orari_stato": "da verificare (non pubblicati nelle fonti ufficiali)",
+      "competenze": [
+        "assistenza alla stipula di contratti concordati",
+        "attestazione di congruità (All. 8 Accordo)"
+      ],
+      "coordinate": {
+        "lat": 45.0717798,
+        "lon": 7.6748318,
+        "precisione": "civico",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/media/2355",
+        "documento": "FONTI/01_comune_pinerolo_accordo_territoriale_2024/Lista_organizzazioni_firmatarie.pdf",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "ASS-ANPE-TO",
+      "tipo": "associazione_firmataria",
+      "nome": "ANPE Federproprietà – Torino",
+      "lato": "proprietari",
+      "sede": "Torino",
+      "indirizzo": {
+        "via": "Via Palmieri 14",
+        "cap": "10143",
+        "comune": "Torino",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 011 4378112"
+      ],
+      "email": [
+        "torino@federproprieta.it"
+      ],
+      "pec": null,
+      "orari": null,
+      "orari_stato": "da verificare (non pubblicati nelle fonti ufficiali)",
+      "competenze": [
+        "assistenza alla stipula di contratti concordati",
+        "attestazione di congruità (All. 8 Accordo)"
+      ],
+      "coordinate": {
+        "lat": 45.0769168,
+        "lon": 7.6610521,
+        "precisione": "civico",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/media/2355",
+        "documento": "FONTI/01_comune_pinerolo_accordo_territoriale_2024/Lista_organizzazioni_firmatarie.pdf",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "ASS-UNIONCASA-TO",
+      "tipo": "associazione_firmataria",
+      "nome": "Unioncasa – Torino",
+      "lato": "proprietari",
+      "sede": "Torino",
+      "indirizzo": {
+        "via": "Corso Duca degli Abruzzi 90/D",
+        "cap": "10129",
+        "comune": "Torino",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 011 5784268",
+        "+39 011 5784269"
+      ],
+      "email": [
+        "torino@unioncasa.org"
+      ],
+      "pec": null,
+      "orari": null,
+      "orari_stato": "da verificare (non pubblicati nelle fonti ufficiali)",
+      "competenze": [
+        "assistenza alla stipula di contratti concordati",
+        "attestazione di congruità (All. 8 Accordo)"
+      ],
+      "coordinate": {
+        "lat": 45.0547018,
+        "lon": 7.6568607,
+        "precisione": "civico_approssimato",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15",
+        "note": "geocodificato al civico 90"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/media/2355",
+        "documento": "FONTI/01_comune_pinerolo_accordo_territoriale_2024/Lista_organizzazioni_firmatarie.pdf",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "ASS-SUNIA-PIN",
+      "tipo": "associazione_firmataria",
+      "nome": "SUNIA – sede di Pinerolo",
+      "lato": "inquilini",
+      "sede": "Pinerolo",
+      "indirizzo": {
+        "via": "Via Demo 8",
+        "cap": "10064",
+        "comune": "Pinerolo",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 0121 300820"
+      ],
+      "email": [],
+      "pec": null,
+      "orari": null,
+      "orari_stato": "da verificare (non pubblicati nelle fonti ufficiali)",
+      "competenze": [
+        "assistenza alla stipula di contratti concordati",
+        "attestazione di congruità (All. 8 Accordo)"
+      ],
+      "coordinate": {
+        "lat": 44.885916,
+        "lon": 7.3409348,
+        "precisione": "via",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15",
+        "note": "geocodificato su Via Carlo Demo"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/media/2355",
+        "documento": "FONTI/01_comune_pinerolo_accordo_territoriale_2024/Lista_organizzazioni_firmatarie.pdf",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "ASS-SUNIA-TO",
+      "tipo": "associazione_firmataria",
+      "nome": "SUNIA – Torino",
+      "lato": "inquilini",
+      "sede": "Torino",
+      "indirizzo": {
+        "via": "Via Carlo Pedrotti 5",
+        "cap": "10152",
+        "comune": "Torino",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 011 4288600"
+      ],
+      "email": [
+        "sunia.torino@sunia.it"
+      ],
+      "pec": null,
+      "orari": null,
+      "orari_stato": "da verificare (non pubblicati nelle fonti ufficiali)",
+      "competenze": [
+        "assistenza alla stipula di contratti concordati",
+        "attestazione di congruità (All. 8 Accordo)"
+      ],
+      "coordinate": {
+        "lat": 45.0812534,
+        "lon": 7.6952313,
+        "precisione": "civico",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/media/2355",
+        "documento": "FONTI/01_comune_pinerolo_accordo_territoriale_2024/Lista_organizzazioni_firmatarie.pdf",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "ASS-SICET-PIN",
+      "tipo": "associazione_firmataria",
+      "nome": "SICET – sede di Pinerolo",
+      "lato": "inquilini",
+      "sede": "Pinerolo",
+      "indirizzo": {
+        "via": "Corso Torino 18",
+        "cap": "10064",
+        "comune": "Pinerolo",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 0121 361611"
+      ],
+      "email": [
+        "pinerolo@sicetorino.it"
+      ],
+      "pec": null,
+      "orari": null,
+      "orari_stato": "da verificare (non pubblicati nelle fonti ufficiali)",
+      "competenze": [
+        "assistenza alla stipula di contratti concordati",
+        "attestazione di congruità (All. 8 Accordo)"
+      ],
+      "coordinate": {
+        "lat": 44.8856226,
+        "lon": 7.3345186,
+        "precisione": "via",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/media/2355",
+        "documento": "FONTI/01_comune_pinerolo_accordo_territoriale_2024/Lista_organizzazioni_firmatarie.pdf",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "ASS-SICET-TO",
+      "tipo": "associazione_firmataria",
+      "nome": "SICET – Torino",
+      "lato": "inquilini",
+      "sede": "Torino",
+      "indirizzo": {
+        "via": "Via Madama Cristina 50",
+        "cap": "10125",
+        "comune": "Torino",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 011 6520151"
+      ],
+      "email": [
+        "torino@sicet.it"
+      ],
+      "pec": null,
+      "orari": null,
+      "orari_stato": "da verificare (non pubblicati nelle fonti ufficiali)",
+      "competenze": [
+        "assistenza alla stipula di contratti concordati",
+        "attestazione di congruità (All. 8 Accordo)"
+      ],
+      "coordinate": {
+        "lat": 45.0541204,
+        "lon": 7.6802789,
+        "precisione": "civico",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/media/2355",
+        "documento": "FONTI/01_comune_pinerolo_accordo_territoriale_2024/Lista_organizzazioni_firmatarie.pdf",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "ASS-UNIAT-PIN",
+      "tipo": "associazione_firmataria",
+      "nome": "UNIAT – sede di Pinerolo",
+      "lato": "inquilini",
+      "sede": "Pinerolo",
+      "indirizzo": {
+        "via": "Via Cravero 12",
+        "cap": "10064",
+        "comune": "Pinerolo",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 0121 70244"
+      ],
+      "email": [],
+      "pec": null,
+      "orari": null,
+      "orari_stato": "da verificare (non pubblicati nelle fonti ufficiali)",
+      "competenze": [
+        "assistenza alla stipula di contratti concordati",
+        "attestazione di congruità (All. 8 Accordo)"
+      ],
+      "coordinate": {
+        "lat": 44.8848718,
+        "lon": 7.336677,
+        "precisione": "via",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15",
+        "note": "geocodificato su Via Enrico Cravero"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/media/2355",
+        "documento": "FONTI/01_comune_pinerolo_accordo_territoriale_2024/Lista_organizzazioni_firmatarie.pdf",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "ASS-UNIAT-TO",
+      "tipo": "associazione_firmataria",
+      "nome": "UNIAT – Torino",
+      "lato": "inquilini",
+      "sede": "Torino",
+      "indirizzo": {
+        "via": "Via Bologna 11",
+        "cap": "10152",
+        "comune": "Torino",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 011 2517130"
+      ],
+      "email": [
+        "uniataps.piemonte@gmail.com"
+      ],
+      "pec": null,
+      "orari": null,
+      "orari_stato": "da verificare (non pubblicati nelle fonti ufficiali)",
+      "competenze": [
+        "assistenza alla stipula di contratti concordati",
+        "attestazione di congruità (All. 8 Accordo)"
+      ],
+      "coordinate": {
+        "lat": 45.0804543,
+        "lon": 7.6908121,
+        "precisione": "civico",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/media/2355",
+        "documento": "FONTI/01_comune_pinerolo_accordo_territoriale_2024/Lista_organizzazioni_firmatarie.pdf",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "ASS-ANIA-TO",
+      "tipo": "associazione_firmataria",
+      "nome": "ANIA – Torino (c/o Sinalp)",
+      "lato": "inquilini",
+      "sede": "Torino",
+      "indirizzo": {
+        "via": "Via degli Artisti 27/E",
+        "cap": "10124",
+        "comune": "Torino",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 011 5683594"
+      ],
+      "email": [
+        "caf.iacob@libero.it"
+      ],
+      "pec": null,
+      "orari": null,
+      "orari_stato": "da verificare (non pubblicati nelle fonti ufficiali)",
+      "competenze": [
+        "assistenza alla stipula di contratti concordati",
+        "attestazione di congruità (All. 8 Accordo)"
+      ],
+      "coordinate": {
+        "lat": 45.068005,
+        "lon": 7.6990253,
+        "precisione": "civico_approssimato",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15",
+        "note": "geocodificato al civico 27d"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/media/2355",
+        "documento": "FONTI/01_comune_pinerolo_accordo_territoriale_2024/Lista_organizzazioni_firmatarie.pdf",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "ASS-ANIAT-TO",
+      "tipo": "associazione_firmataria",
+      "nome": "ANIAT – CONIA – Torino",
+      "lato": "inquilini",
+      "sede": "Torino",
+      "indirizzo": {
+        "via": "Via Pigafetta 34",
+        "cap": "10129",
+        "comune": "Torino",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 011 5683594"
+      ],
+      "email": [
+        "aniat-torino@libero.it",
+        "aniat-torino2@libero.it"
+      ],
+      "pec": null,
+      "orari": null,
+      "orari_stato": "da verificare (non pubblicati nelle fonti ufficiali)",
+      "competenze": [
+        "assistenza alla stipula di contratti concordati",
+        "attestazione di congruità (All. 8 Accordo)"
+      ],
+      "coordinate": {
+        "lat": 45.0575906,
+        "lon": 7.6578195,
+        "precisione": "civico",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/media/2355",
+        "documento": "FONTI/01_comune_pinerolo_accordo_territoriale_2024/Lista_organizzazioni_firmatarie.pdf",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "ASS-UNIONEINQUILINI-TO",
+      "tipo": "associazione_firmataria",
+      "nome": "Unione Inquilini – Torino (c/o S.A.L.)",
+      "lato": "inquilini",
+      "sede": "Torino",
+      "indirizzo": {
+        "via": "Corso Taranto 19/B",
+        "cap": "10154",
+        "comune": "Torino",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 011 2970312"
+      ],
+      "email": [
+        "torino@unioneinquilini.it"
+      ],
+      "pec": null,
+      "orari": null,
+      "orari_stato": "da verificare (non pubblicati nelle fonti ufficiali)",
+      "competenze": [
+        "assistenza alla stipula di contratti concordati",
+        "attestazione di congruità (All. 8 Accordo)"
+      ],
+      "coordinate": {
+        "lat": 45.1007971,
+        "lon": 7.7021825,
+        "precisione": "civico_approssimato",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15",
+        "note": "geocodificato al civico 19d"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/media/2355",
+        "documento": "FONTI/01_comune_pinerolo_accordo_territoriale_2024/Lista_organizzazioni_firmatarie.pdf",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "ASS-SAICISAL-TO",
+      "tipo": "associazione_firmataria",
+      "nome": "SAI CISAL – Torino",
+      "lato": "inquilini",
+      "sede": "Torino",
+      "indirizzo": {
+        "via": "Via Domodossola 72",
+        "cap": "10145",
+        "comune": "Torino",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 011 7718123",
+        "+39 348 8706112"
+      ],
+      "email": [
+        "torino@saicisal.it"
+      ],
+      "pec": null,
+      "orari": null,
+      "orari_stato": "da verificare (non pubblicati nelle fonti ufficiali)",
+      "competenze": [
+        "assistenza alla stipula di contratti concordati",
+        "attestazione di congruità (All. 8 Accordo)"
+      ],
+      "coordinate": {
+        "lat": 45.0823248,
+        "lon": 7.6428919,
+        "precisione": "civico",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/media/2355",
+        "documento": "FONTI/01_comune_pinerolo_accordo_territoriale_2024/Lista_organizzazioni_firmatarie.pdf",
+        "verificato_il": "2026-12-15"
+      }
+    },
+    {
+      "id": "ASS-FEDERCASACONFSAL-TO",
+      "tipo": "associazione_firmataria",
+      "nome": "FEDER.CASA CONFSAL – Torino",
+      "lato": "da_verificare",
+      "sede": "Torino",
+      "indirizzo": {
+        "via": "Via San Quintino 36",
+        "cap": "10121",
+        "comune": "Torino",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 011 2074767"
+      ],
+      "email": [
+        "federcasa.torino@gmail.com"
+      ],
+      "pec": null,
+      "orari": null,
+      "orari_stato": "da verificare (non pubblicati nelle fonti ufficiali)",
+      "competenze": [
+        "assistenza alla stipula di contratti concordati",
+        "attestazione di congruità (All. 8 Accordo)"
+      ],
+      "coordinate": {
+        "lat": 45.0674196,
+        "lon": 7.6694758,
+        "precisione": "civico",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/media/2355",
+        "documento": "FONTI/01_comune_pinerolo_accordo_territoriale_2024/Lista_organizzazioni_firmatarie.pdf",
+        "verificato_il": "2026-12-15"
+      },
+      "note": "Presente nell'elenco recapiti ma non tra i firmatari in epigrafe dell'Accordo; lato (proprietari/inquilini) da verificare"
+    },
+    {
+      "id": "ASS-EDISU-TO",
+      "tipo": "associazione_firmataria",
+      "nome": "EDISU Piemonte – Torino",
+      "lato": "studenti",
+      "sede": "Torino",
+      "indirizzo": {
+        "via": "Via Madama Cristina 83",
+        "cap": "10125",
+        "comune": "Torino",
+        "provincia": "TO"
+      },
+      "telefoni": [
+        "+39 011 6531111"
+      ],
+      "email": [
+        "infoedisu@edisu-piemonte.it"
+      ],
+      "pec": null,
+      "orari": null,
+      "orari_stato": "da verificare (non pubblicati nelle fonti ufficiali)",
+      "competenze": [
+        "contratti per studenti universitari (Accordo cap. III)"
+      ],
+      "coordinate": {
+        "lat": 45.0509149,
+        "lon": 7.6782539,
+        "precisione": "civico",
+        "fonte": "OpenStreetMap Nominatim",
+        "licenza": "ODbL 1.0",
+        "verificato_il": "2026-12-15"
+      },
+      "fonte": {
+        "url": "https://www.comune.pinerolo.to.it/media/2355",
+        "documento": "FONTI/01_comune_pinerolo_accordo_territoriale_2024/Lista_organizzazioni_firmatarie.pdf",
+        "verificato_il": "2026-12-15"
+      },
+      "note": "Partecipa all'Accordo solo per i contratti per studenti universitari (fuori ambito)"
+    }
+  ]
+}
