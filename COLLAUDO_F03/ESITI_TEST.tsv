@@ -1,0 +1,278 @@
+id	suite	descrizione	modalita	riferimenti	atteso	ottenuto	esito	note
+CDX-001	Codex · node --test	TC-SUP-01	ESEGUITA (ripetuta in F03, Node 22.23)	TC-SUP-01	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-002	Codex · node --test	TC-SUP-02	ESEGUITA (ripetuta in F03, Node 22.23)	TC-SUP-02	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-003	Codex · node --test	TC-SUP-03	ESEGUITA (ripetuta in F03, Node 22.23)	TC-SUP-03	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-004	Codex · node --test	TC-SUP-04	ESEGUITA (ripetuta in F03, Node 22.23)	TC-SUP-04	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-005	Codex · node --test	TC-SUP-05	ESEGUITA (ripetuta in F03, Node 22.23)	TC-SUP-05	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-006	Codex · node --test	TC-SUP-06	ESEGUITA (ripetuta in F03, Node 22.23)	TC-SUP-06	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-007	Codex · node --test	TC-SUP-07	ESEGUITA (ripetuta in F03, Node 22.23)	TC-SUP-07	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-008	Codex · node --test	TC-SUP-08	ESEGUITA (ripetuta in F03, Node 22.23)	TC-SUP-08	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-009	Codex · node --test	TC-SUP-09	ESEGUITA (ripetuta in F03, Node 22.23)	TC-SUP-09	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-010	Codex · node --test	TC-SUP-10	ESEGUITA (ripetuta in F03, Node 22.23)	TC-SUP-10	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-011	Codex · node --test	TC-SUP-11	ESEGUITA (ripetuta in F03, Node 22.23)	TC-SUP-11	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-012	Codex · node --test	TC-SUP-12	ESEGUITA (ripetuta in F03, Node 22.23)	TC-SUP-12	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-013	Codex · node --test	TC-SUP-13	ESEGUITA (ripetuta in F03, Node 22.23)	TC-SUP-13	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-014	Codex · node --test	TC-SUP-14	ESEGUITA (ripetuta in F03, Node 22.23)	TC-SUP-14	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-015	Codex · node --test	TC-SUP-15	ESEGUITA (ripetuta in F03, Node 22.23)	TC-SUP-15	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-016	Codex · node --test	TC-SUP-T1	ESEGUITA (ripetuta in F03, Node 22.23)	TC-SUP-T1	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-017	Codex · node --test	TC-SUP-T2	ESEGUITA (ripetuta in F03, Node 22.23)	TC-SUP-T2	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-018	Codex · node --test	TC-SUP-T3	ESEGUITA (ripetuta in F03, Node 22.23)	TC-SUP-T3	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-019	Codex · node --test	TC-SUP-T4	ESEGUITA (ripetuta in F03, Node 22.23)	TC-SUP-T4	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-020	Codex · node --test	TC-SUP-T5	ESEGUITA (ripetuta in F03, Node 22.23)	TC-SUP-T5	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-021	Codex · node --test	TC-PUN-01	ESEGUITA (ripetuta in F03, Node 22.23)	TC-PUN-01	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-022	Codex · node --test	TC-PUN-02	ESEGUITA (ripetuta in F03, Node 22.23)	TC-PUN-02	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-023	Codex · node --test	TC-PUN-03	ESEGUITA (ripetuta in F03, Node 22.23)	TC-PUN-03	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-024	Codex · node --test	TC-PUN-04	ESEGUITA (ripetuta in F03, Node 22.23)	TC-PUN-04	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-025	Codex · node --test	TC-PUN-05	ESEGUITA (ripetuta in F03, Node 22.23)	TC-PUN-05	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-026	Codex · node --test	TC-PUN-06	ESEGUITA (ripetuta in F03, Node 22.23)	TC-PUN-06	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-027	Codex · node --test	TC-PUN-07	ESEGUITA (ripetuta in F03, Node 22.23)	TC-PUN-07	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-028	Codex · node --test	TC-PUN-08	ESEGUITA (ripetuta in F03, Node 22.23)	TC-PUN-08	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-029	Codex · node --test	TC-PUN-09	ESEGUITA (ripetuta in F03, Node 22.23)	TC-PUN-09	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-030	Codex · node --test	TC-PUN-10a	ESEGUITA (ripetuta in F03, Node 22.23)	TC-PUN-10a	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-031	Codex · node --test	TC-PUN-10b	ESEGUITA (ripetuta in F03, Node 22.23)	TC-PUN-10b	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-032	Codex · node --test	TC-PUN-11	ESEGUITA (ripetuta in F03, Node 22.23)	TC-PUN-11	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-033	Codex · node --test	TC-PUN-12	ESEGUITA (ripetuta in F03, Node 22.23)	TC-PUN-12	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-034	Codex · node --test	TC-PUN-13	ESEGUITA (ripetuta in F03, Node 22.23)	TC-PUN-13	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-035	Codex · node --test	TC-PUN-14	ESEGUITA (ripetuta in F03, Node 22.23)	TC-PUN-14	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-036	Codex · node --test	TC-PUN-15	ESEGUITA (ripetuta in F03, Node 22.23)	TC-PUN-15	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-037	Codex · node --test	TC-CAN-01	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CAN-01	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-038	Codex · node --test	TC-CAN-02	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CAN-02	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-039	Codex · node --test	TC-CAN-03	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CAN-03	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-040	Codex · node --test	TC-CAN-04	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CAN-04	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-041	Codex · node --test	TC-CAN-07	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CAN-07	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-042	Codex · node --test	TC-CAN-09	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CAN-09	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-043	Codex · node --test	TC-CAN-11	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CAN-11	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-044	Codex · node --test	TC-CAN-12	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CAN-12	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-045	Codex · node --test	TC-CAN-05	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CAN-05	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-046	Codex · node --test	TC-CAN-06	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CAN-06	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-047	Codex · node --test	TC-CAN-10	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CAN-10	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-048	Codex · node --test	TC-CAN-13	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CAN-13	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-049	Codex · node --test	TC-CAN-14	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CAN-14	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-050	Codex · node --test	TC-CAN-08a	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CAN-08a	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-051	Codex · node --test	TC-CAN-08b	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CAN-08b	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-052	Codex · node --test	TC-CAN-08c	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CAN-08c	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-053	Codex · node --test	TC-CAN-08d	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CAN-08d	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-054	Codex · node --test	TC-ERR-01	ESEGUITA (ripetuta in F03, Node 22.23)	TC-ERR-01	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-055	Codex · node --test	TC-ERR-02	ESEGUITA (ripetuta in F03, Node 22.23)	TC-ERR-02	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-056	Codex · node --test	TC-ERR-03	ESEGUITA (ripetuta in F03, Node 22.23)	TC-ERR-03	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-057	Codex · node --test	TC-ERR-04	ESEGUITA (ripetuta in F03, Node 22.23)	TC-ERR-04	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-058	Codex · node --test	TC-ERR-05	ESEGUITA (ripetuta in F03, Node 22.23)	TC-ERR-05	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-059	Codex · node --test	TC-ERR-06	ESEGUITA (ripetuta in F03, Node 22.23)	TC-ERR-06	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-060	Codex · node --test	TC-ERR-07	ESEGUITA (ripetuta in F03, Node 22.23)	TC-ERR-07	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-061	Codex · node --test	TC-ERR-08	ESEGUITA (ripetuta in F03, Node 22.23)	TC-ERR-08	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-062	Codex · node --test	TC-ERR-09	ESEGUITA (ripetuta in F03, Node 22.23)	TC-ERR-09	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-063	Codex · node --test	TC-ERR-10	ESEGUITA (ripetuta in F03, Node 22.23)	TC-ERR-10	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-064	Codex · node --test	TC-ERR-11	ESEGUITA (ripetuta in F03, Node 22.23)	TC-ERR-11	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-065	Codex · node --test	TC-ERR-12	ESEGUITA (ripetuta in F03, Node 22.23)	TC-ERR-12	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-066	Codex · node --test	TC-CED-01	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CED-01	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-067	Codex · node --test	TC-CED-02	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CED-02	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-068	Codex · node --test	TC-CED-03	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CED-03	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-069	Codex · node --test	TC-CED-04	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CED-04	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-070	Codex · node --test	TC-CED-05a	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CED-05a	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-071	Codex · node --test	TC-CED-05b	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CED-05b	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-072	Codex · node --test	TC-CED-05c	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CED-05c	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-073	Codex · node --test	TC-CED-06	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CED-06	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-074	Codex · node --test	TC-CED-07	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CED-07	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-075	Codex · node --test	TC-CED-08	ESEGUITA (ripetuta in F03, Node 22.23)	TC-CED-08	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-076	Codex · node --test	TC-IMU-01	ESEGUITA (ripetuta in F03, Node 22.23)	TC-IMU-01	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-077	Codex · node --test	TC-IMU-02	ESEGUITA (ripetuta in F03, Node 22.23)	TC-IMU-02	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-078	Codex · node --test	TC-IMU-03	ESEGUITA (ripetuta in F03, Node 22.23)	TC-IMU-03	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-079	Codex · node --test	TC-IMU-04	ESEGUITA (ripetuta in F03, Node 22.23)	TC-IMU-04	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-080	Codex · node --test	TC-IMU-05	ESEGUITA (ripetuta in F03, Node 22.23)	TC-IMU-05	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-081	Codex · node --test	TC-IMU-06	ESEGUITA (ripetuta in F03, Node 22.23)	TC-IMU-06	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-082	Codex · node --test	TC-IMU-07	ESEGUITA (ripetuta in F03, Node 22.23)	TC-IMU-07	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-083	Codex · node --test	TC-IMU-08	ESEGUITA (ripetuta in F03, Node 22.23)	TC-IMU-08	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-084	Codex · node --test	TC-IMU-09	ESEGUITA (ripetuta in F03, Node 22.23)	TC-IMU-09	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-085	Codex · node --test	TC-IMU-10	ESEGUITA (ripetuta in F03, Node 22.23)	TC-IMU-10	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-086	Codex · node --test	TC-DET-01	ESEGUITA (ripetuta in F03, Node 22.23)	TC-DET-01	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-087	Codex · node --test	TC-DET-02	ESEGUITA (ripetuta in F03, Node 22.23)	TC-DET-02	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-088	Codex · node --test	TC-DET-03	ESEGUITA (ripetuta in F03, Node 22.23)	TC-DET-03	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-089	Codex · node --test	TC-DET-04	ESEGUITA (ripetuta in F03, Node 22.23)	TC-DET-04	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-090	Codex · node --test	TC-DET-05	ESEGUITA (ripetuta in F03, Node 22.23)	TC-DET-05	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-091	Codex · node --test	TC-DET-06	ESEGUITA (ripetuta in F03, Node 22.23)	TC-DET-06	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-092	Codex · node --test	TC-DET-07	ESEGUITA (ripetuta in F03, Node 22.23)	TC-DET-07	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-093	Codex · node --test	TC-DET-08	ESEGUITA (ripetuta in F03, Node 22.23)	TC-DET-08	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-094	Codex · node --test	TC-DET-09	ESEGUITA (ripetuta in F03, Node 22.23)	TC-DET-09	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-095	Codex · node --test	TC-DET-10	ESEGUITA (ripetuta in F03, Node 22.23)	TC-DET-10	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-096	Codex · node --test	TC-DET-11	ESEGUITA (ripetuta in F03, Node 22.23)	TC-DET-11	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-097	Codex · node --test	TC-DET-12	ESEGUITA (ripetuta in F03, Node 22.23)	TC-DET-12	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-098	Codex · node --test	TC-DAT-01	ESEGUITA (ripetuta in F03, Node 22.23)	TC-DAT-01	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-099	Codex · node --test	TC-DAT-02	ESEGUITA (ripetuta in F03, Node 22.23)	TC-DAT-02	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-100	Codex · node --test	TC-DAT-03	ESEGUITA (ripetuta in F03, Node 22.23)	TC-DAT-03	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-101	Codex · node --test	TC-DAT-04	ESEGUITA (ripetuta in F03, Node 22.23)	TC-DAT-04	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-102	Codex · node --test	TC-DAT-05	ESEGUITA (ripetuta in F03, Node 22.23)	TC-DAT-05	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-103	Codex · node --test	TC-DAT-06	ESEGUITA (ripetuta in F03, Node 22.23)	TC-DAT-06	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-104	Codex · node --test	TC-DAT-07	ESEGUITA (ripetuta in F03, Node 22.23)	TC-DAT-07	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-105	Codex · node --test	TC-DAT-08	ESEGUITA (ripetuta in F03, Node 22.23)	TC-DAT-08	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-106	Codex · node --test	TC-DAT-09	ESEGUITA (ripetuta in F03, Node 22.23)	TC-DAT-09	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-107	Codex · node --test	TC-DAT-10	ESEGUITA (ripetuta in F03, Node 22.23)	TC-DAT-10	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-108	Codex · node --test	TC-RED-01	ESEGUITA (ripetuta in F03, Node 22.23)	TC-RED-01	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-109	Codex · node --test	TC-RED-02	ESEGUITA (ripetuta in F03, Node 22.23)	TC-RED-02	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-110	Codex · node --test	TC-RED-03	ESEGUITA (ripetuta in F03, Node 22.23)	TC-RED-03	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-111	Codex · node --test	TC-RED-04	ESEGUITA (ripetuta in F03, Node 22.23)	TC-RED-04	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-112	Codex · node --test	TC-RED-05	ESEGUITA (ripetuta in F03, Node 22.23)	TC-RED-05	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-113	Codex · node --test	TC-RED-06	ESEGUITA (ripetuta in F03, Node 22.23)	TC-RED-06	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-114	Codex · node --test	TC-RED-07	ESEGUITA (ripetuta in F03, Node 22.23)	TC-RED-07	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-115	Codex · node --test	TC-MAT-01	ESEGUITA (ripetuta in F03, Node 22.23)	TC-MAT-01	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-116	Codex · node --test	TC-MAT-02	ESEGUITA (ripetuta in F03, Node 22.23)	TC-MAT-02	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-117	Codex · node --test	TC-MAT-03	ESEGUITA (ripetuta in F03, Node 22.23)	TC-MAT-03	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-118	Codex · node --test	TC-MAT-04	ESEGUITA (ripetuta in F03, Node 22.23)	TC-MAT-04	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-119	Codex · node --test	TC-MAT-05	ESEGUITA (ripetuta in F03, Node 22.23)	TC-MAT-05	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-120	Codex · node --test	TC-MAT-06	ESEGUITA (ripetuta in F03, Node 22.23)	TC-MAT-06	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-121	Codex · node --test	TC-MAT-07	ESEGUITA (ripetuta in F03, Node 22.23)	TC-MAT-07	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-122	Codex · node --test	TC-MAT-08	ESEGUITA (ripetuta in F03, Node 22.23)	TC-MAT-08	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-123	Codex · node --test	TC-ZON-01	ESEGUITA (ripetuta in F03, Node 22.23)	TC-ZON-01	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-124	Codex · node --test	TC-ZON-02	ESEGUITA (ripetuta in F03, Node 22.23)	TC-ZON-02	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-125	Codex · node --test	TC-ZON-03	ESEGUITA (ripetuta in F03, Node 22.23)	TC-ZON-03	come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-126	Codex · node --test	Copertura esatta degli ID Opus	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-127	Codex · node --test	Mappa · 100,290	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-128	Codex · node --test	Mappa · 1450,130	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-129	Codex · node --test	Mappa · 850,160	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-130	Codex · node --test	Mappa · 500,450	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-131	Codex · node --test	Mappa · 675,393	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-132	Codex · node --test	Mappa · 718,50	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-133	Codex · node --test	Mappa · 800,510	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-134	Codex · node --test	Mappa · 1070,350	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-135	Codex · node --test	Mappa · 1350,300	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-136	Codex · node --test	Mappa · 300,490	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-137	Codex · node --test	Mappa · 300,302	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-138	Codex · node --test	Mappa · 600,119	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-139	Codex · node --test	Mappa · 650,117	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-140	Codex · node --test	Mappa · 810,49	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-141	Codex · node --test	Mappa · 705,443	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-142	Codex · node --test	Mappa · 820,390	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-143	Codex · node --test	Mappa · 1420,165	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-144	Codex · node --test	Mappa · 1500,81	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-145	Codex · node --test	Mappa · 1618,166	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-146	Codex · node --test	Mappa · 133,326	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-147	Codex · node --test	Mappa · 897,310	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-148	Codex · node --test	Mappa · 374,430	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-149	Codex · node --test	Prodotto cartesiano, esclusioni, aliquote e intervalli per tutte le zone	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-150	Codex · node --test	Arrotondamento F24, TIR, Pasquetta	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-151	Codex · node --test	Ipotesi prudenti e alternative esplicite	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-152	Codex · node --test	Il canone eccedente non entra nel confronto né nella bozza	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-153	Codex · node --test	Input fuori ambito e importazione non attendibile	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-154	Codex · node --test	Fisco · anno parziale, mesi senza residenza e calcolo di cassa	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+CDX-155	Codex · node --test	Le 77 fonti sono integre e l’elenco contiene 33 uffici con coordinate	ESEGUITA (ripetuta in F03, Node 22.23)		come da asserzione Codex	come da asserzione Codex	PASS	
+E2E-01	Codex · Playwright	Pratica, navigazione, salvataggio, esportazioni e avvio offline [PC 1366×900]	ESEGUITA (ripetuta in F03, Chromium headless)	F-01..F-14	superato	superato	PASS	
+E2E-02	Codex · Playwright	Da pratica vuota a calcolo e ripristino JSON [PC 1366×900]	ESEGUITA (ripetuta in F03, Chromium headless)	F-01..F-14	superato	superato	PASS	
+E2E-03	Codex · Playwright	Pratica, navigazione, salvataggio, esportazioni e avvio offline [Android simulato 390×844]	ESEGUITA (ripetuta in F03, Chromium headless)	F-01..F-14	superato	superato	PASS	
+E2E-04	Codex · Playwright	Da pratica vuota a calcolo e ripristino JSON [Android simulato 390×844]	ESEGUITA (ripetuta in F03, Chromium headless)	F-01..F-14	superato	superato	PASS	
+BLD-01	Build	npm ci + npm run build (vite + scripts/offline.js)	ESEGUITA	PWA	build senza errori	"build riuscita; 102 risorse offline; avvisi: chunk > 500 kB, direttive ""use client"" di lucide-react"	PASS	avvisi non bloccanti
+CI-01	GitHub Actions	"Job ""verifica"" sul commit 772c438 (npm test, build, e2e su Node 24)"	ESEGUITA (lettura esito via API)	PWA/Pages	success	success	PASS	run 49619667692
+CI-02	GitHub Actions	"Job ""pubblica"" su PR"	ESEGUITA (lettura esito via API)	PWA/Pages	skipped (solo main)	skipped	PASS	comportamento atteso: deploy solo da main
+IND-FUZZ-01	F03 indipendente	Confronto casuale di 20.000 pratiche (superfici, punteggio, subfascia, zona, durata, classe energetica) con motore di riferimento a interi scritto dalla specifica F01	ESEGUITA	R-SUP-01..07; R-MAG-A; R-PUN-01..06; R-VAL-01; R-VAL-06; R-MAG-D	0 difformità su S_conv, S_mq, P, subfascia, Vmax, minimo mensile, canone base con d	0 difformità	PASS	seme fisso 12345
+IND-FUZZ-00	F03 indipendente	Prima esecuzione del confronto con arrotondamento binario nel riferimento	ESEGUITA	R-VAL-06; Q-14	—	1.771 difformità dovute al riferimento (es. 56,975 → 56,97 in virgola mobile); corretto il riferimento con aritmetica intera: 0 difformità	PASS	conferma che il motore Codex (decimal.js, half-up) arrotonda correttamente
+IND-ACC-01	F03 indipendente · sonde	acconto: 51,65 esente	ESEGUITA	R-CED-11	0	0	PASS	
+IND-ACC-02	F03 indipendente · sonde	acconto: 51,66 unico novembre	ESEGUITA	R-CED-11	[0,51.66]	[0,51.66]	PASS	
+IND-ACC-03	F03 indipendente · sonde	acconto: 257,51 unico novembre	ESEGUITA	R-CED-11	0	0	PASS	
+IND-ACC-04	F03 indipendente · sonde	acconto: 257,52 40/60	ESEGUITA	R-CED-11	[103.01,154.51]	[103.01,154.51]	PASS	
+IND-ACC-05	F03 indipendente · sonde	acconto ISA 50/50	ESEGUITA	R-CED-11	[500,500]	[500,500]	PASS	
+IND-CED-01	F03 indipendente · sonde	cedolare 10% su canone > rendita	ESEGUITA	R-CED-06..08; R-CED-13	600	600	PASS	
+IND-CED-02	F03 indipendente · sonde	cedolare 21% libero	ESEGUITA	R-CED-06..08; R-CED-13	1260	1260	PASS	
+IND-CED-03	F03 indipendente · sonde	base = rendita x 1,05 se canone inferiore	ESEGUITA	R-CED-06..08; R-CED-13	105	105	PASS	
+IND-CED-04	F03 indipendente · sonde	quota 50%	ESEGUITA	R-CED-06..08; R-CED-13	300	300	PASS	
+IND-IMU-01	F03 indipendente · sonde	IMU concordato residente+attestazione+sostitutiva: 1000x168x0,48%x75%	ESEGUITA	R-IMU-01..07; Q-15; Q-16; Q-01	604.8	604.8	PASS	
+IND-IMU-02	F03 indipendente · sonde	IMU libero 1,02%	ESEGUITA	R-IMU-01..07; Q-15; Q-16; Q-01	1713.6	1713.6	PASS	
+IND-IMU-03	F03 indipendente · sonde	IMU sfitto 12 mesi a disposizione 1,06%	ESEGUITA	R-IMU-01..07; Q-15; Q-16; Q-01	1780.8	1780.8	PASS	
+IND-IMU-04	F03 indipendente · sonde	IMU concordato senza residenza: 1,02% x 75%	ESEGUITA	R-IMU-01..07; Q-15; Q-16; Q-01	1285.2	1285.2	PASS	
+IND-IMU-05	F03 indipendente · sonde	IMU concordato senza sostitutiva: 1,02% x 75%	ESEGUITA	R-IMU-01..07; Q-15; Q-16; Q-01	1285.2	1285.2	PASS	
+IND-IMU-06	F03 indipendente · sonde	IMU concordato senza attestazione: 1,02% pieno	ESEGUITA	R-IMU-01..07; Q-15; Q-16; Q-01	1713.6	1713.6	PASS	
+IND-IMU-07	F03 indipendente · sonde	IMU residenza dal 17/03 (mese non computato)	ESEGUITA	R-IMU-01..07; Q-15; Q-16; Q-01	774.9	774.9	PASS	
+IND-IMU-08	F03 indipendente · sonde	IMU residenza dal 16/03 (mese computato)	ESEGUITA	R-IMU-01..07; Q-15; Q-16; Q-01	718.2	718.2	PASS	
+IND-IMU-09	F03 indipendente · sonde	IMU pertinenza C/6 ridotta 75%	ESEGUITA	R-IMU-01..07; Q-15; Q-16; Q-01	665.28	665.28	PASS	
+IND-IMU-10	F03 indipendente · sonde	IMU seconda C/6 (ulteriore) senza agevolazioni	ESEGUITA	R-IMU-01..07; Q-15; Q-16; Q-01	836.64	836.64	PASS	
+IND-IMU-11	F03 indipendente · sonde	Aliquote 2027 non deliberate: avviso W-DATI-SCADUTI	ESEGUITA	R-IMU-01..07; Q-15; Q-16; Q-01	"""W-DATI-SCADUTI"""	"""W-DATI-SCADUTI"""	PASS	
+IND-DET-01	F03 indipendente · sonde	detrazione concordato 15.493,71	ESEGUITA	R-DET-01..05	495.8	495.8	PASS	
+IND-DET-02	F03 indipendente · sonde	detrazione concordato 15.493,72	ESEGUITA	R-DET-01..05	247.9	247.9	PASS	
+IND-DET-03	F03 indipendente · sonde	detrazione concordato oltre 30.987,41	ESEGUITA	R-DET-01..05	0	0	PASS	
+IND-DET-04	F03 indipendente · sonde	detrazione libero fascia 1	ESEGUITA	R-DET-01..05	300	300	PASS	
+IND-DET-05	F03 indipendente · sonde	giovane 25 anni canone 6000: 20% = 1200	ESEGUITA	R-DET-01..05	1200	1200	PASS	
+IND-DET-06	F03 indipendente · sonde	giovane canone 12000: tetto 2000	ESEGUITA	R-DET-01..05	2000	2000	PASS	
+IND-DET-07	F03 indipendente · sonde	giovane canone 3000: minimo 991,60	ESEGUITA	R-DET-01..05	991.6	991.6	PASS	
+IND-DET-08	F03 indipendente · sonde	giovane 31 anni: escluso	ESEGUITA	R-DET-01..05	495.8	495.8	PASS	
+IND-DET-09	F03 indipendente · sonde	giovane 5° anno: escluso	ESEGUITA	R-DET-01..05	495.8	495.8	PASS	
+IND-DET-10	F03 indipendente · sonde	due conduttori: ripartizione	ESEGUITA	R-DET-01..05	247.9	247.9	PASS	
+IND-SUP-01	F03 indipendente · sonde	S=41,00 -> x1,30	ESEGUITA	R-SUP; R-MAG-A; R-SUP-07	[41,53.3]	[41,53.3]	PASS	
+IND-SUP-02	F03 indipendente · sonde	S=41,01 -> x1,25	ESEGUITA	R-SUP; R-MAG-A; R-SUP-07	[41.01,51.26]	[41.01,51.26]	PASS	
+IND-SUP-03	F03 indipendente · sonde	S=67,01 -> 80,40	ESEGUITA	R-SUP; R-MAG-A; R-SUP-07	[67.01,80.4]	[67.01,80.4]	PASS	
+IND-SUP-04	F03 indipendente · sonde	S=80,00 -> 80,40	ESEGUITA	R-SUP; R-MAG-A; R-SUP-07	[80,80.4]	[80,80.4]	PASS	
+IND-SUP-05	F03 indipendente · sonde	S=80,01 -> 80,01	ESEGUITA	R-SUP; R-MAG-A; R-SUP-07	[80.01,80.01]	[80.01,80.01]	PASS	
+IND-SUP-06	F03 indipendente · sonde	scoperto oltre limite: 10% capped a A+Mh+Ml	ESEGUITA	R-SUP; R-MAG-A; R-SUP-07	[40,52]	[40,52]	PASS	
+IND-SUP-07	F03 indipendente · sonde	tolleranza 2% esatta (limite incluso)	ESEGUITA	R-SUP; R-MAG-A; R-SUP-07	false	false	PASS	
+IND-SUP-08	F03 indipendente · sonde	tolleranza 4% oltre 67 (esatta 4%)	ESEGUITA	R-SUP; R-MAG-A; R-SUP-07	false	false	PASS	
+IND-PUN-01	F03 indipendente · sonde	P=4,5 -> subfascia 2	ESEGUITA	R-PUN-01..06	[4.5,5,2,false]	[4.5,5,2,false]	PASS	
+IND-PUN-02	F03 indipendente · sonde	P=5,99 non possibile; P=6 -> subfascia 1	ESEGUITA	R-PUN-01..06	[5.5,7,2,false]	[5.5,7,2,false]	PASS	
+IND-PUN-03	F03 indipendente · sonde	P=8 e N=8 -> j non ammessa	ESEGUITA	R-PUN-01..06	[8,8,1,false]	[8,8,1,false]	PASS	
+IND-PUN-04	F03 indipendente · sonde	19 escluso se alloggio <= 100	ESEGUITA	R-PUN-01..06	[0,0,3,false]	[0,0,3,false]	PASS	
+IND-PUN-05	F03 indipendente · sonde	19 conta se alloggio > 100	ESEGUITA	R-PUN-01..06	1	1	PASS	
+IND-PUN-06	F03 indipendente · sonde	6d+23 punto unico (k)	ESEGUITA	R-PUN-01..06	[1,1,3,false]	[1,1,3,false]	PASS	
+IND-PUN-07	F03 indipendente · sonde	elemento 15 senza elemento 14 (verifica coerenza)	ESEGUITA	R-PUN-01..06	[1,1,3,false]	[1,1,3,false]	PASS	
+IND-VAR-01	F03 indipendente · sonde	h+i incompatibili	ESEGUITA	R-MAG-*; R-VAL-05..08; R-ATT-02	true	true	PASS	
+IND-VAR-02	F03 indipendente · sonde	b con d positiva incompatibili	ESEGUITA	R-MAG-*; R-VAL-05..08; R-ATT-02	true	true	PASS	
+IND-VAR-03	F03 indipendente · sonde	j fuori subfascia 1	ESEGUITA	R-MAG-*; R-VAL-05..08; R-ATT-02	true	true	PASS	
+IND-VAR-04	F03 indipendente · sonde	c richiede spesa > 24 canoni base	ESEGUITA	R-MAG-*; R-VAL-05..08; R-ATT-02	true	true	PASS	
+IND-VAR-05	F03 indipendente · sonde	riduzione 10% senza attestazione bilaterale	ESEGUITA	R-MAG-*; R-VAL-05..08; R-ATT-02	true	true	PASS	
+IND-VAR-06	F03 indipendente · sonde	riduzione 11% fuori range	ESEGUITA	R-MAG-*; R-VAL-05..08; R-ATT-02	true	true	PASS	
+IND-VAR-07	F03 indipendente · sonde	classe G applica -5% automatico	ESEGUITA	R-MAG-*; R-VAL-05..08; R-ATT-02	-5	-5	PASS	
+IND-VAR-08	F03 indipendente · sonde	classe A2 d=+6 ammessa	ESEGUITA	R-MAG-*; R-VAL-05..08; R-ATT-02	[]	[]	PASS	
+IND-VAR-09	F03 indipendente · sonde	d=+5 con classe D -> E-RANGE	ESEGUITA	R-MAG-*; R-VAL-05..08; R-ATT-02	true	true	PASS	
+IND-VAR-10	F03 indipendente · sonde	canone offerto oltre il massimo -> Non conforme	ESEGUITA	R-MAG-*; R-VAL-05..08; R-ATT-02	"""Non conforme"""	"""Non conforme"""	PASS	
+IND-VAR-11	F03 indipendente · sonde	valore euro/mq sotto minimo -> E-VALORE	ESEGUITA	R-MAG-*; R-VAL-05..08; R-ATT-02	true	true	PASS	
+IND-AMB-01	F03 indipendente · sonde	stipula 2024 concordato fuori ambito	ESEGUITA	R-AMB-01..02	"[""E-FUORI-AMBITO""]"	"[""E-FUORI-AMBITO""]"	PASS	
+IND-AMB-02	F03 indipendente · sonde	stipula 2024 4+4 libero (non dipende dall'Accordo)	ESEGUITA	R-AMB-01..02	[]	"[""E-FUORI-AMBITO""]"	FAIL	Anomalia A-04
+IND-AMB-03	F03 indipendente · sonde	A/10 fuori ambito	ESEGUITA	R-AMB-01..02	"[""E-FUORI-AMBITO""]"	"[""E-FUORI-AMBITO""]"	PASS	
+IND-AMB-04	F03 indipendente · sonde	locatore impresa fuori ambito	ESEGUITA	R-AMB-01..02	"[""E-FUORI-AMBITO""]"	"[""E-FUORI-AMBITO""]"	PASS	
+IND-DAT-01	F03 indipendente · sonde	TC-DAT-05 6+2 01/02/2026 scadenza	ESEGUITA	R-DUR; R-REG; OBBLIGHI	"""2032-01-31"""	"""2032-01-31"""	PASS	
+IND-DAT-02	F03 indipendente · sonde	TC-DAT-05 RLI proroga 01/03/2032	ESEGUITA	R-DUR; R-REG; OBBLIGHI	"""2032-03-01"""	"""2032-03-01"""	PASS	
+IND-DAT-03	F03 indipendente · sonde	TC-DAT-05 fine proroga	ESEGUITA	R-DUR; R-REG; OBBLIGHI	"""2034-01-31"""	"""2034-01-31"""	PASS	
+IND-DAT-04	F03 indipendente · sonde	RLI 15/01+30 = 14/02 sabato -> 16/02	ESEGUITA	R-DUR; R-REG; OBBLIGHI	"""2026-02-16"""	"""2026-02-16"""	PASS	
+IND-DAT-05	F03 indipendente · sonde	comunicazione +60 = Lunedi dell'Angelo non slitta	ESEGUITA	R-DUR; R-REG; OBBLIGHI	"""2026-04-06"""	"""2026-04-06"""	PASS	
+IND-DAT-06	F03 indipendente · sonde	4+4 scadenze 4, 8, 12 anni	ESEGUITA	R-DUR; R-REG; OBBLIGHI	"[""2029-12-31"",""2033-12-31"",""2037-12-31""]"	"[""2029-12-31"",""2033-12-31"",""2037-12-31""]"	PASS	
+IND-DAT-07	F03 indipendente · sonde	disdetta 6 mesi prima 4+4	ESEGUITA	R-DUR; R-REG; OBBLIGHI	"""2029-06-30"""	"""2029-06-30"""	PASS	
+IND-DAT-08	F03 indipendente · sonde	decorrenza 29/02/2028: 1a scadenza 28/02/2031	ESEGUITA	R-DUR; R-REG; OBBLIGHI	"""2031-02-28"""	"""2031-02-27"""	FAIL	Anomalia A-05
+IND-DAT-09	F03 indipendente · sonde	decorrenza 31/01/2026: scadenza 30/01/2029	ESEGUITA	R-DUR; R-REG; OBBLIGHI	"""2029-01-30"""	"""2029-01-30"""	PASS	
+IND-DAT-10	F03 indipendente · sonde	4 ottobre festivo dal 2026 (L. 151/2025), non nel 2024 (venerdi)	ESEGUITA	R-DUR; R-REG; OBBLIGHI	[true,false]	[true,false]	PASS	
+IND-DAT-11	F03 indipendente · sonde	4 ottobre 2027 (lunedi) festivo -> slittamento	ESEGUITA	R-DUR; R-REG; OBBLIGHI	"""2027-10-05"""	"""2027-10-05"""	PASS	
+IND-DAT-12	F03 indipendente · sonde	Pasquetta 2027 = 29/03	ESEGUITA	R-DUR; R-REG; OBBLIGHI	"""2027-03-30"""	"""2027-03-30"""	PASS	
+IND-DAT-13	F03 indipendente · sonde	8 dicembre festivo	ESEGUITA	R-DUR; R-REG; OBBLIGHI	"""2026-12-09"""	"""2026-12-09"""	PASS	
+IND-DAT-14	F03 indipendente · sonde	2 giugno festivo -> slittamento	ESEGUITA	R-DUR; R-REG; OBBLIGHI	"""2026-06-03"""	"""2026-06-03"""	PASS	
+IND-DAT-15	F03 indipendente · sonde	festivita patronale locale non sposta termini fiscali (giorno feriale qualsiasi)	ESEGUITA	R-DUR; R-REG; OBBLIGHI	"""2026-08-07"""	"""2026-08-07"""	PASS	
+IND-CMP-01	F03 indipendente · sonde	confronto contiene 5 contratti	ESEGUITA	R-RED-01..03	"[""3+2"",""4+2"",""5+2"",""6+2"",""4+4""]"	"[""3+2"",""4+2"",""5+2"",""6+2"",""4+4""]"	PASS	
+IND-CMP-02	F03 indipendente · sonde	4+4 di pareggio: netto libero = netto concordato (+-1 euro)	ESEGUITA	R-RED-01..03	true	true	PASS	
+IND-PWA-01	F03 indipendente · browser Pixel 7 (412×915)	manifest: name, short_name, start_url, display standalone, icone 192 e 512 raggiungibili	ESEGUITA	PWA / F-14	—	[200,200]	PASS	
+IND-PWA-02	F03 indipendente · browser Pixel 7 (412×915)	icona maskable presente (consigliata per Android)	ESEGUITA	PWA / F-14	—	purpose assente	FAIL	Anomalia A-07
+IND-PWA-03	F03 indipendente · browser Pixel 7 (412×915)	meta viewport e lang=it	ESEGUITA	PWA / F-14	—	width=device-width, initial-scale=1	PASS	
+IND-PWA-04	F03 indipendente · browser Pixel 7 (412×915)	service worker attivo con ambito /PINEROLO_AFFITTI/	ESEGUITA	PWA / F-14	—	http://127.0.0.1:4176/PINEROLO_AFFITTI/	PASS	
+IND-PWA-05	F03 indipendente · browser Pixel 7 (412×915)	cache offline popolata (>=100 risorse)	ESEGUITA	PWA / F-14	—	102 risorse	PASS	
+IND-OFF-01	F03 indipendente · browser Pixel 7 (412×915)	ricarica offline mostra il calcolo (506,52)	ESEGUITA	Offline	—		PASS	
+IND-OFF-02	F03 indipendente · browser Pixel 7 (412×915)	fonte PDF dell'Accordo disponibile offline	ESEGUITA	Offline	—	200:289744	PASS	
+IND-OFF-03	F03 indipendente · browser Pixel 7 (412×915)	zone.geojson disponibile offline	ESEGUITA	Offline	—	200	PASS	
+IND-UI-01	F03 indipendente · browser Pixel 7 (412×915)	nessuno scorrimento orizzontale a 412 px su 13 sezioni	ESEGUITA	Usabilità smartphone / WCAG	—		PASS	
+IND-UI-02	F03 indipendente · browser Pixel 7 (412×915)	campi di input con etichetta accessibile	ESEGUITA	Usabilità smartphone / WCAG	—	"{""panoramica"":0,""immobile"":0,""superfici"":0,""dotazioni"":0,""variazioni"":0,""canoni"":0,""imposte"":0,""confronto"":0,""documenti"":0,""uffici"":0,""fonti"":0,""scadenze"":0,""pratiche"":0}"	PASS	
+IND-UI-03	F03 indipendente · browser Pixel 7 (412×915)	comandi con area di tocco >= 24 px (WCAG 2.5.8)	ESEGUITA	Usabilità smartphone / WCAG	—	"{""panoramica"":5,""immobile"":11,""superfici"":4,""dotazioni"":35,""variazioni"":9,""canoni"":4,""imposte"":12,""confronto"":4,""documenti"":48,""uffici"":18,""fonti"":107,""scadenze"":3,""pratiche"":2}"	FAIL	Anomalia A-08: le caselle hanno etichetta cliccabile ≥ 24 px; restano link di 15–21 px negli elenchi di Fonti e Documenti
+IND-EXP-01	F03 indipendente · browser Pixel 7 (412×915)	PDF scaricato	ESEGUITA	F-14	—	198517 byte	PASS	
+IND-EXP-02	F03 indipendente · browser Pixel 7 (412×915)	XLSX scaricato	ESEGUITA	F-14	—	8382 byte	PASS	
+IND-ZON-01	F03 indipendente · browser Pixel 7 (412×915)	tre pulsanti di zona (scelta manuale)	ESEGUITA	F-02	—	3	PASS	
+IND-CON-01	F03 indipendente · browser Pixel 7 (412×915)	nessun errore JavaScript in console	ESEGUITA	Qualità	—		PASS	
+IND-OPT-01	F03 indipendente · interpretazioni alternative non coperte dai test Codex	Q-06 'home': soglia sull'alloggio (A 40 + box 20 -> conv 56, base 40 -> x1,30 = 72,80)	ESEGUITA	Q-06; Q-08; Q-10; Q-16; Q-17; Q-24	72.8	72.8	PASS	
+IND-OPT-02	F03 indipendente · interpretazioni alternative non coperte dai test Codex	Q-06 predefinito: soglia su S_conv 56 -> x1,20 = 67,20	ESEGUITA	Q-06; Q-08; Q-10; Q-16; Q-17; Q-24	67.2	67.2	PASS	
+IND-OPT-03	F03 indipendente · interpretazioni alternative non coperte dai test Codex	Q-08 'noEH': e)+h) -> E-ARR-EH	ESEGUITA	Q-06; Q-08; Q-10; Q-16; Q-17; Q-24	true	true	PASS	
+IND-OPT-04	F03 indipendente · interpretazioni alternative non coperte dai test Codex	Q-08 predefinito: e)+h) ammesse	ESEGUITA	Q-06; Q-08; Q-10; Q-16; Q-17; Q-24	[]	[]	PASS	
+IND-OPT-05	F03 indipendente · interpretazioni alternative non coperte dai test Codex	Q-10 predefinito: h) al 5% -> E-RANGE	ESEGUITA	Q-06; Q-08; Q-10; Q-16; Q-17; Q-24	true	true	PASS	
+IND-OPT-06	F03 indipendente · interpretazioni alternative non coperte dai test Codex	Q-10 'partial': h) al 5% ammessa	ESEGUITA	Q-06; Q-08; Q-10; Q-16; Q-17; Q-24	[]	[]	PASS	
+IND-OPT-07	F03 indipendente · interpretazioni alternative non coperte dai test Codex	Q-16 'noAnnex': pertinenza senza riduzione 75% (100x168x0,48% = 80,64 invece di 60,48)	ESEGUITA	Q-06; Q-08; Q-10; Q-16; Q-17; Q-24	80.64	80.64	PASS	
+IND-OPT-08	F03 indipendente · interpretazioni alternative non coperte dai test Codex	Q-24: minimo ridotto con d=-5 predefinito cumulato; 'noStack' senza cumulo	ESEGUITA	Q-06; Q-08; Q-10; Q-16; Q-17; Q-24	[128.25,135]	[128.25,135]	PASS	
+IND-OPT-09	F03 indipendente · interpretazioni alternative non coperte dai test Codex	Q-17 'limitExtension' riduce il cumulato 6+2 su 8 anni (proroga oltre il 6° anno)	ESEGUITA	Q-06; Q-08; Q-10; Q-16; Q-17; Q-24	true	true	PASS	
+IND-NET-01	F03 indipendente · browser	Richieste di rete verso terzi navigando 13 sezioni senza consensi	ESEGUITA	Privacy §13.2	solo origine locale	solo 127.0.0.1:4176	PASS	
+IND-EXP-03	F03 indipendente · esportazioni	Contenuto del PDF esportato (pdftotext): 13 pagine, fogli Pratica, Confronto, Scadenze, Bozza All. 8, annualità	ESEGUITA	F-14; F-06	valori coerenti con TC-RED-01	506,52; 6.078,24; 607,82; 362,88; 5.107,54; RLI 02/02/2026 (31/01 sabato)	PASS	formattazione: interi senza decimali e senza simbolo € (A-10)
+IND-EXP-04	F03 indipendente · esportazioni	Contenuto dello XLSX (openpyxl): 9 fogli, celle numeriche	ESEGUITA	F-14	apribile, 9 fogli, valori numerici	apribile; Pratica, Confronto, Scadenze, Bozza All. 8, 3+2, 4+2, 5+2, 6+2, 4+4	PASS	nessun formato numerico/valuta applicato (A-10)
+IND-DOC-01	F03 indipendente · fonti	Risoluzione dei 13 collegamenti ai moduli e allegati (All03, All08, All10, All11, RLI modello e istruzioni, IMU, firmatari, Accordo, prospetto MEF, All00, All01)	ESEGUITA	F-10; F-12	tutti risolti in FONTI/	13/13 risolti	PASS	
+IND-DOC-02	F03 indipendente · fonti	Catalogo fonti: campo url valorizzato	ESEGUITA	F-12	URL ufficiale per ogni fonte	18/77 con URL valido; 6 frammenti malformati (non mostrati dall'app); 53 vuoti	FAIL	Anomalia A-09
+IND-DOC-03	F03 indipendente · fonti	Valori attesi di CASI_TEST (49 importi e date) presenti nelle asserzioni Codex	ESEGUITA	CASI_TEST	tutti presenti	48/49 testuali; 423,36 (TC-IMU-05) verificato come somma di unità	PASS	le asserzioni non sono state ammorbidite
+IND-DAT-16	F03 indipendente · fonti	Festività del 4 ottobre dal 2026	ESEGUITA (ricerca normativa)	R-REG; calendario	L. 8/10/2025 n. 151, GU 236 del 10/10/2025, in vigore 01/01/2026	implementata da Codex dal 2026	PASS	integrazione corretta non presente in F01
+IND-ZON-02	F03 indipendente · cartografia	Sovrapposizione dei poligoni GeoJSON sulla carta raster dell'Accordo (trasformazione inversa del metadato)	ESEGUITA (visiva)	R-ZON-02; F-02	confini aderenti alle campiture	confini aderenti a rosso e blu; nessuna campitura omessa	PASS	digitalizzazione del raster corretta
+IND-ZON-03	F03 indipendente · cartografia	Posizione dei 10 punti di controllo Codex sulla carta	ESEGUITA (visiva)	R-ZON-02	sugli incroci dichiarati	sugli incroci dichiarati (centro-nord ed est)	PASS	punti tutti concentrati in centro-nord ed est
+IND-ZON-04	F03 indipendente · cartografia	Georeferenziazione su punti indipendenti (Nominatim/OSM): cimitero, Piazza d'Armi, ospedale, Le Due Valli, Piazza Vittorio Veneto, Piazza Cavour, Piazza San Donato	ESEGUITA (visiva)	R-ZON-02; F-02	scarto ≤ 5 m (F01 §3)	scarti stimati 80–120 m, sistematicamente verso est, lontano dai punti di controllo	FAIL	Anomalia A-01
+IND-ZON-05	F03 indipendente · cartografia	Ospedale E. Agnelli (via Brigata Cagliari 39), Area 2 secondo F01 §3	ESEGUITA	F-02	Area 2 o W-ZONA-CONFINE	"""Area indicativa 1"", 107 m dal confine, nessun avviso"	FAIL	Anomalia A-01
+IND-ZON-06	F03 indipendente · cartografia	Indipendenza dei 22 punti di test/zone.json	ESEGUITA (revisione)	F-02	punti di verità a terra	coppie pixel/coordinate generate con la stessa trasformazione: verificano la coerenza interna, non la precisione	INFO	Anomalia A-01
