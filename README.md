@@ -5,13 +5,19 @@ Applicazione web installabile per simulare una locazione abitativa intera a Pine
 ## Uso
 
 - All’apertura trovi l’esempio della fase F01. Seleziona **Nuova pratica** per partire da dati vuoti.
-- In **Immobile e zona** scegli manualmente **rossa** (1, Centro), **blu** (2, Semicentro) o **grigia** (3, Periferia). La carta, le coordinate e il GPS sono indicativi. Il punto sulla carta non cambia la scelta.
-- Inserisci le misure e le dotazioni. Verifica le maggiorazioni e i requisiti documentali. In **Canoni** puoi specificare un valore al metro quadrato o verificare una proposta per ogni durata.
+- In **Immobile e zona** scegli manualmente **rossa** (1, Centro), **blu** (2, Semicentro) o **grigia** (3, Periferia). I confini digitalizzati e il punto sulla carta sono indicativi. GPS, coordinate e tocco spostano il punto. Senza una scelta esplicita, i quattro concordati restano sospesi. Il 4+4 è indipendente dalla zona e può avere stipula precedente al 2025. Le simulazioni fiscali partono dal 2025.
+- Inserisci le misure e le dotazioni. Per il secondo servizio (14) indica prima quello completo (13). Per gli altri (15) servono sia 13 sia 14. Verifica le maggiorazioni e i requisiti documentali. In **Canoni** puoi specificare un valore al metro quadrato o verificare una proposta per ogni durata.
 - Compila **Imposte e residenza** e **Confronto**. Verifica l’anno fiscale, le ipotesi e le voci escluse prima di usare i risultati.
 - Usa **Salva** per mantenere la pratica sul dispositivo. **Le mie pratiche** permette di riaprirla, cancellarla o importare un JSON. **Esporta** produce PDF, Excel e backup JSON. Il calendario iCalendar è nello scadenzario.
 - Per l’installazione su Android usa Chrome, menu **Aggiungi a schermata Home**, poi **Installa**. Su PC usa l’icona di installazione in Chrome o Edge. Attendi **Disponibile offline** prima di scollegarti. I dati personali risiedono in IndexedDB nel browser, senza cifratura applicativa. I file esportati contengono dati personali.
 
-Il [rapporto F02](RAPPORTO_F02.md) riporta i risultati, i limiti e le istruzioni di pubblicazione.
+## Documenti offline e aggiornamenti
+
+La prima installazione salva circa 4,1 MB per interfaccia, carta indicativa, calcoli ed esportazioni. In **Regole e fonti → Fonti offline** puoi scaricare le 77 fonti (29,8 MB) e, separatamente, i 9 documenti F01 (3,0 MB). Per un singolo file usa **Scarica offline** accanto al nome nell’archivio. I collegamenti ai siti ufficiali richiedono la connessione.
+
+Resta nella sezione fino a download completato. Se interrompi, riprendi dai file mancanti. Puoi rimuovere le copie in qualsiasi momento senza perdere le pratiche. Gli aggiornamenti conservano le copie facoltative con la stessa impronta. Chi aggiorna da F02 deve scegliere nuovamente i documenti da mantenere.
+
+Il [rapporto F04](RAPPORTO_F04.md) descrive le 14 anomalie, i test, i limiti fiscali e cartografici e lo stato di Pages. Il [rapporto F02](RAPPORTO_F02.md) documenta la versione precedente.
 
 ## Sviluppo e collaudo
 
