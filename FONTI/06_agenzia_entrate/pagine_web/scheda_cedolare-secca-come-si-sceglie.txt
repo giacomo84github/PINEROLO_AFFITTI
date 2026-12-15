@@ -1,0 +1,21 @@
+FONTE: https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/cedolare-secca/cedolare-secca-come-si-sceglie
+ACQUISITO IL: 2026-12-15 (estrazione testuale automatica della pagina HTML pubblica; formattazione semplificata)
+==============================================================================
+Software di controllo RLI 
+ Specifiche tecniche 
+Come si sceglie
+L’opzione per il regime della cedolare secca può essere esercitata alla registrazione del contratto o nelle annualità successive.
+Alla registrazione del contratto l’opzione deve essere effettuata con il modello RLI utilizzato per la registrazione dell’atto stesso.
+L’opzione nelle annualità successive va esercitata, entro 30 giorni dalla scadenza dell’annualità precedente utilizzando il modello RLI. Allo stesso modo, si può scegliere la cedolare in sede di proroga, anche tacita, del contratto di locazione sempre entro 30 giorni dal momento della proroga. 
+ L’esercizio o la modifica dell’opzione può essere effettuata:
+utilizzando i servizi telematici dell’Agenzia (software RLI o RLI-web)
+presentando il modello RLI, debitamente compilato, allo stesso ufficio dove è stato registrato il contratto.
+Per i contratti per i quali non c’è l’obbligo di registrazione in termine fisso (locazioni “brevi”, di durata complessiva nell’anno non superiore a 30 giorni), il locatore può applicare la cedolare secca direttamente nella dichiarazione dei redditi relativa al periodo d’imposta nel quale è prodotto il reddito, oppure esercitare l’opzione in sede di registrazione in caso d’uso o di registrazione volontaria del contratto.
+Chi decide di avvalersi della cedolare secca ha l’obbligo di comunicarlo preventivamente all’inquilino con lettera raccomandata. Con la comunicazione il locatore rinuncia alla facoltà di chiedere l’aggiornamento del canone, anche se era previsto nel contratto, incluso quello per adeguamento Istat. Per i contratti di locazione di durata complessiva nell’anno inferiore a trenta giorni (per i quali non vige l’obbligo di registrazione) e per quelli in cui è indicata espressamente la rinuncia, a qualsiasi titolo, all’aggiornamento del canone, non è necessario inviare al conduttore alcuna comunicazione.
+Link correlati
+Cedolare secca
+Videoconferenza sul modello RLI (slide)
+Modello F24 Elementi identificativi
+Trova l'ufficio
+Codici ufficio da utilizzare per il versamento delle annualità successive
+Guarda il video su YouTube

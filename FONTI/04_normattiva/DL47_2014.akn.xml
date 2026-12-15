@@ -1,0 +1,1793 @@
+<?xml version="1.0" encoding="UTF-8"?><akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:eli="http://data.europa.eu/eli/ontology#" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:gu="http://www.gazzettaufficiale.it/eli/" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:na="http://www.normattiva.it/eli/" xmlns:nakn="http://normattiva.it/akn/vocabulary" xmlns:nrdfa="http://www.normattiva.it/rdfa/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfa="http://www.w3.org/1999/xhtml#">
+    <act name="monovigente">
+        <meta>
+            <identification source="">
+                <FRBRWork>
+                    <FRBRthis value="/akn/it/act/decreto-legge/stato/2014-03-28/47/!main"/>
+                    <FRBRuri value="/akn/it/act/decreto-legge/stato/2014-03-28/47"/>
+                    <FRBRalias name="urn:nir" value="urn:nir:stato:decreto.legge:2014-03-28;47"/>
+                    <FRBRalias name="eli" value="eli/id/2014/03/28/14G00059/CONSOLIDATED/20261201"/>
+                    <FRBRdate date="2014-03-28" name=""/>
+                    <FRBRauthor as="#author" href=""/>
+                    <preservation>
+                        <nrdfa:eli about="na:id/2014/03/28/14G00059/CONSOLIDATED/20261201" aknrelname="eli/id/2014/03/28/14G00059/CONSOLIDATED/20261201">
+                            <nrdfa:span property="rdf:type" resource="eli:LegalResource"/>
+                            <nrdfa:span content="Misure urgenti per l'emergenza abitativa, per il mercato delle costruzioni e per Expo 2015. (14G00059)  " lang="it" property="eli:title" xml:lang="it"/>
+                            <nrdfa:span content="http://www.normattiva.it/eli/id/{yyyy}/{mm}/{dd}/{codiceRedazionale}/{tipoVersione}" property="eli:uri_schema"/>
+                            <nrdfa:span content="14G00059" property="eli:id_local"/>
+                            <nrdfa:span property="eli:type_document" resource="gu:tables/resource-type#DECRETO-LEGGE"/>
+                            <nrdfa:span content="2014-03-28" datatype="xsd:date" property="eli:date_document"/>
+                            <nrdfa:span property="eli:version" resource="gu:tables/versions#ORIGINAL"/>
+                        </nrdfa:eli>
+                    </preservation>
+                    <FRBRcountry value="it"/>
+                </FRBRWork>
+                <FRBRExpression>
+                    <FRBRthis value="/akn/it/act/decreto-legge/stato/2014-03-28/47/ita@2026-12-01/!main"/>
+                    <FRBRuri value="/akn/it/act/decreto-legge/stato/2014-03-28/47/ita@2026-12-01"/>
+                    <FRBRdate date="2026-12-01" name=""/>
+                    <FRBRauthor as="#author" href=""/>
+                    <preservation>
+                        <nrdfa:eli about="na:id/2014/03/28/14G00059/CONSOLIDATED/20261201/ita">
+                            <nrdfa:span property="rdf:type" resource="eli:LegalExpression"/>
+                            <nrdfa:span property="eli:realizes" resource="na:id/2014/03/28/14G00059/CONSOLIDATED/20261201"/>
+                            <nrdfa:span property="eli:is_embodied_by" resource="na:id/2014/03/28/14G00059/CONSOLIDATED/20261201/ita/akn"/>
+                            <nrdfa:span property="eli:language" resource="http://publications.europa.eu/resource/authority/language/ITA"/>
+                            <nrdfa:span property="eli:publisher_agent" resource="http://www.ipzs.it"/>
+                        </nrdfa:eli>
+                    </preservation>
+                    <FRBRlanguage language="ita"/>
+                </FRBRExpression>
+                <FRBRManifestation>
+                    <FRBRthis value="/akn/it/act/decreto-legge/stato/2014-03-28/47/ita@2026-12-01/!main.xml"/>
+                    <FRBRuri value="/akn/it/act/decreto-legge/stato/2014-03-28/47/ita@2026-12-01.xml"/>
+                    <FRBRdate date="2014-03-28" name=""/>
+                    <FRBRauthor as="#author" href=""/>
+                    <preservation>
+                        <nrdfa:eli about="na:id/2014/03/28/14G00059/CONSOLIDATED/20261201/ita/akn">
+                            <nrdfa:span property="rdf:type" resource="eli:Format"/>
+                            <nrdfa:span property="eli:format" resource="http://www.iana.org/assignments/media-types/xml"/>
+                        </nrdfa:eli>
+                    </preservation>
+                </FRBRManifestation>
+            </identification>
+            <publication date="2014-03-28" name="" number="73" showAs=""/>
+            <lifecycle source="">
+                <eventRef date="2014-03-28" eId="eventRef_0" source="ro1"/>
+                <eventRef date="2014-04-07" eId="eventRef_1" source="rp1"/>
+                <eventRef date="2014-05-27" eId="eventRef_2" source="rp2"/>
+                <eventRef date="2014-09-12" eId="eventRef_3" source="rp3"/>
+                <eventRef date="2015-07-22" eId="eventRef_4" source="rp4"/>
+                <eventRef date="2016-04-19" eId="eventRef_5" source="rp5"/>
+                <eventRef date="2017-02-20" eId="eventRef_6" source="rp6"/>
+                <eventRef date="2017-08-14" eId="eventRef_7" source="rp7"/>
+                <eventRef date="2017-12-29" eId="eventRef_8" source="rp8"/>
+                <eventRef date="2019-12-31" eId="eventRef_9" source="rp9"/>
+                <eventRef date="2020-02-29" eId="eventRef_10" source="rp10"/>
+                <eventRef date="2024-12-31" eId="eventRef_11" source="rp11"/>
+                <eventRef date="2026-07-03" eId="eventRef_12" source="rp12"/>
+                <eventRef date="2026-11-30" eId="eventRef_13" source="rp13"/>
+            </lifecycle>
+            <analysis source="">
+                <activeModifications>
+                    <textualMod eId="amod_0" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:2014-03-28;47#1"/>
+                        <destination href="urn:nir:stato:decreto.legge:2013-08-31;102#6"/>
+                        <new>
+                            <nakn:text>, convertito con modificazioni dalla L. 23 maggio 2014, n. 80 (in G.U. 27/05/2014, n. 121), ha disposto (con l'art. 1, comma 1) la modifica dell'art. 6, comma 4; (con l'art. 1, comma 2) la modifica dell'art. 6, comma 5.</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="amod_1" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:2014-03-28;47#2"/>
+                        <destination href="urn:nir:stato:legge:1998-12-09;431#11"/>
+                        <new>
+                            <nakn:text>, convertito con modificazioni dalla L. 23 maggio 2014, n. 80 (in G.U. 27/05/2014, n. 121), ha disposto (con l'art. 2, commi 1, lettera a), e 1-bis) la modifica dell'art. 11, comma 3; (con l'art. 2, comma 1, lettera b)) la modifica dell'art. 11, comma 6; (con l'art. 2, comma 1, lettera c)) la modifica dell'art. 11, comma 7.</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="amod_2" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:2014-03-28;47#3"/>
+                        <destination href="urn:nir:stato:decreto.legge:2008-06-25;112#13"/>
+                        <new>
+                            <nakn:text>, convertito con modificazioni dalla L. 23 maggio 2014, n. 80 (in G.U. 27/05/2014, n. 121), ha disposto (con l'art. 3, comma 1, lettera a)) la modifica dell'art. 13, comma 1; (con l'art. 3, comma 1, lettera b)) l'introduzione dei commi 2-bis, 2-ter e 2-quater all'art. 13.</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="amod_3" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:2014-03-28;47#3"/>
+                        <destination href="urn:nir:stato:legge:2013-12-27;147#"/>
+                        <new>
+                            <nakn:text>, convertito con modificazioni dalla L. 23 maggio 2014, n. 80 (in G.U. 27/05/2014, n. 121), nell'introdurre il comma 2-ter all'art. 13 del D.L. 25 giugno 2008, n. 112 (in S.O. n. 152 relativo alla G.U. 25/6/2008, n. 147), convertito con modificazioni dalla L. 6 agosto 2008, n. 133 (in S.O. n. 196 relativo alla G.U. 21/08/2008, n. 195), ha conseguentemente disposto (con l'art. 3, comma 1, lettera b)) la modifica dell'art. 1, comma 48, lettera c).</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="amod_4" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:2014-03-28;47#7"/>
+                        <destination href="urn:nir:stato:decreto.legge:2013-06-04;63#16"/>
+                        <new>
+                            <nakn:text>, convertito con modificazioni dalla L. 23 maggio 2014, n. 80 (in G.U. 27/05/2014, n. 121), ha disposto (con l'art. 7, commi 2-bis e 2-ter) la modifica dell'art. 16, comma 2.</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="amod_5" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:2014-03-28;47#9"/>
+                        <destination href="urn:nir:stato:legge:1998-12-09;431#2"/>
+                        <new>
+                            <nakn:text>, convertito con modificazioni dalla L. 23 maggio 2014, n. 80 (in G.U. 27/05/2014, n. 121), nel modificare l'art. 3, comma 2 del D.Lgs. 14 marzo 2011, n. 23 (in G.U. 23/03/2011, n. 67), ha conseguentemente disposto (con l'art. 9, comma 1) la modifica dell'art. 2, comma 3.</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="amod_6" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:2014-03-28;47#9"/>
+                        <destination href="urn:nir:stato:legge:1998-12-09;431#8"/>
+                        <new>
+                            <nakn:text>, convertito con modificazioni dalla L. 23 maggio 2014, n. 80 (in G.U. 27/05/2014, n. 121), nel modificare l'art. 3, comma 2 del D.Lgs. 14 marzo 2011, n. 23 (in G.U. 23/03/2011, n. 67), ha conseguentemente disposto (con l'art. 9, comma 1) la modifica dell'art. 8.</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="amod_7" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:2014-03-28;47#9"/>
+                        <destination href="urn:nir:stato:decreto.legislativo:2011-03-14;23#3"/>
+                        <new>
+                            <nakn:text>, convertito con modificazioni dalla L. 23 maggio 2014, n. 80 (in G.U. 27/05/2014, n. 121), ha disposto (con l'art. 9, commi 1 e 2-bis) la modifica dell'art. 3, comma 2; (con l'art. 9, comma 2) l'introduzione del comma 6-bis all'art. 3.</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="amod_8" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:2014-03-28;47#9 bis"/>
+                        <destination href="urn:nir:stato:decreto.legge:2011-12-06;201#13"/>
+                        <new>
+                            <nakn:text>, convertito con modificazioni dalla L. 23 maggio 2014, n. 80 (in G.U. 27/05/2014, n. 121), ha disposto (con l'art. 9-bis, commi 1 e 2) la modifica dell'art. 13, comma 2.</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="amod_9" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:2014-03-28;47#10"/>
+                        <destination href="urn:nir:stato:decreto.legge:2012-06-22;83#12"/>
+                        <new>
+                            <nakn:text>, convertito con modificazioni dalla L. 23 maggio 2014, n. 80 (in G.U. 27/05/2014, n. 121), ha disposto (con l'art. 10, comma 10-ter) la modifica dell'art. 12, comma 9.</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="amod_10" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:2014-03-28;47#10 ter"/>
+                        <destination href="urn:nir:stato:decreto.del.presidente.della.repubblica:2001-06-06;380#3"/>
+                        <new>
+                            <nakn:text>, convertito con modificazioni dalla L. 23 maggio 2014, n. 80 (in G.U. 27/05/2014, n. 121), ha disposto (con l'art. 10-ter, comma 1) la modifica dell'art. 3, comma 1, lettera e-5).</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="amod_11" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:2014-03-28;47#10 quater"/>
+                        <destination href="urn:nir:stato:decreto.legislativo:2005-06-20;122#5"/>
+                        <new>
+                            <nakn:text>, convertito con modificazioni dalla L. 23 maggio 2014, n. 80 (in G.U. 27/05/2014, n. 121), ha disposto (con l'art. 10-quater, comma 1, lettera a)) l'introduzione del comma 1-bis all'art. 5.</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="amod_12" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:2014-03-28;47#10 quater"/>
+                        <destination href="urn:nir:stato:decreto.legislativo:2005-06-20;122#9"/>
+                        <new>
+                            <nakn:text>, convertito con modificazioni dalla L. 23 maggio 2014, n. 80 (in G.U. 27/05/2014, n. 121), ha disposto (con l'art. 10-quater, comma 1, lettera b)) la modifica dell'art. 9, comma 1.</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="amod_13" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:2014-03-28;47#10 quater"/>
+                        <destination href="urn:nir:stato:decreto.legislativo:2005-06-20;122#10"/>
+                        <new>
+                            <nakn:text>, convertito con modificazioni dalla L. 23 maggio 2014, n. 80 (in G.U. 27/05/2014, n. 121), ha disposto (con l'art. 10-quater, comma 1, lettera c)) la modifica dell'art. 10, comma 1.</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="amod_14" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:2014-03-28;47#12"/>
+                        <destination href="urn:nir:stato:decreto.legislativo:2006-04-12;163#37"/>
+                        <new>
+                            <nakn:text>, convertito con modificazioni dalla L. 23 maggio 2014, n. 80 (in G.U. 27/05/2014, n. 121), ha disposto (con l'art. 12, commi 1, 4 e 5) la modifica dell'art. 37, comma 11; (con l'art. 12, comma 8) l'abrogazione del comma 13 dell'art. 37; (con l'art. 12, comma 10) la modifica dell'art. 37, comma 13.</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="amod_15" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:2014-03-28;47#12"/>
+                        <destination href="urn:nir:stato:decreto.del.presidente.della.repubblica:2010-10-05;207#Allegato A"/>
+                        <new>
+                            <nakn:text>, convertito con modificazioni dalla L. 23 maggio 2014, n. 80 (in G.U. 27/05/2014, n. 121), ha disposto (con l'art. 12, commi 3, 4 e 5) la modifica dell' Allegato A.</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="amod_16" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:2014-03-28;47#12"/>
+                        <destination href="urn:nir:stato:decreto.del.presidente.della.repubblica:2010-10-05;207#92"/>
+                        <new>
+                            <nakn:text>, convertito con modificazioni dalla L. 23 maggio 2014, n. 80 (in G.U. 27/05/2014, n. 121), ha disposto (con l'art. 12, commi 9 e 10) la modifica dell'art. 92, comma 2.</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="amod_17" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:2014-03-28;47#12"/>
+                        <destination href="urn:nir:stato:decreto.del.presidente.della.repubblica:2010-10-05;207#107"/>
+                        <new>
+                            <nakn:text>, convertito con modificazioni dalla L. 23 maggio 2014, n. 80 (in G.U. 27/05/2014, n. 121), ha disposto (con l'art. 12, commi 3, 4 e 5) la modifica dell'art. 107 comma 2.</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="amod_18" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:2014-03-28;47#12"/>
+                        <destination href="urn:nir:stato:decreto.del.presidente.della.repubblica:2010-10-05;207#108"/>
+                        <new>
+                            <nakn:text>, convertito con modificazioni dalla L. 23 maggio 2014, n. 80 (in G.U. 27/05/2014, n. 121), ha disposto (con l'art. 12, commi 3, 4 e 5) la modifica dell'art. 108, comma 1.</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="amod_19" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:2014-03-28;47#12"/>
+                        <destination href="urn:nir:stato:decreto.del.presidente.della.repubblica:2010-10-05;207#109"/>
+                        <new>
+                            <nakn:text>, convertito con modificazioni dalla L. 23 maggio 2014, n. 80 (in G.U. 27/05/2014, n. 121), ha disposto (con l'art. 12, comma 3) l'abrogazione dei commi 1 e 3 dell'art. 109; (con l'art. 12, commi 3, 4 e 5) la modifica dell'art. 109 commi 1, 2 e 3.</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="amod_20" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:2014-03-28;47#12"/>
+                        <destination href="urn:nir:stato:decreto.del.presidente.della.repubblica:2010-10-05;207#357"/>
+                        <new>
+                            <nakn:text>, convertito con modificazioni dalla L. 23 maggio 2014, n. 80 (in G.U. 27/05/2014, n. 121), ha disposto (con l'art. 12, comma 11) la modifica dell'art. 357, comma 19.</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="amod_21" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:2014-03-28;47#13"/>
+                        <destination href="urn:nir:stato:legge:2007-12-24;244#"/>
+                        <new>
+                            <nakn:text>, convertito con modificazioni dalla L. 23 maggio 2014, n. 80 (in G.U. 27/05/2014, n. 121), ha disposto (con l'art. 13, comma 1) la modifica dell'art. 2, comma 8.</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="amod_22" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:2014-03-28;47#13"/>
+                        <destination href="urn:nir:stato:decreto.legislativo:2011-03-14;23#10"/>
+                        <new>
+                            <nakn:text>, convertito con modificazioni dalla L. 23 maggio 2014, n. 80 (in G.U. 27/05/2014, n. 121), ha disposto (con l'art. 13, comma 3) la modifica dell'art. 10, comma 4.</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="amod_23" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:2014-03-28;47#13"/>
+                        <destination href="urn:nir:stato:decreto.legge:2013-04-26;43#5"/>
+                        <new>
+                            <nakn:text>, convertito con modificazioni dalla L. 23 maggio 2014, n. 80 (in G.U. 27/05/2014, n. 121), ha disposto (con l'art. 13, comma 2) la modifica dell'art. 5, comma 1, lettera c).</nakn:text>
+                        </new>
+                    </textualMod>
+                </activeModifications>
+                <passiveModifications>
+                    <textualMod eId="pmod_0" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_1"/>
+                        <new>
+                            <nakn:text>((e agevolazioni per i comuni che acquisiscono in locazione immobili da privati per contrastare l'emergenza abitativa))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_1" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_2"/>
+                        <new>
+                            <nakn:text>((e, tenendo conto anche delle disponibilita' del Fondo, per sostenere le iniziative intraprese dai Comuni e dalle regioni))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_2" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_3"/>
+                        <new>
+                            <nakn:text>((imprese di costruzione ed altri soggetti imprenditoriali,))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_3" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_4"/>
+                        <new>
+                            <nakn:text>((, ovvero attraverso la rinegoziazione delle locazioni esistenti per consentire alle parti, con il supporto delle organizzazioni di rappresentanza dei proprietari e degli inquilini, la stipula di un nuovo contratto a canone inferiore. Le procedure previste per gli sfratti per morosita' si applicano alle locazioni di cui al presente comma, anche se per finita locazione))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_4" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_5"/>
+                        <new>
+                            <nakn:text>((, sentiti i comuni,))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_5" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_6"/>
+                        <new>
+                            <nakn:text>((istituito dall'articolo))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_6" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_7"/>
+                        <new>
+                            <nakn:text>((e le province autonome di Trento e di Bolzano))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_7" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_8"/>
+                        <new>
+                            <nakn:text>((e dalle province autonome di Trento e di Bolzano))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_8" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_9"/>
+                        <new>
+                            <nakn:text>((imprese di costruzione ed altri soggetti imprenditoriali,))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_9" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_10"/>
+                        <new>
+                            <nakn:text>((1-bis. L'applicazione da parte dei comuni, al fine di contrastare l'emergenza abitativa, delle disposizioni di cui all'articolo 11, comma 3, della legge 9 dicembre 1998, n. 431, come modificato dal comma 1 del presente articolo, costituisce titolo di preferenza nell'assegnazione di contributi pubblici per qualsiasi tipo di edilizia economica e popolare. 
+ 1-ter. I contributi di cui all'articolo 6, comma 5, del decreto-legge 31 agosto 2013, n. 102, convertito, con modificazioni, dalla legge 28 ottobre 2013, n. 124, vengono erogati dai comuni in forme tali da assicurare la sanatoria della morosita', anche utilizzando la modalita' di cui al terzo periodo del citato comma 3 dell'articolo 11 della legge 9 dicembre 1998, n. 431))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_10" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_11"/>
+                        <new>
+                            <nakn:text>((e le autonomie))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_11" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_12"/>
+                        <new>
+                            <nakn:text>((dei comuni, degli enti pubblici anche territoriali, nonche'))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_12" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_13"/>
+                        <new>
+                            <nakn:text>((Il suddetto decreto dovra' tenere conto anche della possibilita' di favorire la dismissione degli alloggi nei condomini misti nei quali la proprieta' pubblica e' inferiore al 50 per cento oltre che in quelli inseriti in situazioni abitative estranee all'edilizia residenziale pubblica, al fine di conseguire una razionalizzazione del patrimonio e una riduzione degli oneri a carico della finanza locale))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_13" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_14"/>
+                        <new>
+                            <nakn:text>((esclusivamente))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_14" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_15"/>
+                        <new>
+                            <nakn:text>((o di acquisto))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_15" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_16"/>
+                        <new>
+                            <nakn:text>((da parte dei conduttori))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_16" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_17"/>
+                        <new>
+                            <nakn:text>((A tali contributi hanno accesso anche i soci assegnatari di alloggi di cooperative edilizie a proprieta' indivisa per l'acquisizione dell'alloggio, posto in vendita a seguito di procedure concorsuali))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_17" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_18"/>
+                        <new>
+                            <nakn:text>((data di entrata in vigore della presente disposizione))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_18" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_19"/>
+                        <new>
+                            <nakn:text>((2-ter. All'articolo 1, comma 48, lettera c), della legge 27 dicembre 2013, n. 147, dopo le parole: "monogenitoriali con figli minori" sono inserite le seguenti: ", da parte dei conduttori di alloggi di proprieta' degli Istituti autonomi per le case popolari, comunque denominati"))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_19" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_20"/>
+                        <new>
+                            <nakn:text>((1-bis. Gli alloggi concessi ai sensi dell'articolo 18 del decreto-legge 13 maggio 1991, n. 152, convertito, con modificazioni, dalla legge 12 luglio 1991, n. 203, e successive modificazioni, rimangono in godimento del locatario anche qualora il locatario stesso sia riformato totalmente o parzialmente per malattia, anche non dipendente da cause di servizio. Nel caso di pensionamento dell'assegnatario, i predetti alloggi rimangono assegnati in locazione per un periodo di ulteriori tre anni dalla cessazione dall'incarico. Nel caso di decesso dell'assegnatario, i predetti alloggi rimangono assegnati in locazione al coniuge o agli aventi diritto, che ne facciano richiesta, per un periodo di ulteriori tre anni a partire dal decesso dell'assegnatario. 
+ 1-ter. Gli alloggi finanziati in tutto o in parte ai sensi dell'articolo 18 del decreto-legge 13 maggio 1991, n. 152, convertito, con modificazioni, dalla legge 12 luglio 1991, n. 203, possono essere alienati dagli enti proprietari e trasferiti in proprieta' agli assegnatari, prima del periodo indicato al punto 5 della deliberazione del Comitato interministeriale per la programmazione economica del 20 dicembre 1991, pubblicata nella Gazzetta Ufficiale n. 15 del 20 gennaio 1992, e prima del periodo eventualmente indicato da convenzioni speciali concernenti i singoli interventi. Nel caso in cui l'assegnatario acquisti l'immobile esso viene automaticamente liberato dal vincolo di destinazione))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_20" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_21"/>
+                        <new>
+                            <nakn:text>((Programma))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_21" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_22"/>
+                        <new>
+                            <nakn:text>((quattro mesi))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_22" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_23"/>
+                        <new>
+                            <nakn:text>((il Ministro delle infrastrutture e dei trasporti, il Ministro dell'economia e delle finanze e il Ministro per gli affari regionali e le autonomie))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_23" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_24"/>
+                        <new>
+                            <nakn:text>((i criteri per la formulazione di un Programma))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_24" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_25"/>
+                        <new>
+                            <nakn:text>((di edilizia residenziale pubblica))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_25" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_26"/>
+                        <new>
+                            <nakn:text>((dei comuni e))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_26" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_27"/>
+                        <new>
+                            <nakn:text>((costituiti anche in forma societaria, e degli enti di edilizia residenziale pubblica aventi le stesse finalita' degli IACP))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_27" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_28"/>
+                        <new>
+                            <nakn:text>((1-bis. Entro trenta giorni dalla data di entrata in vigore della legge di conversione del presente decreto, le regioni trasmettono al Ministero delle infrastrutture e dei trasporti gli elenchi, predisposti dai comuni e dagli IACP, comunque denominati, delle unita' immobiliari che, con interventi di manutenzione ed efficientamento di non rilevante entita', siano resi prontamente disponibili per le assegnazioni))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_28" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_29"/>
+                        <new>
+                            <nakn:text>((Il Programma))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_29" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_30"/>
+                        <new>
+                            <nakn:text>((rivenienti dalle revoche di cui all'articolo 32, commi 2 e 3, del decreto-legge 6 luglio 2011, n. 98, convertito, con modificazioni, dalla legge 15 luglio 2011, n. 111, e successive modificazioni))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_30" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_31"/>
+                        <new>
+                            <nakn:text>((del Programma))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_31" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_32"/>
+                        <new>
+                            <nakn:text>((con priorita'))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_32" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_33"/>
+                        <new>
+                            <nakn:text>((, a condizione che i soggetti appartenenti a tali categorie siano collocati utilmente nelle graduatorie comunali per l'accesso ad alloggi di edilizia residenziale pubblica))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_33" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_34"/>
+                        <new>
+                            <nakn:text>((due mesi))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_34" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_35"/>
+                        <new>
+                            <nakn:text>((, nonche' agli enti di edilizia residenziale aventi le stesse finalita' degli IACP))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_35" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_36"/>
+                        <new>
+                            <nakn:text>((9-bis. Il Governo riferisce alle competenti Commissioni parlamentari circa lo stato di attuazione del Programma di recupero di cui al presente articolo decorsi sei mesi dall'emanazione del decreto di cui al comma 1 e successivamente ogni sei mesi, fino alla completa attuazione del Programma))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_36" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_37"/>
+                        <new>
+                            <nakn:text>((Qualora un comune, una provincia, una citta' metropolitana, una regione o altro ente pubblico di cui al decreto legislativo 18 agosto 2000, n. 267 acquisisce, a qualsiasi titolo, la proprieta' o altro diritto reale su un immobile di proprieta' privata che, anteriormente all'acquisizione, e' stato oggetto di occupazione ai sensi dell'articolo 633 del codice penale o, comunque, in assenza di titolo, l'acquisizione non puo' costituire, in favore dei soggetti che hanno posto in essere l'occupazione abusiva, titolo, presupposto o causa di attribuzione di alcun diritto sull'immobile.))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_37" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_38"/>
+                        <new>
+                            <nakn:text>((E' vietato attribuire ai soggetti che hanno occupato abusivamente l'immobile di cui al comma 1-sexies, in ragione o quale conseguenza dell'occupazione medesima, la proprieta', il possesso, la detenzione o comunque il godimento, totale o parziale, dell'immobile, mediante donazione, cessione, assegnazione, concessione, comodato, locazione, convenzione, affidamento o mediante qualsiasi altro atto o rapporto giuridico, a titolo gratuito o oneroso, che produce il medesimo effetto sostanziale.))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_38" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_39"/>
+                        <new>
+                            <nakn:text>((Le disposizioni di cui ai commi 1-sexies e 1-septies si applicano anche qualora il godimento dell'immobile e' attribuito, direttamente o indirettamente, per il tramite di soggetti pubblici o privati, ivi compresi associazioni, fondazioni, cooperative, enti del Terzo settore, societa' partecipate, concessionari o soggetti affidatari della gestione del bene, quando l'attribuzione e' finalizzata, anche in parte, a consentire ai precedenti occupanti la prosecuzione o il ripristino del godimento dell'immobile in conseguenza dell'occupazione abusiva.))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_39" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_40"/>
+                        <new>
+                            <nakn:text>((Qualora l'immobile acquisito ai sensi del comma 1-sexies e' destinato, in tutto o in parte, a finalita' abitative, l'eventuale attribuzione del relativo godimento e' effettuata esclusivamente nel rispetto delle procedure, dei requisiti e dei criteri previsti dalla legislazione vigente per la specifica destinazione del bene. La precedente occupazione abusiva non puo' costituire titolo, requisito, criterio di priorita', elemento di preferenza o comunque presupposto per l'attribuzione del godimento dell'immobile in luogo delle graduatorie per l'assegnazione degli alloggi popolari o, comunque, in contrasto con le vigenti normative per l'attribuzione di diritti di qualsiasi natura.))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_40" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_41"/>
+                        <new>
+                            <nakn:text>((I provvedimenti amministrativi adottati in violazione dei commi 1-sexies, 1-septies, 1-octies e 1-novies sono nulli ai sensi dell'articolo 21-septies della legge 7 agosto 1990, n. 241.
+Sono altresi' nulli, ai sensi dell'articolo 1418 del codice civile, i contratti stipulati in violazione dei medesimi divieti. Restano ferme, ove ne ricorrano i presupposti, le responsabilita' amministrative, contabili, civili e disciplinari derivanti dalla violazione delle disposizioni del presente articolo, nonche' la responsabilita' penale qualora il fatto costituisca reato.))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_41" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_42"/>
+                        <new>
+                            <nakn:text>((decreto del Ministro delle infrastrutture 22 aprile 2008, pubblicato nella Gazzetta Ufficiale n. 146 del 24 giugno 2008, adottato in attuazione))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_42" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_43"/>
+                        <new>
+                            <nakn:text>((2-bis. All'articolo 16, comma 2, del decreto-legge 4 giugno 2013, n. 63, convertito, con modificazioni, dalla legge 3 agosto 2013, n. 90, l'ultimo periodo e' soppresso. 
+ 2-ter. Per il periodo dal 6 giugno 2013 al 31 dicembre 2014 le spese per l'acquisto di mobili e di grandi elettrodomestici di cui all'articolo 16, comma 2, del decreto-legge 4 giugno 2013, n. 63, convertito, con modificazioni, dalla legge 3 agosto 2013, n. 90, sono computate, ai fini della fruizione della detrazione di imposta, indipendentemente dall'importo delle spese sostenute per i lavori di ristrutturazione che fruiscono delle detrazioni di cui all'articolo 16, comma 1, del medesimo decreto-legge n. 63 del 2013))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_43" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_44"/>
+                        <new>
+                            <nakn:text>((5-bis. Le disposizioni del presente articolo si applicano anche ai contratti di locazione con clausola di trasferimento della proprieta' vincolante per ambedue le parti e di vendita con riserva di proprieta', stipulati successivamente alla data di entrata in vigore della presente disposizione.))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_44" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_45"/>
+                        <new>
+                            <nakn:text>((3))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_45" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_46"/>
+                        <new>
+                            <nakn:text>((L'aliquota prevista all'articolo 3, comma 2, quarto periodo, del decreto legislativo 14 marzo 2011, n. 23, si applica anche ai contratti di locazione stipulati nei comuni per i quali sia stato deliberato, nei cinque anni precedenti la data di entrata in vigore della legge di conversione del presente decreto, lo stato di emergenza a seguito del verificarsi degli eventi calamitosi previsti dall'articolo 2, comma 1, lettera c), della legge 24 febbraio 1992, n. 225. Per l'anno 2020 l'agevolazione si applica esclusivamente ai contratti di locazione stipulati nei comuni di cui al periodo precedente con popolazione fino a 10.000 abitanti.))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_46" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_47"/>
+                        <new>
+                            <nakn:text>((L'aliquota prevista all'articolo 3, comma 2, quarto periodo, del decreto legislativo 14 marzo 2011, n. 23, si applica anche ai contratti di locazione stipulati nei comuni di cui all'articolo 1, comma 1, del decreto-legge 17 ottobre 2016, n. 189, convertito, con modificazioni, dalla legge 15 dicembre 2016, n. 229, in cui sia stata individuata da un'ordinanza sindacale una "zona rossa"))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_47" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_48"/>
+                        <new>
+                            <nakn:text>(( (IMU per immobili posseduti da cittadini residenti all'estero). ))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_48" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_49"/>
+                        <new>
+                            <nakn:text>((1. All'articolo 13, comma 2, del decreto-legge 6 dicembre 2011, n. 201, convertito, con modificazioni, dalla legge 22 dicembre 2011, n. 214, al settimo periodo, le parole da: ", l'unita' immobiliare posseduta dai cittadini italiani non residenti" fino a: "non risulti locata" sono soppresse e dopo l'ottavo periodo e' inserito il seguente: "A partire dall'anno 2015 e' considerata direttamente adibita ad abitazione principale una ed una sola unita' immobiliare posseduta dai cittadini italiani non residenti nel territorio dello Stato e iscritti all'Anagrafe degli italiani residenti all'estero (AIRE), gia' pensionati nei rispettivi Paesi di residenza, a titolo di proprieta' o di usufrutto in Italia, a condizione che non risulti locata o data in comodato d'uso". 
+ 2. Sull'unita' immobiliare di cui al comma 1, le imposte comunali TARI e TASI sono applicate, per ciascun anno, in misura ridotta di due terzi. 
+ 3. Agli oneri derivanti dalle disposizioni di cui al presente articolo, pari a 6 milioni di euro annui a decorrere dall'anno 2015, di cui 2 milioni di euro annui a copertura delle minori entrate dei comuni, si provvede mediante corrispondente riduzione dello stanziamento del fondo speciale di parte corrente iscritto, ai fini del bilancio triennale 2014-2016, nell'ambito del programma "Fondi di riserva e speciali" della missione "Fondi da ripartire" dello stato di previsione del Ministero dell'economia e delle finanze per l'anno 2014 allo scopo utilizzando l'accantonamento relativo al medesimo Ministero))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_49" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_50"/>
+                        <new>
+                            <nakn:text>((urbanizzate))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_50" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_51"/>
+                        <new>
+                            <nakn:text>((edilizi esistenti))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_51" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_52"/>
+                        <new>
+                            <nakn:text>((...))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_52" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_53"/>
+                        <new>
+                            <nakn:text>((, nonche' alle donne ospiti dei centri antiviolenza e delle case-rifugio di cui all'articolo 5-bis del decreto-legge 14 agosto 2013, n. 93, convertito, con modificazioni, dalla legge 15 ottobre 2013, n. 119))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_53" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_54"/>
+                        <new>
+                            <nakn:text>((Ai fini del presente articolo,))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_54" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_55"/>
+                        <new>
+                            <nakn:text>((o assegnazione))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_55" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_56"/>
+                        <new>
+                            <nakn:text>((Il presente articolo si applica al patrimonio edilizio esistente nei comuni ad alta tensione abitativa di cui alla delibera CIPE n. 87/03 del 13 novembre 2003, ivi compresi gli immobili non ultimati e gli interventi non ancora avviati))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_56" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_57"/>
+                        <new>
+                            <nakn:text>((la data di entrata in vigore del presente decreto))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_57" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_58"/>
+                        <new>
+                            <nakn:text>((e diverso sedime))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_58" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_59"/>
+                        <new>
+                            <nakn:text>((comunque dotato di infrastrutture e servizi))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_59" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_60"/>
+                        <new>
+                            <nakn:text>((di edifici))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_60" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_61"/>
+                        <new>
+                            <nakn:text>((...))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_61" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_62"/>
+                        <new>
+                            <nakn:text>((LETTERA SOPPRESSA DALLA L. 23 MAGGIO 2014, N. 80))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_62" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_63"/>
+                        <new>
+                            <nakn:text>((e-bis) edilizia abitativa con gestione collettiva dei servizi di pertinenza e di edilizia abitativa e dei relativi servizi finalizzati ad utenti di eta' maggiore di sessantacinque anni))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_63" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_64"/>
+                        <new>
+                            <nakn:text>((e-ter) recupero di immobili fatiscenti o da dismettere esistenti nei centri storici e nelle periferie))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_64" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_65"/>
+                        <new>
+                            <nakn:text>((5-bis. Il presente articolo e' finalizzato, altresi', alla creazione di quote di alloggi da destinare alla locazione temporanea dei residenti di immobili di edilizia residenziale pubblica in corso di ristrutturazione o a soggetti sottoposti a procedure di sfratto))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_65" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_66"/>
+                        <new>
+                            <nakn:text>((novanta giorni))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_66" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_67"/>
+                        <new>
+                            <nakn:text>((recepiscono le norme di semplificazione di cui al comma 6,))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_67" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_68"/>
+                        <new>
+                            <nakn:text>((, come integrazione dei regolamenti edilizi, tenendo conto anche degli incentivi volumetrici a seguito del miglioramento delle prestazioni energetiche degli immobili o per interventi di recupero di aree ed immobili degradati o sottoutilizzati previsti dalla normativa e dagli strumenti urbanistici vigenti,))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_68" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_69"/>
+                        <new>
+                            <nakn:text>((, e nel rispetto dei commi 1 e 4))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_69" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_70"/>
+                        <new>
+                            <nakn:text>((o siti in aree ad inedificabilita' assoluta. I medesimi interventi, limitatamente alle lettere b), c), e d) del medesimo comma 5, non sono ammessi nei centri storici. Gli stessi interventi, limitatamente alle lettere b) e d) del citato comma 5, non possono essere autorizzati in deroga alle previsioni degli strumenti urbanistici))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_70" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_71"/>
+                        <new>
+                            <nakn:text>((, della destinazione agricola dei suoli))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_71" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_72"/>
+                        <new>
+                            <nakn:text>((lettera d), e per il raggiungimento dell'obiettivo di cui al comma 5-bis))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_72" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_73"/>
+                        <new>
+                            <nakn:text>((10-bis. Al fine di assicurare i mezzi finanziari per la completa e rapida realizzazione di programmi di alloggi sociali finanziati con fondi nazionali e regionali, anche in deroga a quanto previsto dalle relative norme di finanziamento, possono essere ceduti o conferiti ai fondi immobiliari o ad altri soggetti di cui al comma 3, lettera a), dell'articolo 11 del decreto-legge 25 giugno 2008, n. 112, convertito, con modificazioni, dalla legge 6 agosto 2008, n. 133, immobili residenziali, ultimati od in corso d'opera, realizzati da soggetti pubblici e privati con il concorso di un contributo pubblico, e destinati a concorrere all'aumento dell'offerta di alloggi sociali, a condizione che, per questi ultimi, siano mantenuti i vincoli di destinazione previsti dalle norme di finanziamento. Il soggetto subentrante e' tenuto a darne comunicazione all'ente erogatore del finanziamento pubblico, trasmettendo preventivamente lo schema dell'atto di cessione o conferimento, affinche' il medesimo ente si esprima in merito alla conformita' dell'impegno del subentrante a mantenere i vincoli di destinazione, in relazione a quanto previsto dalle norme di finanziamento. L'aumento dell'offerta di alloggi sociali si intende realizzato anche quando, al fine di mantenere l'originale destinazione ad alloggio sociale e mitigare il disagio dei locatari, sono ceduti o conferiti, con le medesime modalita', anche immobili privati realizzati con il concorso di contributi pubblici e destinati originariamente alla locazione se, a seguito di procedure concorsuali di cui al regio decreto 16 marzo 1942, n. 267, debbano essere destinati alla alienazione. 
+ 10-ter. Il comma 9 dell'articolo 12 del decreto-legge 22 giugno 2012, n. 83, convertito, con modificazioni, dalla legge 7 agosto 2012, n. 134, e' sostituito dal seguente: 
+ "9. Per gli interventi di edilizia sovvenzionata rilocalizzati ai sensi del comma 7 il soggetto attuatore contribuisce con fondi propri all'incremento del finanziamento statale di edilizia sovvenzionata ai fini della completa realizzazione dell'intervento costruttivo, fermo restando quanto previsto dal comma 6 dell'articolo 2 della legge 1º agosto 2002, n. 166. In alternativa, anche in deroga a quanto previsto dalla convenzione attuativa con il Ministero delle infrastrutture e dei trasporti, il soggetto attuatore puo' cedere, a titolo gratuito, le aree o i diritti edificatori destinati alla realizzazione degli alloggi non coperti da finanziamento, a soggetti pubblici o privati che si impegnino a destinarli alla realizzazione di alloggi sociali, come definiti dal decreto del Ministro delle infrastrutture 22 aprile 2008, pubblicato nella Gazzetta Ufficiale n. 146 del 24 giugno 2008, vincolati alla locazione per un periodo di almeno dodici anni per le finalita' di cui all'articolo 18 del decreto-legge 13 maggio 1991, n. 152, convertito, con modificazioni, dalla legge 12 luglio 1991, n. 203. Le disposizioni di cui ai commi 7 e 8 si applicano anche ai programmi gia' finanziati ai sensi dell'articolo 18 del citato decreto-legge n. 152 del 1991 per i quali risulti gia' sottoscritta la convenzione attuativa con il Ministero delle infrastrutture e dei trasporti e per i quali si renda necessario procedere ad aggiornarne i costi di realizzazione"))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_73" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_74"/>
+                        <new>
+                            <nakn:text>(( (Definizione amministrativa e contabile degli interventi di cui all'articolo 18 del decreto-legge 13 maggio 1991, n. 152). ))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_74" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_75"/>
+                        <new>
+                            <nakn:text>((1. I soggetti attuatori dei programmi di cui all'articolo 18 del decreto-legge 13 maggio 1991, n. 152, convertito, con modificazioni, dalla legge 12 luglio 1991, n. 203, che non intendono concorrere con proprie risorse, secondo quanto previsto dal comma 9 dell'articolo 12 del decreto-legge 22 giugno 2012, n. 83, convertito, con modificazioni, dalla legge 7 agosto 2012, n. 134, alla completa realizzazione dell'originario intervento di edilizia sovvenzionata, decadono dallo specifico finanziamento e le corrispondenti risorse sono assegnate ai comuni in cui ricade l'intervento per essere destinate alla realizzazione di interventi di edilizia residenziale pubblica. Qualora per l'intervento di edilizia agevolata non sia stato rilasciato il titolo abilitativo alla data di entrata in vigore del presente decreto, il relativo finanziamento statale decade. Gli enti pubblici territoriali interessati che intendono procedere alla prevista trasformazione urbanistica anche in assenza del finanziamento statale possono fare salve le previsioni urbanistiche dell'accordo di programma sottoscritto tra regione e comune reso esecutivo mediante ratifica del consiglio comunale entro la data del 31 dicembre 2007.))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_75" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_76"/>
+                        <new>
+                            <nakn:text>(( (Semplificazione in materia edilizia). ))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_76" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_77"/>
+                        <new>
+                            <nakn:text>((1. All'articolo 3, comma 1, lettera e.5), del testo unico delle disposizioni legislative e regolamentari in materia edilizia, di cui al decreto del Presidente della Repubblica 6 giugno 2001, n. 380, la parola: "ancorche'" e' sostituita dalle seguenti: "e salvo che".))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_77" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_78"/>
+                        <new>
+                            <nakn:text>(( (Modifiche al decreto legislativo 20 giugno 2005, n. 122) ))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_78" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_79"/>
+                        <new>
+                            <nakn:text>((1. Al decreto legislativo 20 giugno 2005, n. 122, recante disposizioni per la tutela dei diritti patrimoniali degli acquirenti di immobili da costruire, sono apportate le seguenti modificazioni: 
+ a) all'articolo 5, dopo il comma 1 e' aggiunto il seguente: 
+ "1-bis. L'acquirente non puo' rinunciare alle tutele previste dal presente decreto; ogni clausola contraria e' nulla e deve intendersi come non apposta"; 
+ b) all'articolo 9, comma 1, dopo le parole: "per se'" sono inserite le seguenti: "o per il proprio coniuge"; 
+ c) all'articolo 10, comma 1, dopo le parole: "la residenza propria" sono inserite le seguenti: "o del proprio coniuge"))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_79" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_80"/>
+                        <new>
+                            <nakn:text>((e alle competenti Commissioni parlamentari))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_80" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_81"/>
+                        <new>
+                            <nakn:text>((ARTICOLO ABROGATO DAL D.LGS. 31 MARZO 2023, N. 36, COME MODIFICATO DAL D.LGS. 31 DICEMBRE 2024, N. 209))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_81" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_82"/>
+                        <new>
+                            <nakn:text>((le parole: "la societa' ha altresi' facolta' di deroga agli articoli" sono sostituite dalle seguenti: "la societa' ha altresi' facolta' di deroga, purche' senza intermediazioni, agli articoli 26, 30,"))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_82" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_83"/>
+                        <new>
+                            <nakn:text>(( (Clausola di salvaguardia). ))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_83" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_84"/>
+                        <new>
+                            <nakn:text>((1. Le disposizioni del presente decreto si applicano nelle regioni a statuto speciale e nelle province autonome di Trento e di Bolzano compatibilmente con le norme dei rispettivi statuti e con le relative norme di attuazione, anche con riferimento alla legge costituzionale 18 ottobre 2001, n. 3))</nakn:text>
+                        </new>
+                    </textualMod>
+                </passiveModifications>
+            </analysis>
+            <references source="">
+                <original eId="ro1" href="/akn/it/act/DECRETO-LEGGE/stato/2014-03-28/47/!main" showAs=""/>
+                <passiveRef eId="rp1" href="" showAs=""/>
+                <passiveRef eId="rp2" href="/akn/it/act/LEGGE/stato/2014-05-23/80/!main" showAs=""/>
+                <passiveRef eId="rp3" href="/akn/it/act/DECRETO-LEGGE/stato/2014-09-12/133/!main" showAs=""/>
+                <passiveRef eId="rp4" href="" showAs=""/>
+                <passiveRef eId="rp5" href="/akn/it/act/DECRETO_LEGISLATIVO/stato/2016-04-18/50/!main" showAs=""/>
+                <passiveRef eId="rp6" href="/akn/it/act/DECRETO-LEGGE/stato/2017-02-20/14/!main" showAs=""/>
+                <passiveRef eId="rp7" href="/akn/it/act/LEGGE/stato/2017-08-04/124/!main" showAs=""/>
+                <passiveRef eId="rp8" href="/akn/it/act/LEGGE/stato/2017-12-27/205/!main" showAs=""/>
+                <passiveRef eId="rp9" href="/akn/it/act/DECRETO-LEGGE/stato/2019-12-30/162/!main" showAs=""/>
+                <passiveRef eId="rp10" href="/akn/it/act/LEGGE/stato/2020-02-28/8/!main" showAs=""/>
+                <passiveRef eId="rp11" href="/akn/it/act/DECRETO_LEGISLATIVO/stato/2024-12-31/209/!main" showAs=""/>
+                <passiveRef eId="rp12" href="/akn/it/act/DECRETO_LEGISLATIVO/stato/2026-06-19/117/!main" showAs=""/>
+                <passiveRef eId="rp13" href="/akn/it/act/DECRETO-LEGGE/stato/2026-11-30/220/!main" showAs=""/>
+            </references>
+            <proprietary source="">
+                <rdf:RDF>
+                    <rdf:Description rdf:about="na:id/2014/03/28/14G00059/CONSOLIDATED/20261201">
+                        <rdf:type rdf:resource="eli:LegalResource"/>
+                        <eli:title xml:lang="it">Misure urgenti per l'emergenza abitativa, per il mercato delle costruzioni e per Expo 2015. (14G00059)  </eli:title>
+                        <eli:uri_schema>http://www.normattiva.it/eli/id/{yyyy}/{mm}/{dd}/{codiceRedazionale}/{tipoVersione}</eli:uri_schema>
+                        <eli:id_local>14G00059</eli:id_local>
+                        <eli:type_document rdf:resource="gu:tables/resource-type#DECRETO-LEGGE"/>
+                        <eli:date_document rdf:datatype="xsd:date">2014-03-28</eli:date_document>
+                        <eli:version rdf:resource="gu:tables/versions#ORIGINAL"/>
+                    </rdf:Description>
+                    <rdf:Description rdf:about="na:id/2014/03/28/14G00059/CONSOLIDATED/20261201/ita">
+                        <rdf:type rdf:resource="eli:LegalExpression"/>
+                        <eli:realizes rdf:resource="na:id/2014/03/28/14G00059/CONSOLIDATED/20261201"/>
+                        <eli:is_embodied_by rdf:resource="na:id/2014/03/28/14G00059/CONSOLIDATED/20261201/ita/akn"/>
+                        <eli:language rdf:resource="http://publications.europa.eu/resource/authority/language/ITA"/>
+                        <eli:publisher_agent rdf:resource="http://www.ipzs.it"/>
+                    </rdf:Description>
+                    <rdf:Description rdf:about="na:id/2014/03/28/14G00059/CONSOLIDATED/20261201/ita/akn">
+                        <rdf:type rdf:resource="eli:format"/>
+                        <eli:format rdf:resource="http://www.iana.org/assignments/media-types/xml"/>
+                    </rdf:Description>
+                </rdf:RDF>
+            </proprietary>
+        </meta>
+        <preface>
+            <p>
+                <docType>DECRETO-LEGGE</docType>
+                <docDate date="2014-03-28">28 marzo 2014</docDate>
+                <docNumber>47</docNumber>
+                <docTitle>Misure urgenti per l'emergenza abitativa, per il mercato delle costruzioni e per Expo 2015. (14G00059) 
+</docTitle>
+            </p>
+            <p>
+                <authorialNote eId="atn1" placement="bottom">
+                    <p>Entrata in vigore del provvedimento: 29/03/2014.Decreto-Legge convertito con modificazioni dalla <ref eId="content__ref_1" href="/akn/it/act/legge/stato/2014-05-23/80/!main">L. 23 maggio 2014, n. 80</ref> (in G.U. 27/05/2014, n. 121).</p>
+                </authorialNote>
+            </p>
+        </preface>
+        <preamble>
+            <formula name="formulaInizialePreambolo">
+                <p>IL PRESIDENTE DELLA REPUBBLICA</p>
+            </formula>
+            <citations eId="cits_1">
+                <citation eId="cits_1__cit_1">
+                    <p>Visti gli <ref eId="ref_2" href="/akn/it/act/costituzione/stato/1947-12-27/const/!main#art_77">articoli 77</ref> e <ref eId="ref_3" href="/akn/it/act/costituzione/stato/1947-12-27/const/!main#art_87">87 della Costituzione</ref>;</p>
+                </citation>
+            </citations>
+            <p>Considerata l'attuale eccezionale situazione di crisi economica e sociale che impone l'adozione di misure urgenti volte a fronteggiare la grave emergenza abitativa in atto e a adottare misure volte a rilanciare in modo efficace il mercato delle costruzioni;</p>
+            <p>Considerata, in particolare, la necessita' di intervenire in via d'urgenza per far fronte al disagio abitativo che interessa sempre piu' famiglie impoverite dalla crisi e di fornire immediato sostegno economico alle categorie meno abbienti che risiedono prevalentemente in abitazioni in locazione;</p>
+            <p>Considerata l'esigenza di adottare con misure di urgenza l'offerta di alloggi di edilizia residenziale pubblica e di alloggi sociali;</p>
+            <p>Considerata, inoltre, la necessita' e l'urgenza di introdurre disposizioni in materia di qualificazione delle imprese esecutrici di contratti pubblici di lavori volte a garantire un miglior livello di certezza giuridica in particolare in tema di partecipazione degli operatori economici qualificati nel mercato degli appalti, nonche' disposizioni volte a facilitare gli investimenti connessi ad Expo 2015;</p>
+            <citations eId="cits_2">
+                <citation eId="cits_2__cit_1">
+                    <p>Vista la deliberazione del Consiglio dei ministri, adottata nella riunione del 12 marzo 2014;</p>
+                </citation>
+            </citations>
+            <p>Sulla proposta del Presidente del Consiglio dei ministri e del Ministro delle infrastrutture e dei trasporti, di concerto con il Ministro dell'economia e delle finanze e con il Ministro per gli affari regionali;</p>
+            <formula name="formulaFinalePreambolo">
+                <p>Emana il seguente decreto-legge:</p>
+            </formula>
+        </preamble>
+        <body>
+            <article eId="art_1">
+                <num>Art. 1.</num>
+                <heading> Finanziamento fondi</heading>
+                <paragraph eId="art_1__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>L'<ref eId="content__ref_4" href="/akn/it/act/decretoLegge/stato/2013-08-31/102/!main#art_6-com4">articolo 6, comma 4, del decreto-legge 31 agosto 2013, n. 102</ref>, convertito, con modificazioni dalla <ref eId="content__ref_5" href="/akn/it/act/legge/stato/2013-10-28/124/!main">legge 28 ottobre 2013, n. 124</ref>, e' sostituito dal seguente: «4. Al Fondo nazionale per il sostegno all'accesso alle abitazioni in locazione, istituito dalla <ref eId="content__ref_6" href="/akn/it/act/legge/stato/1998-12-09/431/!main">legge 9 dicembre 1998, n. 431</ref>, e' assegnata una dotazione di 100 milioni di euro per ciascuno degli anni 2014 e 2015.». 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_1__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>La dotazione del Fondo destinato agli inquilini morosi incolpevoli, istituito dall'<ref eId="content__ref_7" href="/akn/it/act/decretoLegge/stato/2013-08-31/102/!main#art_6-com5">articolo 6, comma 5, del decreto-legge 31 agosto 2013, n. 102</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_8" href="/akn/it/act/legge/stato/2013-10-28/124/!main">legge 28 ottobre 2013, n. 124</ref>, e' incrementata di 15,73 milioni di euro per l'anno 2014, di 12,73 milioni di euro per l'anno 2015, di 59,73 milioni di euro per l'anno 2016, di 36,03 milioni di euro per l'anno 2017, di 46,1 milioni di euro per ciascuno degli anni 2018 e 2019 e di 9,5 milioni di euro per l'anno 2020. 
+</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_2">
+                <num>Art. 2.</num>
+                <heading/>
+                <paragraph>
+                    <content>
+                        <p>
+ 
+ 
+Modifica della disciplina del Fondo nazionale per il sostegno all'accesso alle abitazioni in locazione <ins eId="ins_1">((e agevolazioni per i comuni che acquisiscono in locazione immobili da privati per contrastare l'emergenza abitativa))</ins> 
+ 
+ 1. All'<ref eId="content__ref_9" href="/akn/it/act/legge/stato/1998-12-09/431/!main#art_11">articolo 11, della legge 9 dicembre 1998, n. 431</ref>, sono apportate le seguenti modificazioni: 
+ a) al comma 3, le parole: «nonche', qualora le disponibilita' del Fondo lo consentano, per sostenere le iniziative intraprese dai comuni anche attraverso la costituzione di agenzie o istituti per la locazione o attraverso attivita' di promozione in convenzione con cooperative edilizie per la locazione, tese a favorire la mobilita' nel settore della locazione attraverso il reperimento di alloggi da concedere in locazione per periodi determinati», sono sostituite dalle seguenti: «<ins eId="ins_2">((e, tenendo conto anche delle disponibilita' del Fondo, per sostenere le iniziative intraprese dai Comuni e dalle regioni))</ins> anche attraverso la costituzione di agenzie o istituti per la locazione o fondi di garanzia o attraverso attivita' di promozione in convenzione con <ins eId="ins_3">((imprese di costruzione ed altri soggetti imprenditoriali,))</ins> cooperative edilizie per la locazione, tese a favorire la mobilita' nel settore della locazione, attraverso il reperimento di alloggi da concedere in locazione a canoni concordati <ins eId="ins_4">((, ovvero attraverso la rinegoziazione delle locazioni esistenti per consentire alle parti, con il supporto delle organizzazioni di rappresentanza dei proprietari e degli inquilini, la stipula di un nuovo contratto a canone inferiore. Le procedure previste per gli sfratti per morosita' si applicano alle locazioni di cui al presente comma, anche se per finita locazione))</ins>.»; 
+ b) al comma 6, sono aggiunte in fine le seguenti parole «e definire <ins eId="ins_5">((, sentiti i comuni,))</ins> la finalita' di utilizzo del Fondo ottimizzandone l'efficienza, anche in forma coordinata con il Fondo per gli inquilini morosi incolpevoli <ins eId="ins_6">((istituito dall'articolo))</ins> <ref eId="content__ref_10" href="/akn/it/act/decretoLegge/stato/2013-08-31/102/!main#art_6-com5">6, comma 5, del decreto-legge 31 agosto 2013, n. 102</ref>, convertito con modificazioni dalla <ref eId="content__ref_11" href="/akn/it/act/legge/stato/2013-10-28/124/!main">legge 28 ottobre 2013, n. 124</ref>.»; 
+ c) il comma 7 e' sostituito dal seguente «7. Le regioni <ins eId="ins_7">((e le province autonome di Trento e di Bolzano))</ins> provvedono alla ripartizione fra i comuni delle risorse di cui al comma 6 nonche' di quelle destinate al Fondo ad esse attribuite ai sensi del comma 5; le risorse destinate dalle regioni <ins eId="ins_8">((e dalle province autonome di Trento e di Bolzano))</ins> alla costituzione di agenzie o istituti per la locazione o fondi di garanzia o alle attivita' di promozione in convenzione con <ins eId="ins_9">((imprese di costruzione ed altri soggetti imprenditoriali,))</ins> cooperative edilizie per la locazione sono assegnate dalle stesse ai comuni sulla base di parametri che premino sia il numero di abbinamenti tra alloggi a canone concordato e nuclei familiari provenienti da alloggi di edilizia residenziale pubblica sovvenzionata o sottoposti a procedure di sfratto esecutivo, sia il numero di contratti di locazione a canone concordato complessivamente intermediati nel biennio precedente.». 
+ <ins eId="ins_10">((1-bis. L'applicazione da parte dei comuni, al fine di contrastare l'emergenza abitativa, delle disposizioni di cui all'articolo 11, comma 3, della legge 9 dicembre 1998, n. 431, come modificato dal comma 1 del presente articolo, costituisce titolo di preferenza nell'assegnazione di contributi pubblici per qualsiasi tipo di edilizia economica e popolare. 
+ 1-ter. I contributi di cui all'articolo 6, comma 5, del decreto-legge 31 agosto 2013, n. 102, convertito, con modificazioni, dalla legge 28 ottobre 2013, n. 124, vengono erogati dai comuni in forme tali da assicurare la sanatoria della morosita', anche utilizzando la modalita' di cui al terzo periodo del citato comma 3 dell'articolo 11 della legge 9 dicembre 1998, n. 431))</ins>. 
+</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_3">
+                <num>Art. 3.</num>
+                <heading> Misure per la alienazione del patrimonio residenziale pubblico</heading>
+                <paragraph eId="art_3__para_1">
+                    <num>1.</num>
+                    <list>
+                        <intro eId="art_3__para_1__intro_1">
+                            <p>All'<ref eId="content__ref_12" href="/akn/it/act/decretoLegge/stato/2008-06-25/112/!main#art_13">articolo 13 del decreto-legge 25 giugno 2008, n. 112</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_13" href="/akn/it/act/legge/stato/2008-08-06/133/!main">legge 6 agosto 2008, n. 133</ref>, sono apportate le seguenti modificazioni: 
+ </p>
+                        </intro>
+                        <point eId="art_3__para_1.__point_a">
+                            <num>a)</num>
+                            <content>
+                                <p>il comma 1 e' sostituito dal seguente: «1. In attuazione degli articoli 47 e 117, commi secondo, lettera m), e terzo della Costituzione, al fine di assicurare il coordinamento della finanza pubblica, i livelli essenziali delle prestazioni e favorire l'accesso alla proprieta' dell'abitazione, entro il 30 giugno 2014, il Ministro delle infrastrutture e dei trasporti, il Ministro dell'economia e delle finanze e il Ministro per gli affari regionali <ins eId="ins_11">((e le autonomie))</ins>, previa intesa della Conferenza unificata, di cui all'<ref eId="content__ref_14" href="/akn/it/act/decretoLegislativo/stato/1997-08-28/281/!main#art_8">articolo 8 del decreto legislativo 28 agosto 1997, n. 281</ref>, approvano con decreto le procedure di alienazione degli immobili di proprieta' <ins eId="ins_12">((dei comuni, degli enti pubblici anche territoriali, nonche'))</ins> degli Istituti autonomi per le case popolari, comunque denominati, anche in deroga alle disposizioni procedurali previste dalla <ref eId="content__ref_15" href="/akn/it/act/legge/stato/1993-12-24/560/!main">legge 24 dicembre 1993, n. 560</ref>. <ins eId="ins_13">((Il suddetto decreto dovra' tenere conto anche della possibilita' di favorire la dismissione degli alloggi nei condomini misti nei quali la proprieta' pubblica e' inferiore al 50 per cento oltre che in quelli inseriti in situazioni abitative estranee all'edilizia residenziale pubblica, al fine di conseguire una razionalizzazione del patrimonio e una riduzione degli oneri a carico della finanza locale))</ins>. Le risorse derivanti dalle alienazioni devono essere destinate <ins eId="ins_14">((esclusivamente))</ins> a un programma straordinario di realizzazione <ins eId="ins_15">((o di acquisto))</ins> di nuovi alloggi di edilizia residenziale pubblica e di manutenzione straordinaria del patrimonio esistente.»; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_3__para_1.__point_b">
+                            <num>b)</num>
+                            <content>
+                                <p>dopo il comma 2 sono aggiunti i seguenti: 
+ «2-bis. E' istituito nello stato di previsione presso il Ministero delle infrastrutture e dei trasporti un apposito Fondo, che opera attraverso un conto corrente di tesoreria, destinato alla concessione di contributi in conto interessi su finanziamenti per l'acquisto <ins eId="ins_16">((da parte dei conduttori))</ins> degli alloggi di proprieta' degli Istituti autonomi per le case popolari, comunque denominati di cui al comma 1. <ins eId="ins_17">((A tali contributi hanno accesso anche i soci assegnatari di alloggi di cooperative edilizie a proprieta' indivisa per l'acquisizione dell'alloggio, posto in vendita a seguito di procedure concorsuali))</ins>.
+A titolo di dotazione del Fondo e' autorizzata la spesa nel limite massimo di 18,9 milioni di euro per ciascuno degli anni dal 2015 al 2020. Con decreto del Ministro delle infrastrutture e dei trasporti di concerto con il Ministro dell'economia e delle finanze, da emanarsi entro trenta giorni dalla <ins eId="ins_18">((data di entrata in vigore della presente disposizione))</ins>, sono disciplinati i criteri, le condizioni e le modalita' per l'operativita' del Fondo di cui al presente comma. 
+ <ins eId="ins_19">((2-ter. All'articolo 1, comma 48, lettera c), della legge 27 dicembre 2013, n. 147, dopo le parole: "monogenitoriali con figli minori" sono inserite le seguenti: ", da parte dei conduttori di alloggi di proprieta' degli Istituti autonomi per le case popolari, comunque denominati"))</ins>. 
+ 2-quater. Con apposite convenzioni, da stipularsi tra il Ministero delle infrastrutture e dei trasporti e istituzioni finanziarie nazionali o dell'Unione europea o con le relative associazioni di rappresentanza, possono essere disciplinate forme di partecipazione finanziaria e nella gestione del Fondo di cui al comma 2-bis, al fine di aumentarne le disponibilita' e rendere diffuso sull'intero territorio nazionale il relativo accesso.». 
+</p>
+                            </content>
+                        </point>
+                    </list>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p>((</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_3__para_1-bis">
+                    <num>1-bis.</num>
+                    <content>
+                        <p>Gli alloggi concessi ai sensi dell'<ref eId="content__ref_16" href="/akn/it/act/decretoLegge/stato/1991-05-13/152/!main#art_18">articolo 18 del decreto-legge 13 maggio 1991, n. 152</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_17" href="/akn/it/act/legge/stato/1991-07-12/203/!main">legge 12 luglio 1991, n. 203</ref>, e successive modificazioni, rimangono in godimento del locatario anche qualora il locatario stesso sia riformato totalmente o parzialmente per malattia, anche non dipendente da cause di servizio. Nel caso di pensionamento dell'assegnatario, i predetti alloggi rimangono assegnati in locazione per un periodo di ulteriori tre anni dalla cessazione dall'incarico. Nel caso di decesso dell'assegnatario, i predetti alloggi rimangono assegnati in locazione al coniuge o agli aventi diritto, che ne facciano richiesta, per un periodo di ulteriori tre anni a partire dal decesso dell'assegnatario. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p> 1-ter. Gli alloggi finanziati in tutto o in parte ai sensi dell'<ref eId="content__ref_18" href="/akn/it/act/decretoLegge/stato/1991-05-13/152/!main#art_18">articolo 18 del decreto-legge 13 maggio 1991, n. 152</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_19" href="/akn/it/act/legge/stato/1991-07-12/203/!main">legge 12 luglio 1991, n. 203</ref>, possono essere alienati dagli enti proprietari e trasferiti in proprieta' agli assegnatari, prima del periodo indicato al punto 5 della deliberazione del Comitato interministeriale per la programmazione economica del 20 dicembre 1991, pubblicata nella Gazzetta Ufficiale n. 15 del 20 gennaio 1992, e prima del periodo eventualmente indicato da convenzioni speciali concernenti i singoli interventi. Nel caso in cui l'assegnatario acquisti l'immobile esso viene automaticamente liberato dal vincolo di destinazione))</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_4">
+                <num>Art. 4.</num>
+                <heading/>
+                <paragraph>
+                    <content>
+                        <p>
+                            <ins eId="ins_21">((Programma))</ins> di recupero di immobili e alloggi di edilizia residenziale pubblica 
+ 
+ </p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_4__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>Entro <ins eId="ins_22">((quattro mesi))</ins> dalla data di entrata in vigore del presente decreto, <ins eId="ins_23">((il Ministro delle infrastrutture e dei trasporti, il Ministro dell'economia e delle finanze e il Ministro per gli affari regionali e le autonomie))</ins>, d'intesa con la Conferenza unificata, di cui all'<ref eId="content__ref_20" href="/akn/it/act/decretoLegislativo/stato/1997-08-28/281/!main#art_8">articolo 8 del decreto legislativo 28 agosto 1997, n. 281</ref>, approvano con decreto <ins eId="ins_24">((i criteri per la formulazione di un Programma))</ins> di recupero e razionalizzazione degli immobili e degli alloggi <ins eId="ins_25">((di edilizia residenziale pubblica))</ins> di proprieta' <ins eId="ins_26">((dei comuni e))</ins> degli Istituti autonomi per le case popolari, comunque denominati, <ins eId="ins_27">((costituiti anche in forma societaria, e degli enti di edilizia residenziale pubblica aventi le stesse finalita' degli IACP))</ins> sia attraverso il ripristino di alloggi di risulta sia per il tramite della manutenzione straordinaria degli alloggi anche ai fini dell'adeguamento energetico, impiantistico statico e del miglioramento sismico degli immobili. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p>((1-bis. Entro trenta giorni dalla data di entrata in vigore della legge di conversione del presente decreto, le regioni trasmettono al Ministero delle infrastrutture e dei trasporti gli elenchi, predisposti dai comuni e dagli IACP, comunque denominati, delle unita' immobiliari che, con interventi di manutenzione ed efficientamento di non rilevante entita', siano resi prontamente disponibili per le assegnazioni))</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_4__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>
+                            <ins eId="ins_29">((Il Programma))</ins> di cui al comma 1 nonche' gli interventi di cui al successivo articolo 10, comma 10, sono finanziati con le risorse <ins eId="ins_30">((rivenienti dalle revoche di cui all'articolo 32, commi 2 e 3, del decreto-legge 6 luglio 2011, n. 98, convertito, con modificazioni, dalla legge 15 luglio 2011, n. 111, e successive modificazioni))</ins>, nel limite massimo di 500 milioni di euro e con le risorse di cui al comma 5. Con decreti, del Ministro delle infrastrutture e dei trasporti, di concerto con il Ministro dell'economia e delle finanze, sono individuati i finanziamenti revocati ai sensi del periodo precedente. Il Ministero delle infrastrutture e dei trasporti comunica al CIPE i finanziamenti revocati. Le quote annuali dei contributi revocati e iscritte in bilancio, ivi incluse quelle in conto residui, affluiscono ad un Fondo appositamente istituito nello stato di previsione del Ministero delle infrastrutture e dei trasporti. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_4__para_3">
+                    <num>3.</num>
+                    <content>
+                        <p>Le somme relative ai finanziamenti revocati ai sensi del comma 2 iscritte in conto residui, ad eccezione di quelle eventualmente conservate ai sensi dell'<ref eId="content__ref_21" href="/akn/it/act/legge/stato/2009-12-31/196/!main#art_30">articolo 30 della legge 31 dicembre 2009, n. 196</ref>, dovranno essere mantenute in bilancio e versate all'entrata dello Stato, secondo la cadenza temporale individuata nel decreti di cui al comma 2, in modo da non comportare effetti negativi sui saldi di finanza pubblica, per essere riassegnate sul Fondo di cui al comma 2. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_4__para_4">
+                    <num>4.</num>
+                    <content>
+                        <p>Nell'ambito <ins eId="ins_31">((del Programma))</ins> di cui al comma 1, gli alloggi oggetto di interventi di manutenzione e di recupero con le risorse di cui al comma 5, sono assegnati <ins eId="ins_32">((con priorita'))</ins> alle categorie sociali individuate dall'<ref eId="content__ref_22" href="/akn/it/act/legge/stato/2007-02-08/9/!main#art_1-com1">articolo 1, comma 1, della legge 8 febbraio 2007, n. 9</ref> <ins eId="ins_33">((, a condizione che i soggetti appartenenti a tali categorie siano collocati utilmente nelle graduatorie comunali per l'accesso ad alloggi di edilizia residenziale pubblica))</ins>. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_4__para_5">
+                    <num>5.</num>
+                    <list>
+                        <intro eId="art_4__para_5__intro_1">
+                            <p>Per l'attuazione degli interventi previsti dal comma 4, a decorrere dall'esercizio finanziario 2014 e fino al 31 dicembre 2017, e' istituito, nello stato di previsione del Ministero delle infrastrutture e dei trasporti, un Fondo, denominato «Fondo per gli interventi di manutenzione e di recupero di alloggi abitativi privi di soggetti assegnatari», nel quale confluiscono le risorse, non utilizzate relative alla seguenti autorizzazioni: 
+ </p>
+                        </intro>
+                        <point eId="art_4__para_5.__point_a">
+                            <num>a)</num>
+                            <content>
+                                <p>dell'<ref eId="content__ref_23" href="/akn/it/act/legge/stato/1978-08-05/457/!main#art_36">articolo 36, della legge 5 agosto 1978, n. 457</ref>, relativamente all'articolo 2, lettera f) e all'articolo 3, lettera q) della medesima <ref eId="content__ref_24" href="/akn/it/act/legge/stato/1978/457/!main">legge n. 457 del 1978</ref>; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_4__para_5.__point_b">
+                            <num>b)</num>
+                            <content>
+                                <p>dell'<ref eId="content__ref_25" href="/akn/it/act/decretoLegge/stato/1985-02-07/12/!main#art_3-com7bis">articolo 3, comma 7-bis, del decreto-legge 7 febbraio 1985, n. 12</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_26" href="/akn/it/act/legge/stato/1985-04-05/118/!main">legge 5 aprile 1985, n. 118</ref>; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_4__para_5.__point_c">
+                            <num>c)</num>
+                            <content>
+                                <p>dell'<ref eId="content__ref_27" href="/akn/it/act/legge/stato/1988-03-11/67/!main#art_22-com3">articolo 22, comma 3, della legge 11 marzo 1988, n. 67</ref>. 
+</p>
+                            </content>
+                        </point>
+                    </list>
+                </paragraph>
+                <paragraph eId="art_4__para_6">
+                    <num>6.</num>
+                    <content>
+                        <p>All'onere derivante dall'attuazione del comma 4, nel limite di euro 5 milioni per l'anno 2014, di euro 20 milioni per l'anno 2015, di euro 20 milioni per l'anno 2016 e di euro 22,9 milioni per l'anno 2017 si provvede mediante utilizzo delle risorse previste alle lettere a), b) e c) del comma 5 che sono versate annualmente all'entrata del bilancio dello Stato per essere riassegnate sul Fondo di cui al medesimo comma 5. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_4__para_7">
+                    <num>7.</num>
+                    <content>
+                        <p>Alla compensazione degli effetti finanziari in termini di fabbisogno e di indebitamento netto derivanti dall'attuazione del comma 5, valutati complessivamente in 5 milioni di euro per il 2014, 20 milioni di euro per il 2015, 20 milioni di euro per il 2016 e 22,9 milioni di euro per il 2017 si provvede mediante corrispondente utilizzo del Fondo per la compensazione degli effetti finanziari non previsti a legislazione vigente conseguenti all'attualizzazione di contributi pluriennali, di cui all'<ref eId="content__ref_28" href="/akn/it/act/decretoLegge/stato/2008-10-07/154/!main#art_6-com2">articolo 6, comma 2, del decreto-legge 7 ottobre 2008, n. 154</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_29" href="/akn/it/act/legge/stato/2008-12-04/189/!main">legge 4 dicembre 2008, n. 189</ref>, e successive modificazioni. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_4__para_8">
+                    <num>8.</num>
+                    <content>
+                        <p>Con il decreto interministeriale di cui al comma 1 sono definiti i criteri di ripartizione delle risorse di cui al comma 5 tra le regioni e le Province Autonome di Trento e Bolzano che provvedono entro <ins eId="ins_34">((due mesi))</ins> all'assegnazione delle risorse ai Comuni e agli Istituti autonomi per le case popolari, comunque denominati <ins eId="ins_35">((, nonche' agli enti di edilizia residenziale aventi le stesse finalita' degli IACP))</ins>. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_4__para_9">
+                    <num>9.</num>
+                    <content>
+                        <p>Il Ministro dell'economia e delle finanze e' autorizzato ad apportare, con propri decreti, le occorrenti variazioni di bilancio. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p>((9-bis. Il Governo riferisce alle competenti Commissioni parlamentari circa lo stato di attuazione del Programma di recupero di cui al presente articolo decorsi sei mesi dall'emanazione del decreto di cui al comma 1 e successivamente ogni sei mesi, fino alla completa attuazione del Programma))</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_5">
+                <num>Art. 5.</num>
+                <heading>Lotta all'occupazione abusiva di immobili. Salvaguardia degli effetti di disposizioni in materia di contratti di locazione</heading>
+                <paragraph eId="art_5__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>Chiunque occupa abusivamente un immobile senza titolo non puo' chiedere la residenza ne' l'allacciamento a pubblici servizi in relazione all'immobile medesimo e gli atti emessi in violazione di tale divieto sono nulli a tutti gli effetti di legge. A decorrere dalla data di entrata in vigore della legge di conversione del presente decreto, gli atti aventi ad oggetto l'allacciamento dei servizi di energia elettrica, di gas, di servizi idrici e della telefonia fissa, nelle forme della stipulazione, della volturazione, del rinnovo, sono nulli, e pertanto non possono essere stipulati o comunque adottati, qualora non riportino i dati identificativi del richiedente e il titolo che attesti la proprieta', il regolare possesso o la regolare detenzione dell'unita' immobiliare in favore della quale si richiede l'allacciamento. Al fine di consentire ai soggetti somministranti la verifica dei dati dell'utente e il loro inserimento negli atti indicati nel periodo precedente, i richiedenti sono tenuti a consegnare ai soggetti somministranti idonea documentazione relativa al titolo che attesti la proprieta', il regolare possesso o la regolare detenzione dell'unita' immobiliare, in originale o copia autentica, o a rilasciare dichiarazione sostitutiva di atto di notorieta' ai sensi dell'articolo 47 del testo unico di cui al <ref eId="content__ref_30" href="/akn/it/act/decretoDelPresidenteDellaRepubblica/stato/2000-12-28/445/!main">decreto del Presidente della Repubblica 28 dicembre 2000, n. 445</ref>. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_5__para_1-bis">
+                    <num>1-bis.</num>
+                    <content>
+                        <p>I soggetti che occupano abusivamente alloggi di edilizia residenziale pubblica non possono partecipare alle procedure di assegnazione di alloggi della medesima natura per i cinque anni successivi alla data di accertamento dell'occupazione abusiva. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_5__para_1-ter">
+                    <num>1-ter.</num>
+                    <content>
+                        <p>Sono fatti salvi, fino alla data del 31 dicembre 2015, gli effetti prodottisi e i rapporti giuridici sorti sulla base dei contratti di locazione registrati ai sensi dell'<ref eId="content__ref_31" href="/akn/it/act/decretoLegislativo/stato/2011-03-14/23/!main#art_3-com8">articolo 3, commi 8</ref> e <ref eId="content__ref_32" href="/akn/it/act/decretoLegislativo/stato/2011-03-14/23/!main#art_3-com9">9, del decreto legislativo 14 marzo 2011, n. 23</ref>. (4) 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_5__para_1-quater">
+                    <num>1-quater.</num>
+                    <content>
+                        <p>Il sindaco, in presenza di persone minorenni o meritevoli di tutela, puo' dare disposizioni in deroga a quanto previsto ai commi 1 e 1-bis, a tutela delle condizioni igienico-sanitarie. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_5__para_1-quinquies">
+                    <num>1-quinquies.</num>
+                    <content>
+                        <p>Le disposizioni del presente articolo non si applicano alle ipotesi di successione di un fornitore del servizio ad un altro. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_5__para_1-sexies">
+                    <num>1-sexies.</num>
+                    <content>
+                        <p>
+                            <ins eId="ins_37">((Qualora un comune, una provincia, una citta' metropolitana, una regione o altro ente pubblico di cui al decreto legislativo 18 agosto 2000, n. 267 acquisisce, a qualsiasi titolo, la proprieta' o altro diritto reale su un immobile di proprieta' privata che, anteriormente all'acquisizione, e' stato oggetto di occupazione ai sensi dell'articolo 633 del codice penale o, comunque, in assenza di titolo, l'acquisizione non puo' costituire, in favore dei soggetti che hanno posto in essere l'occupazione abusiva, titolo, presupposto o causa di attribuzione di alcun diritto sull'immobile.))</ins>
+                        </p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_5__para_1-septies">
+                    <num>1-septies.</num>
+                    <content>
+                        <p>
+                            <ins eId="ins_38">((E' vietato attribuire ai soggetti che hanno occupato abusivamente l'immobile di cui al comma 1-sexies, in ragione o quale conseguenza dell'occupazione medesima, la proprieta', il possesso, la detenzione o comunque il godimento, totale o parziale, dell'immobile, mediante donazione, cessione, assegnazione, concessione, comodato, locazione, convenzione, affidamento o mediante qualsiasi altro atto o rapporto giuridico, a titolo gratuito o oneroso, che produce il medesimo effetto sostanziale.))</ins>
+                        </p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_5__para_1-octies">
+                    <num>1-octies.</num>
+                    <content>
+                        <p>
+                            <ins eId="ins_39">((Le disposizioni di cui ai commi 1-sexies e 1-septies si applicano anche qualora il godimento dell'immobile e' attribuito, direttamente o indirettamente, per il tramite di soggetti pubblici o privati, ivi compresi associazioni, fondazioni, cooperative, enti del Terzo settore, societa' partecipate, concessionari o soggetti affidatari della gestione del bene, quando l'attribuzione e' finalizzata, anche in parte, a consentire ai precedenti occupanti la prosecuzione o il ripristino del godimento dell'immobile in conseguenza dell'occupazione abusiva.))</ins>
+                        </p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_5__para_1-novies">
+                    <num>1-novies.</num>
+                    <content>
+                        <p>
+                            <ins eId="ins_40">((Qualora l'immobile acquisito ai sensi del comma 1-sexies e' destinato, in tutto o in parte, a finalita' abitative, l'eventuale attribuzione del relativo godimento e' effettuata esclusivamente nel rispetto delle procedure, dei requisiti e dei criteri previsti dalla legislazione vigente per la specifica destinazione del bene. La precedente occupazione abusiva non puo' costituire titolo, requisito, criterio di priorita', elemento di preferenza o comunque presupposto per l'attribuzione del godimento dell'immobile in luogo delle graduatorie per l'assegnazione degli alloggi popolari o, comunque, in contrasto con le vigenti normative per l'attribuzione di diritti di qualsiasi natura.))</ins>
+                        </p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_5__para_1-decies">
+                    <num>1-decies.</num>
+                    <content>
+                        <p>
+                            <ins eId="ins_41">((I provvedimenti amministrativi adottati in violazione dei commi 1-sexies, 1-septies, 1-octies e 1-novies sono nulli ai sensi dell'articolo 21-septies della legge 7 agosto 1990, n. 241.
+Sono altresi' nulli, ai sensi dell'articolo 1418 del codice civile, i contratti stipulati in violazione dei medesimi divieti. Restano ferme, ove ne ricorrano i presupposti, le responsabilita' amministrative, contabili, civili e disciplinari derivanti dalla violazione delle disposizioni del presente articolo, nonche' la responsabilita' penale qualora il fatto costituisca reato.))</ins>
+                        </p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p>------------</p>
+                        <p>AGGIORNAMENTO (4)</p>
+                        <p>
+ La Corte Costituzionale con sentenza 24 giugno - 16 luglio 2015, n. 169 (in G.U. 1ª s.s. 22/07/2015, n. 29) ha dichiarato l'illegittimita' costituzionale del comma 1-ter del presente articolo. </p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_6">
+                <num>Art. 6.</num>
+                <heading> Imposizione sui redditi dell'investitore</heading>
+                <paragraph eId="art_6__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>Fino all'eventuale riscatto dell'unita' immobiliare da parte del conduttore e, comunque, per un periodo non superiore a dieci anni dalla data di ultimazione dei lavori di nuova costruzione o di realizzazione mediante interventi di manutenzione straordinaria o di recupero su un fabbricato preesistente di un alloggio sociale, come definito dal <ins eId="ins_42">((decreto del Ministro delle infrastrutture 22 aprile 2008, pubblicato nella Gazzetta Ufficiale n. 146 del 24 giugno 2008, adottato in attuazione))</ins> dell'<ref eId="content__ref_33" href="/akn/it/act/legge/stato/2007-02-08/9/!main#art_5">articolo 5 della legge 8 febbraio 2007, n. 9</ref>, i redditi derivanti dalla locazione dei medesimi alloggi sociali non concorrono alla formazione del reddito d'impresa ai fini delle imposte sui redditi e alla formazione del valore della produzione netta ai fini dell'imposta regionale sulle attivita' produttive, nella misura del 40 per cento. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_6__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>L'efficacia della misura di cui al comma 1 e' subordinata, ai sensi dell'articolo 108, paragrafo 3, del Trattato sul funzionamento dell'Unione europea, all'autorizzazione della Commissione europea, richiesta a cura del Ministero delle infrastrutture e dei trasporti. </p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_7">
+                <num>Art. 7.</num>
+                <heading> Detrazioni fiscali IRPEF per il conduttore di alloggi sociali</heading>
+                <paragraph eId="art_7__para_1">
+                    <num>1.</num>
+                    <list>
+                        <intro eId="art_7__para_1__intro_1">
+                            <p>Per il triennio 2014 - 2016, ai soggetti titolari di contratti di locazione di alloggi sociali, come definiti dal decreto ministeriale in attuazione dell'<ref eId="content__ref_34" href="/akn/it/act/legge/stato/2007-02-08/9/!main#art_5">articolo 5 della legge 8 febbraio 2007, n. 9</ref>, adibita ad propria abitazione principale spetta una detrazione complessivamente pari a: 
+ </p>
+                        </intro>
+                        <point eId="art_7__para_1.__point_a">
+                            <num>a)</num>
+                            <content>
+                                <p>900 euro, se il reddito complessivo non supera euro 15.493,71; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_7__para_1.__point_b">
+                            <num>b)</num>
+                            <content>
+                                <p>450 euro, se il reddito complessivo supera euro 15.493,71 ma non euro 30.987,41. 
+</p>
+                            </content>
+                        </point>
+                    </list>
+                </paragraph>
+                <paragraph eId="art_7__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>Alla detrazione di cui al comma 1 si applica il decreto del Ministro dell'economia e delle finanze in data 11 febbraio 2008 recante «Modalita' di attribuzione, ai sensi dell'articolo 16, comma 1-sexies, del testo unico delle imposte sui redditi (<ref eId="content__ref_35" href="/akn/it/act/decretoDelPresidenteDellaRepubblica/stato/1986-12-22/917/!main">TUIR</ref>) di cui al <ref eId="content__ref_36" href="/akn/it/act/decretoDelPresidenteDellaRepubblica/stato/1986-12-22/917/!main">decreto del Presidente della Repubblica 22 dicembre 1986, n. 917</ref>, della detrazione di cui al citato articolo 16 eccedente l'imposta lorda diminuita delle detrazioni di cui agli articoli 12 e 13 del medesimo <ref eId="content__ref_37" href="/akn/it/act/decretoDelPresidenteDellaRepubblica/stato/1986-12-22/917/!main">TUIR</ref>», pubblicato nella Gazzetta Ufficiale n. 52 del 1° marzo 2008. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p>((</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_7__para_2-bis">
+                    <num>2-bis.</num>
+                    <content>
+                        <p>All'<ref eId="content__ref_38" href="/akn/it/act/decretoLegge/stato/2013-06-04/63/!main#art_16-com2">articolo 16, comma 2, del decreto-legge 4 giugno 2013, n. 63</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_39" href="/akn/it/act/legge/stato/2013-08-03/90/!main">legge 3 agosto 2013, n. 90</ref>, l'ultimo periodo e' soppresso. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p> 2-ter. Per il periodo dal 6 giugno 2013 al 31 dicembre 2014 le spese per l'acquisto di mobili e di grandi elettrodomestici di cui all'<ref eId="content__ref_40" href="/akn/it/act/decretoLegge/stato/2013-06-04/63/!main#art_16-com2">articolo 16, comma 2, del decreto-legge 4 giugno 2013, n. 63</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_41" href="/akn/it/act/legge/stato/2013-08-03/90/!main">legge 3 agosto 2013, n. 90</ref>, sono computate, ai fini della fruizione della detrazione di imposta, indipendentemente dall'importo delle spese sostenute per i lavori di ristrutturazione che fruiscono delle detrazioni di cui all'articolo 16, comma 1, del medesimo <ref eId="content__ref_42" href="/akn/it/act/decretoLegge/stato/2013/63/!main">decreto-legge n. 63 del 2013</ref>))</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_8">
+                <num>Art. 8.</num>
+                <heading> Riscatto a termine dell'alloggio sociale</heading>
+                <paragraph eId="art_8__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>Le convenzioni che disciplinano le modalita' di locazione degli alloggi sociali di cui al decreto del Ministro delle infrastrutture 22 aprile 2008, adottato in attuazione dell'<ref eId="content__ref_43" href="/akn/it/act/legge/stato/2007-02-08/9/!main#art_5">articolo 5 della legge 8 febbraio 2007, n. 9</ref>, possono contenere la clausola di riscatto dell'unita' immobiliare e le relative condizioni economiche. La clausola comunque non puo' consentire il riscatto prima di sette anni dall'inizio della locazione. Il diritto al riscatto puo' essere esercitato solo dai conduttori privi di altra abitazione di proprieta' adeguata alle esigenze del nucleo familiare. Chi esercita il riscatto non puo' rivendere l'immobile prima dello scadere dei cinque anni. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_8__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>Fino alla data del riscatto, il conduttore puo' imputare parte dei corrispettivi pagati al locatore in conto del prezzo di acquisto futuro dell'alloggio e per altra parte in conto affitto; ai fini delle imposte sui redditi e dell'imposta regionale sulle attivita' produttive, i corrispettivi si considerano canoni di locazione, anche se imputati in conto del prezzo di acquisto futuro dell'alloggio e ad essi si applicano le disposizioni dell'articolo 6 ove ne ricorrano le condizioni. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_8__para_3">
+                    <num>3.</num>
+                    <content>
+                        <p>Ai fini delle imposte sui redditi e dell'imposta regionale sulle attivita' produttive, i corrispettivi delle cessioni degli alloggi di edilizia sociale si considerano conseguiti alla data dell'eventuale esercizio del diritto di riscatto dell'unita' immobiliare da parte del conduttore e le imposte correlate alle somme percepite in conto del prezzo di acquisto futuro dell'alloggio nel periodo di durata del contratto di locazione costituiscono un credito d'imposta. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_8__para_4">
+                    <num>4.</num>
+                    <content>
+                        <p>Con decreto del Ministro delle infrastrutture e dei trasporti, di concerto con il Ministro dell'economia e delle finanze, previa intesa con la Conferenza unificata di cui all'<ref eId="content__ref_44" href="/akn/it/act/decretoLegislativo/stato/1997-08-28/281/!main#art_8">articolo 8 del decreto legislativo 28 agosto 1997, n. 281</ref>, sono disciplinate le clausole standard dei contratti locativi e di futuro riscatto, le tempistiche e gli altri aspetti ritenuti rilevanti nel rapporto, nonche' le modalita' di determinazione e di fruizione del credito d'imposta. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_8__para_5">
+                    <num>5.</num>
+                    <content>
+                        <p>Le disposizioni contenute nel presente articolo si applicano ai contratti di locazione stipulati successivamente alla data di entrata in vigore del presente decreto. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p>((5-bis. Le disposizioni del presente articolo si applicano anche ai contratti di locazione con clausola di trasferimento della proprieta' vincolante per ambedue le parti e di vendita con riserva di proprieta', stipulati successivamente alla data di entrata in vigore della presente disposizione.))</p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p>((3))</p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p>---------------</p>
+                        <p>AGGIORNAMENTO (3)</p>
+                        <p>
+ Il <ref eId="45" href="/akn/it/act/decretoLegge/stato/2014-09-12/133/!main">D.L. 12 settembre 2014, n. 133</ref>, convertito con modificazioni dalla <ref eId="46" href="/akn/it/act/legge/stato/2014-11-11/164/!main">L. 11 novembre 2014, n. 164</ref>, ha disposto (con l'art. 23, comma 8) che l'efficacia della presente modifica "e' subordinata al positivo perfezionamento del procedimento di autorizzazione della Commissione Europea di cui all'articolo 107 del Trattato sul Funzionamento dell'Unione Europea (TFUE), di cui e' data comunicazione nella gazzetta ufficiale". </p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_9">
+                <num>Art. 9.</num>
+                <heading>Riduzione dell'aliquota della cedolare secca per contratti a canone concordato</heading>
+                <paragraph eId="art_9__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>Per gli anni dal 2014 al 2019, l'aliquota prevista all'articolo 3, comma 2, quarto periodo, del <ref eId="content__ref_47" href="/akn/it/act/decretoLegislativo/stato/2011-03-14/23/!main">decreto legislativo 14 marzo 2011, n. 23</ref>, come modificato dall'<ref eId="content__ref_48" href="/akn/it/act/decretoLegge/stato/2013-08-31/102/!main#art_4">articolo 4 del decreto-legge 31 agosto 2013, n. 102</ref> convertito, con modificazioni, dalla <ref eId="content__ref_49" href="/akn/it/act/legge/stato/2013-10-28/124/!main">legge 28 ottobre 2013, n. 124</ref>, e' ridotta al 10 per cento. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_9__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>All'<ref eId="content__ref_50" href="/akn/it/act/decretoLegislativo/stato/2011-03-14/23/!main#art_3">articolo 3, del decreto legislativo 14 marzo 2011, n. 23</ref>, dopo il comma 6 e' inserito il seguente: «6-bis. L'opzione di cui al comma 1 puo' essere esercitata anche per le unita' immobiliari abitative locate nei confronti di cooperative edilizie per la locazione o enti senza scopo di lucro di cui al libro I, titolo II del <ref eId="content__ref_51" href="/akn/it/act/codice.civile/stato/1942-03-16/262/!main">codice civile</ref>, purche' sublocate a studenti universitari e date a disposizione dei comuni con rinuncia all'aggiornamento del canone di locazione o assegnazione.». 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_9__para_2-bis">
+                    <num>2-bis.</num>
+                    <content>
+                        <p>
+                            <ins eId="ins_46">((L'aliquota prevista all'articolo 3, comma 2, quarto periodo, del decreto legislativo 14 marzo 2011, n. 23, si applica anche ai contratti di locazione stipulati nei comuni per i quali sia stato deliberato, nei cinque anni precedenti la data di entrata in vigore della legge di conversione del presente decreto, lo stato di emergenza a seguito del verificarsi degli eventi calamitosi previsti dall'articolo 2, comma 1, lettera c), della legge 24 febbraio 1992, n. 225. Per l'anno 2020 l'agevolazione si applica esclusivamente ai contratti di locazione stipulati nei comuni di cui al periodo precedente con popolazione fino a 10.000 abitanti.))</ins> 
+ 2-bis.1. <ins eId="ins_47">((L'aliquota prevista all'articolo 3, comma 2, quarto periodo, del decreto legislativo 14 marzo 2011, n. 23, si applica anche ai contratti di locazione stipulati nei comuni di cui all'articolo 1, comma 1, del decreto-legge 17 ottobre 2016, n. 189, convertito, con modificazioni, dalla legge 15 dicembre 2016, n. 229, in cui sia stata individuata da un'ordinanza sindacale una "zona rossa"))</ins>. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_9__para_2-ter">
+                    <num>2-ter.</num>
+                    <content>
+                        <p>Entro trenta giorni dalla data di entrata in vigore della legge di conversione del presente decreto il CIPE aggiorna l'elenco dei comuni ad alta tensione abitativa di cui alla delibera CIPE 13 novembre 2003. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_9__para_2-quater">
+                    <num>2-quater.</num>
+                    <content>
+                        <p>Agli oneri derivanti dai commi 2-bis e 2-ter, valutati in 1,53 milioni di euro per l'anno 2014 e in 1,69 milioni di euro a decorrere dall'anno 2015, si provvede mediante corrispondente riduzione, per 1,53 milioni di euro per l'anno 2014 e 1,69 milioni di euro a decorrere dall'anno 2015, dello stanziamento del fondo speciale di parte corrente iscritto, ai fini del bilancio triennale 2014-2016, nell'ambito del programma "Fondi di riserva e speciali" della missione "Fondi da ripartire" dello stato di previsione del Ministero dell'economia e delle finanze per l'anno 2014, allo scopo parzialmente utilizzando l'accantonamento relativo al Ministero dell'economia e delle finanze. 
+</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_9-bis">
+                <num>Art. 9-bis.</num>
+                <heading>
+                    <ins eId="ins_48">(( (IMU per immobili posseduti da cittadini residenti all'estero). ))</ins>
+                </heading>
+                <paragraph>
+                    <content>
+                        <p>((</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_9-bis__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>All'<ref eId="content__ref_52" href="/akn/it/act/decretoLegge/stato/2011-12-06/201/!main#art_13-com2">articolo 13, comma 2, del decreto-legge 6 dicembre 2011, n. 201</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_53" href="/akn/it/act/legge/stato/2011-12-22/214/!main">legge 22 dicembre 2011, n. 214</ref>, al settimo periodo, le parole da: ", l'unita' immobiliare posseduta dai cittadini italiani non residenti" fino a: "non risulti locata" sono soppresse e dopo l'ottavo periodo e' inserito il seguente: "A partire dall'anno 2015 e' considerata direttamente adibita ad abitazione principale una ed una sola unita' immobiliare posseduta dai cittadini italiani non residenti nel territorio dello Stato e iscritti all'Anagrafe degli italiani residenti all'estero (AIRE), gia' pensionati nei rispettivi Paesi di residenza, a titolo di proprieta' o di usufrutto in Italia, a condizione che non risulti locata o data in comodato d'uso". 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_9-bis__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>Sull'unita' immobiliare di cui al comma 1, le imposte comunali TARI e TASI sono applicate, per ciascun anno, in misura ridotta di due terzi. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p> 3. Agli oneri derivanti dalle disposizioni di cui al presente articolo, pari a 6 milioni di euro annui a decorrere dall'anno 2015, di cui 2 milioni di euro annui a copertura delle minori entrate dei comuni, si provvede mediante corrispondente riduzione dello stanziamento del fondo speciale di parte corrente iscritto, ai fini del bilancio triennale 2014-2016, nell'ambito del programma "Fondi di riserva e speciali" della missione "Fondi da ripartire" dello stato di previsione del Ministero dell'economia e delle finanze per l'anno 2014 allo scopo utilizzando l'accantonamento relativo al medesimo Ministero))</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_10">
+                <num>Art. 10.</num>
+                <heading> Edilizia residenziale sociale</heading>
+                <paragraph eId="art_10__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>In attuazione dell'<ref eId="content__ref_54" href="/akn/it/act/costituzione/stato/1947-12-27/const/!main#art_117-com2-letm">articolo 117, secondo comma, lettera m), della Costituzione</ref>, il presente articolo e' finalizzato a perseguire la riduzione del disagio abitativo di individui e nuclei familiari svantaggiati attraverso l'aumento dell'offerta di alloggi sociali in locazione, senza consumo di nuovo suolo rispetto agli strumenti urbanistici vigenti, favorendo il risparmio energetico e la promozione, da parte dei Comuni, di politiche urbane mirate ad un processo integrato di rigenerazione delle aree <ins eId="ins_50">((urbanizzate))</ins> e dei tessuti <ins eId="ins_51">((edilizi esistenti))</ins> attraverso lo sviluppo dell'edilizia sociale. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_10__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>Ai fini del perseguimento dell'obiettivo dell'aumento dell'offerta di alloggi sociali in locazione, i commi seguenti prevedono tempi e modalita' di adozione delle procedure idonee a garantire, anche attraverso lo stanziamento di risorse pubbliche e l'accelerazione dell'utilizzo delle risorse di cui all'<ref eId="content__ref_55" href="/akn/it/act/decretoLegge/stato/2008-06-25/112/!main#art_11-com3">articolo 11, comma 3, del decreto-legge 25 giugno 2008, n. 112</ref>, convertito con modificazioni dalla <ref eId="content__ref_56" href="/akn/it/act/legge/stato/2008-08-06/133/!main">legge 6 agosto 2008, n. 133</ref>, l'incremento degli alloggi sociali. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_10__para_3">
+                    <num>3.</num>
+                    <content>
+                        <p>Si considera alloggio sociale <ins eId="ins_52">((...))</ins> l'unita' immobiliare adibita ad uso residenziale, realizzata o recuperata da soggetti pubblici e privati, nonche' dall'ente gestore comunque denominato, da concedere in locazione, per ridurre il disagio abitativo di individui e nuclei familiari svantaggiati che non sono in grado di accedere alla locazione di alloggi alle condizioni di mercato <ins eId="ins_53">((, nonche' alle donne ospiti dei centri antiviolenza e delle case-rifugio di cui all'articolo 5-bis del decreto-legge 14 agosto 2013, n. 93, convertito, con modificazioni, dalla legge 15 ottobre 2013, n. 119))</ins>. <ins eId="ins_54">((Ai fini del presente articolo,))</ins> Si considera altresi' alloggio sociale l'unita' abitativa destinata alla locazione, con vincolo di destinazione d'uso, comunque non inferiore a quindici anni, all'edilizia universitaria convenzionata oppure alla locazione con patto di futura vendita <ins eId="ins_55">((o assegnazione))</ins>, per un periodo non inferiore ad otto anni. Le aree o gli immobili da destinare ad alloggio sociale non si computano ai fini delle quantita' minime inderogabili di spazi pubblici o riservati alle attivita' collettive, a verde pubblico o a parcheggi, previste dal decreto del Ministro dei lavori pubblici del 2 aprile 1968, n. 1444, pubblicato nella Gazzetta Ufficiale n. 97 del 16 aprile 1968. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_10__para_4">
+                    <num>4.</num>
+                    <content>
+                        <p>
+                            <ins eId="ins_56">((Il presente articolo si applica al patrimonio edilizio esistente nei comuni ad alta tensione abitativa di cui alla delibera CIPE n. 87/03 del 13 novembre 2003, ivi compresi gli immobili non ultimati e gli interventi non ancora avviati))</ins> provvisti di titoli abilitativi rilasciati entro <ins eId="ins_57">((la data di entrata in vigore del presente decreto))</ins> ovvero regolati da convenzioni urbanistiche stipulate entro la stessa data e vigenti alla data di entrata in vigore del presente decreto. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_10__para_5">
+                    <num>5.</num>
+                    <list>
+                        <intro eId="art_10__para_5__intro_1">
+                            <p>Ai fini del presente articolo sono ammessi interventi di: 
+ </p>
+                        </intro>
+                        <point eId="art_10__para_5.__point_a">
+                            <num>a)</num>
+                            <content>
+                                <p>ristrutturazione edilizia, restauro o risanamento conservativo, manutenzione straordinaria, rafforzamento locale, miglioramento o adeguamento sismico; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_10__para_5.__point_b">
+                            <num>b)</num>
+                            <content>
+                                <p>sostituzione edilizia mediante anche la totale demolizione dell'edificio e la sua ricostruzione con modifica di sagoma <ins eId="ins_58">((e diverso sedime))</ins> nel lotto di riferimento <ins eId="ins_59">((comunque dotato di infrastrutture e servizi))</ins>, nei limiti di quanto previsto dall'<ref eId="content__ref_57" href="/akn/it/act/decretoLegge/stato/2013-06-21/69/!main#art_30">articolo 30 del decreto-legge 21 giugno 2013, n. 69</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_58" href="/akn/it/act/legge/stato/2013-08-09/98/!main">legge 9 agosto 2013, n. 98</ref>; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_10__para_5.__point_c">
+                            <num>c)</num>
+                            <content>
+                                <p>variazione della destinazione d'uso <ins eId="ins_60">((di edifici))</ins> anche senza opere; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_10__para_5.__point_d">
+                            <num>d)</num>
+                            <content>
+                                <p>creazione di servizi e funzioni connesse e complementari alla residenza, al commercio con esclusione delle grandi strutture di vendita, necessarie a garantire l'integrazione sociale degli inquilini degli alloggi sociali <ins eId="ins_61">((...))</ins>; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_10__para_5.__point_e">
+                            <num>e)</num>
+                            <content>
+                                <p>
+                                    <ins eId="ins_62">((LETTERA SOPPRESSA DALLA L. 23 MAGGIO 2014, N. 80))</ins>; 
+</p>
+                            </content>
+                        </point>
+                    </list>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p>((5-bis. Il presente articolo e' finalizzato, altresi', alla creazione di quote di alloggi da destinare alla locazione temporanea dei residenti di immobili di edilizia residenziale pubblica in corso di ristrutturazione o a soggetti sottoposti a procedure di sfratto))</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_10__para_6">
+                    <num>6.</num>
+                    <content>
+                        <p>Entro <ins eId="ins_66">((novanta giorni))</ins> dalla data di entrata in vigore della legge di conversione del presente decreto, le regioni definiscono, qualora non siano gia' disciplinati da norme vigenti e per i casi non disciplinati da convenzioni gia' stipulate, i requisiti di accesso e di permanenza nell'alloggio sociale, i criteri e i parametri atti a regolamentare i canoni minimi e massimi di locazione, di cui al decreto ministeriale in attuazione dell'<ref eId="content__ref_59" href="/akn/it/act/legge/stato/2007-02-08/9/!main#art_5">articolo 5 della legge 8 febbraio 2007, n. 9</ref>, e i prezzi di cessione per gli alloggi concessi in locazione con patto di futura vendita. Le regioni, entro il medesimo termine, definiscono la durata del vincolo di destinazione d'uso, ferma restando la durata minima di quindici anni per gli alloggi concessi in locazione e di otto anni per gli alloggi concessi in locazione con patto di futura vendita o con patto di riscatto. Le regioni possono introdurre norme di semplificazione per il rilascio del titolo abilitativo edilizio convenzionato e ridurre gli oneri di urbanizzazione per gli interventi di cui al presente articolo. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_10__para_7">
+                    <num>7.</num>
+                    <content>
+                        <p>Entro novanta giorni dalla data di entrata in vigore della legge di conversione del presente decreto e comunque anteriormente al rilascio del primo titolo abilitativo edilizio di pertinenza, i comuni <ins eId="ins_67">((recepiscono le norme di semplificazione di cui al comma 6,))</ins> approvano i criteri di valutazione della sostenibilita' urbanistica, economica e funzionale dei progetti di recupero, riuso o sostituzione edilizia <ins eId="ins_68">((, come integrazione dei regolamenti edilizi, tenendo conto anche degli incentivi volumetrici a seguito del miglioramento delle prestazioni energetiche degli immobili o per interventi di recupero di aree ed immobili degradati o sottoutilizzati previsti dalla normativa e dagli strumenti urbanistici vigenti,))</ins> e determinano le superfici complessive che possono essere cedute in tutto o in parte ad altri operatori ovvero trasferite su altre aree di proprieta' pubblica o privata, per le medesime finalita' di intervento, con esclusione delle aree destinate all'agricoltura o non soggette a trasformazione urbanistica dagli strumenti urbanistici, nonche' di quelle vincolate ai sensi del <ref eId="content__ref_60" href="/akn/it/act/decretoLegislativo/stato/2004-01-22/42/!main">decreto legislativo 22 gennaio 2004, n. 42</ref> <ins eId="ins_69">((, e nel rispetto dei commi 1 e 4))</ins>. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_10__para_8">
+                    <num>8.</num>
+                    <content>
+                        <p>Gli interventi di cui al comma 5 non possono riferirsi ad edifici abusivi <ins eId="ins_70">((o siti in aree ad inedificabilita' assoluta. I medesimi interventi, limitatamente alle lettere b), c), e d) del medesimo comma 5, non sono ammessi nei centri storici. Gli stessi interventi, limitatamente alle lettere b) e d) del citato comma 5, non possono essere autorizzati in deroga alle previsioni degli strumenti urbanistici))</ins>, vigenti o adottati, e ai regolamenti edilizi ed alle destinazioni d'uso, nel rispetto delle norme e dei vincoli artistici, storici, archeologici, paesaggistici e ambientali, nonche' delle norme di carattere igienico sanitario <ins eId="ins_71">((, della destinazione agricola dei suoli))</ins> e degli obiettivi di qualita' dei suoli. Gli interventi sono regolati da convenzioni sottoscritte dal comune e dal soggetto privato con la previsione di clausole sanzionatorie per il mancato rispetto del vincolo di destinazione d'uso. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_10__para_9">
+                    <num>9.</num>
+                    <content>
+                        <p>I progetti degli interventi di cui al comma 5, ad eccezione di quelli di mutamento di destinazione d'uso senza opere, devono comunque assicurare la copertura del fabbisogno energetico necessario per l'acqua calda sanitaria, il riscaldamento e il raffrescamento, tramite impianti alimentati da fonti rinnovabili, nel rispetto delle quote previste ai sensi del <ref eId="content__ref_61" href="/akn/it/act/decretoLegislativo/stato/2011-03-03/28/!main">decreto legislativo 3 marzo 2011, n. 28</ref>, allegato 3. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_10__para_10">
+                    <num>10.</num>
+                    <content>
+                        <p>Al finanziamento degli interventi di cui al comma 5, <ins eId="ins_72">((lettera d), e per il raggiungimento dell'obiettivo di cui al comma 5-bis))</ins>, nonche' di quelli per la realizzazione degli spazi pubblici o riservati alle attivita' collettive, a verde pubblico o a parcheggi, previste dal <ref eId="content__ref_62" href="/akn/it/act/decreto/ministero.lavori.pubblici/1968-04-02/1444/!main">decreto del Ministro dei lavori pubblici 2 aprile 1968, n. 1444</ref>, sono destinati fino a 100 milioni di euro a valere sulle risorse rese disponibili ai sensi dell'articolo 4, comma 2. Con decreto del Ministro delle infrastrutture e dei trasporti, previa intesa della Conferenza unificata, di cui all'<ref eId="content__ref_63" href="/akn/it/act/decretoLegislativo/stato/1997-08-28/281/!main#art_8">articolo 8 del decreto legislativo 28 agosto 1997, n. 281</ref>, ai sensi dell'<ref eId="content__ref_64" href="/akn/it/act/legge/stato/2003-06-05/131/!main#art_8-com6">articolo 8, comma 6, della legge 5 giugno 2003 n. 131</ref>, viene ripartito il predetto importo tra le regioni che hanno rispettato il termine di cui al comma 6, nonche' definiti i criteri per il successivo riparto da parte delle regioni tra i Comuni che hanno siglato con gli operatori privati le convenzioni di cui al comma 8 ai fini della successiva formale stipula. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p>((</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_10__para_10-bis">
+                    <num>10-bis.</num>
+                    <content>
+                        <p>Al fine di assicurare i mezzi finanziari per la completa e rapida realizzazione di programmi di alloggi sociali finanziati con fondi nazionali e regionali, anche in deroga a quanto previsto dalle relative norme di finanziamento, possono essere ceduti o conferiti ai fondi immobiliari o ad altri soggetti di cui al <ref eId="content__ref_65" href="/akn/it/act/decretoLegge/stato/2008-06-25/112/!main#art_11-com3-leta">comma 3, lettera a), dell'articolo 11 del decreto-legge 25 giugno 2008, n. 112</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_66" href="/akn/it/act/legge/stato/2008-08-06/133/!main">legge 6 agosto 2008, n. 133</ref>, immobili residenziali, ultimati od in corso d'opera, realizzati da soggetti pubblici e privati con il concorso di un contributo pubblico, e destinati a concorrere all'aumento dell'offerta di alloggi sociali, a condizione che, per questi ultimi, siano mantenuti i vincoli di destinazione previsti dalle norme di finanziamento. Il soggetto subentrante e' tenuto a darne comunicazione all'ente erogatore del finanziamento pubblico, trasmettendo preventivamente lo schema dell'atto di cessione o conferimento, affinche' il medesimo ente si esprima in merito alla conformita' dell'impegno del subentrante a mantenere i vincoli di destinazione, in relazione a quanto previsto dalle norme di finanziamento. L'aumento dell'offerta di alloggi sociali si intende realizzato anche quando, al fine di mantenere l'originale destinazione ad alloggio sociale e mitigare il disagio dei locatari, sono ceduti o conferiti, con le medesime modalita', anche immobili privati realizzati con il concorso di contributi pubblici e destinati originariamente alla locazione se, a seguito di procedure concorsuali di cui al <ref eId="content__ref_67" href="/akn/it/act/regio.decreto/stato/1942-03-16/267/!main">regio decreto 16 marzo 1942, n. 267</ref>, debbano essere destinati alla alienazione. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p> 10-ter. Il <ref eId="content__ref_68" href="/akn/it/act/decretoLegge/stato/2012-06-22/83/!main#art_12-com9">comma 9 dell'articolo 12 del decreto-legge 22 giugno 2012, n. 83</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_69" href="/akn/it/act/legge/stato/2012-08-07/134/!main">legge 7 agosto 2012, n. 134</ref>, e' sostituito dal seguente: 
+ "9. Per gli interventi di edilizia sovvenzionata rilocalizzati ai sensi del comma 7 il soggetto attuatore contribuisce con fondi propri all'incremento del finanziamento statale di edilizia sovvenzionata ai fini della completa realizzazione dell'intervento costruttivo, fermo restando quanto previsto dal <ref eId="content__ref_70" href="/akn/it/act/legge/stato/2002-08-01/166/!main#art_2-com6">comma 6 dell'articolo 2 della legge 1º agosto 2002, n. 166</ref>. In alternativa, anche in deroga a quanto previsto dalla convenzione attuativa con il Ministero delle infrastrutture e dei trasporti, il soggetto attuatore puo' cedere, a titolo gratuito, le aree o i diritti edificatori destinati alla realizzazione degli alloggi non coperti da finanziamento, a soggetti pubblici o privati che si impegnino a destinarli alla realizzazione di alloggi sociali, come definiti dal decreto del Ministro delle infrastrutture 22 aprile 2008, pubblicato nella Gazzetta Ufficiale n. 146 del 24 giugno 2008, vincolati alla locazione per un periodo di almeno dodici anni per le finalita' di cui all'<ref eId="content__ref_71" href="/akn/it/act/decretoLegge/stato/1991-05-13/152/!main#art_18">articolo 18 del decreto-legge 13 maggio 1991, n. 152</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_72" href="/akn/it/act/legge/stato/1991-07-12/203/!main">legge 12 luglio 1991, n. 203</ref>. Le disposizioni di cui ai commi 7 e 8 si applicano anche ai programmi gia' finanziati ai sensi dell'articolo 18 del citato <ref eId="content__ref_73" href="/akn/it/act/decretoLegge/stato/1991/152/!main">decreto-legge n. 152 del 1991</ref> per i quali risulti gia' sottoscritta la convenzione attuativa con il Ministero delle infrastrutture e dei trasporti e per i quali si renda necessario procedere ad aggiornarne i costi di realizzazione"))</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_10-bis">
+                <num>Art. 10-bis.</num>
+                <heading>
+                    <ins eId="ins_74">(( (Definizione amministrativa e contabile degli interventi di cui all'articolo 18 del decreto-legge 13 maggio 1991, n. 152). ))</ins>
+                </heading>
+                <paragraph>
+                    <content>
+                        <p>((</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_10-bis__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>I soggetti attuatori dei programmi di cui all'<ref eId="content__ref_74" href="/akn/it/act/decretoLegge/stato/1991-05-13/152/!main#art_18">articolo 18 del decreto-legge 13 maggio 1991, n. 152</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_75" href="/akn/it/act/legge/stato/1991-07-12/203/!main">legge 12 luglio 1991, n. 203</ref>, che non intendono concorrere con proprie risorse, secondo quanto previsto dal <ref eId="content__ref_76" href="/akn/it/act/decretoLegge/stato/2012-06-22/83/!main#art_12-com9">comma 9 dell'articolo 12 del decreto-legge 22 giugno 2012, n. 83</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_77" href="/akn/it/act/legge/stato/2012-08-07/134/!main">legge 7 agosto 2012, n. 134</ref>, alla completa realizzazione dell'originario intervento di edilizia sovvenzionata, decadono dallo specifico finanziamento e le corrispondenti risorse sono assegnate ai comuni in cui ricade l'intervento per essere destinate alla realizzazione di interventi di edilizia residenziale pubblica. Qualora per l'intervento di edilizia agevolata non sia stato rilasciato il titolo abilitativo alla data di entrata in vigore del presente decreto, il relativo finanziamento statale decade. Gli enti pubblici territoriali interessati che intendono procedere alla prevista trasformazione urbanistica anche in assenza del finanziamento statale possono fare salve le previsioni urbanistiche dell'accordo di programma sottoscritto tra regione e comune reso esecutivo mediante ratifica del consiglio comunale entro la data del 31 dicembre 2007.</p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p>))</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_10-ter">
+                <num>Art. 10-ter.</num>
+                <heading>
+                    <ins eId="ins_76">(( (Semplificazione in materia edilizia). ))</ins>
+                </heading>
+                <paragraph>
+                    <content>
+                        <p>((</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_10-ter__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>All'articolo 3, comma 1, lettera e.5), del <ref eId="content__ref_78" href="/akn/it/act/decretoDelPresidenteDellaRepubblica/stato/2001-06-06/380/!main">testo unico delle disposizioni legislative e regolamentari in materia edilizia</ref>, di cui al <ref eId="content__ref_79" href="/akn/it/act/decretoDelPresidenteDellaRepubblica/stato/2001-06-06/380/!main">decreto del Presidente della Repubblica 6 giugno 2001, n. 380</ref>, la parola: "ancorche'" e' sostituita dalle seguenti: "e salvo che".</p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p>))</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_10-quater">
+                <num>Art. 10-quater.</num>
+                <heading>
+                    <ins eId="ins_78">(( (Modifiche al decreto legislativo 20 giugno 2005, n. 122) ))</ins>
+                </heading>
+                <paragraph>
+                    <content>
+                        <p>
+                            <ins eId="ins_79">((1. Al decreto legislativo 20 giugno 2005, n. 122, recante disposizioni per la tutela dei diritti patrimoniali degli acquirenti di immobili da costruire, sono apportate le seguenti modificazioni: 
+ a) all'articolo 5, dopo il comma 1 e' aggiunto il seguente: 
+ "1-bis. L'acquirente non puo' rinunciare alle tutele previste dal presente decreto; ogni clausola contraria e' nulla e deve intendersi come non apposta"; 
+b) all'articolo 9, comma 1, dopo le parole: "per se'" sono inserite le seguenti: "o per il proprio coniuge"; 
+ c) all'articolo 10, comma 1, dopo le parole: "la residenza propria" sono inserite le seguenti: "o del proprio coniuge"))</ins>
+                        </p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_11">
+                <num>Art. 11.</num>
+                <heading> Verifica dell'attuazione del provvedimento</heading>
+                <paragraph eId="art_11__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>Con i provvedimenti di assegnazione delle risorse di cui agli articoli 1, 4 e 10 sono stabilite le modalita' di utilizzo delle risorse assegnate, di monitoraggio dell'avanzamento degli interventi e di applicazione di misure di revoca. Le risorse revocate restano destinate al contrasto del disagio abitativo e sono riprogrammate con decreto del Ministero delle infrastrutture e dei trasporti di concerto con il Ministero dell'economia e delle finanze. Entro il 31 dicembre 2014 il Ministro delle infrastrutture e dei trasporti riferisce al Consiglio dei Ministri <ins eId="ins_80">((e alle competenti Commissioni parlamentari))</ins> in merito all'attuazione del presente decreto. 
+</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_12">
+                <num>Art. 12.</num>
+                <heading/>
+                <paragraph>
+                    <content>
+                        <p>
+                            <ins eId="ins_81">((ARTICOLO ABROGATO DAL D.LGS. 31 MARZO 2023, N. 36, COME MODIFICATO DAL D.LGS. 31 DICEMBRE 2024, N. 209))</ins>
+                        </p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_13">
+                <num>Art. 13.</num>
+                <heading> Disposizioni urgenti per EXPO 2015</heading>
+                <paragraph eId="art_13__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>Per il Comune di Milano, al fine della realizzazione del grande evento EXPO 2015, e' prorogata all'anno 2015 l'applicazione delle disposizioni di cui all'<ref eId="content__ref_80" href="/akn/it/act/legge/stato/2007-12-24/244/!main#art_2-com8">articolo 2, comma 8, della legge 24 dicembre 2007, n. 244</ref>. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_13__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>All'<ref eId="content__ref_81" href="/akn/it/act/decretoLegge/stato/2013-04-26/43/!main#art_5-com1-letc">articolo 5, comma 1, lettera c), del decreto-legge 26 aprile 2013, n. 43</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_82" href="/akn/it/act/legge/stato/2013-06-24/71/!main">legge 24 giugno 2013, n. 71</ref>, <ins eId="ins_82">((le parole: "la societa' ha altresi' facolta' di deroga agli articoli" sono sostituite dalle seguenti: "la societa' ha altresi' facolta' di deroga, purche' senza intermediazioni, agli articoli 26, 30,"))</ins>. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_13__para_3">
+                    <num>3.</num>
+                    <content>
+                        <p>Al <ref eId="content__ref_83" href="/akn/it/act/decretoLegislativo/stato/2011-03-14/23/!main#art_10-com4">comma 4 dell'articolo 10 del decreto legislativo 14 marzo 2011, n. 23</ref>, dopo le parole: «anche se previste in leggi speciali» sono inserite le seguenti: «ad eccezione delle esenzioni di cui agli articoli 19 e 20 dell'Accordo tra la Repubblica italiana e il BIE sulle misure necessarie per facilitare la partecipazione all'Esposizione universale di Milano 2015, ratificato con <ref eId="content__ref_84" href="/akn/it/act/legge/stato/2013-01-14/3/!main">legge 14 gennaio 2013, n. 3</ref>». 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_13__para_4">
+                    <num>4.</num>
+                    <list>
+                        <intro eId="art_13__para_4__intro_1">
+                            <p>Per l'anno 2014 e' attribuito al comune di Milano un contributo di 25 milioni di euro a titolo di concorso al finanziamento delle spese per la realizzazione di Expo 2015. Il contributo di cui al primo periodo non e' considerato tra le entrate finali di cui all'<ref eId="content__ref_85" href="/akn/it/act/legge/stato/2011-11-12/183/!main#art_31-com3">articolo 31, comma 3, della legge 12 novembre 2011, n. 183</ref>, rilevanti ai fini del patto di stabilita' interno 2014. Al relativo onere per l'anno 2014, si provvede mediante versamento all'entrata del bilancio dello Stato, nel medesimo anno, delle somme iscritte nel conto dei residui relative alle seguenti autorizzazioni di spesa: 
+ </p>
+                        </intro>
+                        <point eId="art_13__para_4.__point_a">
+                            <num>a)</num>
+                            <content>
+                                <p>quanto ad euro 10 milioni, dell'autorizzazione di spesa di cui all'<ref eId="content__ref_86" href="/akn/it/act/legge/stato/2005-12-23/266/!main#art_1-com251">articolo 1, comma 251, della legge 23 dicembre 2005, n. 266</ref>; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_13__para_4.__point_b">
+                            <num>b)</num>
+                            <content>
+                                <p>quanto ad euro 13 milioni, dell'autorizzazione di spesa di cui all'<ref eId="content__ref_87" href="/akn/it/act/legge/stato/2006-12-27/296/!main#art_1-com527">articolo 1, comma 527, della legge 27 dicembre 2006, n. 296</ref>; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_13__para_4.__point_c">
+                            <num>c)</num>
+                            <content>
+                                <p>quanto ad euro 2 milioni dell'autorizzazione di spesa di cui all'<ref eId="content__ref_88" href="/akn/it/act/legge/stato/2007-12-24/244/!main#art_3-com97">articolo 3, comma 97, della legge 24 dicembre 2007, n. 244</ref>. 
+</p>
+                            </content>
+                        </point>
+                    </list>
+                </paragraph>
+            </article>
+            <article eId="art_13-bis">
+                <num>Art. 13-bis.</num>
+                <heading>
+                    <ins eId="ins_83">(( (Clausola di salvaguardia). ))</ins>
+                </heading>
+                <paragraph>
+                    <content>
+                        <p>
+                            <ins eId="ins_84">((1. Le disposizioni del presente decreto si applicano nelle regioni a statuto speciale e nelle province autonome di Trento e di Bolzano compatibilmente con le norme dei rispettivi statuti e con le relative norme di attuazione, anche con riferimento alla legge costituzionale 18 ottobre 2001, n. 3))</ins>
+                        </p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_14">
+                <num>Art. 14.</num>
+                <heading> Copertura finanziaria</heading>
+                <paragraph eId="art_14__para_1">
+                    <num>1.</num>
+                    <list>
+                        <intro eId="art_14__para_1__intro_1">
+                            <p>Agli oneri derivanti dagli articoli 1, 3, comma 1, lettera b), 6, 7, 8 e 9 pari complessivamente a 97,71 milioni di euro per l'anno 2014, a 184 milioni di euro per l'anno 2015, a 152,70 milioni di euro per l'anno 2016, a 129 milioni di euro per l'anno 2017, a 86,85 milioni di euro per l'anno 2018, a 83,52 milioni di euro per 2019, a 46,92 milioni di euro per l'anno 2020 e a 18,52 milioni di euro a decorrere dall'anno 2021, si provvede: 
+ </p>
+                        </intro>
+                        <point eId="art_14__para_1.__point_a">
+                            <num>a)</num>
+                            <content>
+                                <p>quanto a 5,9 milioni di euro per l'anno 2014 e a 3 milioni di euro per l'anno 2015, mediante corrispondente riduzione dell'autorizzazione di spesa di cui all'<ref eId="content__ref_89" href="/akn/it/act/legge/stato/1978-08-05/457/!main#art_36-com1">articolo 36, comma 1, della legge 5 agosto 1978, n. 457</ref>; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_14__para_1.__point_b">
+                            <num>b)</num>
+                            <content>
+                                <p>quanto a 21,94 milioni di euro per l'anno 2014, 2015 e 2016, a 8,19 milioni di euro per l'anno 2017 e a 8,2 milioni di euro per gli anni 2018 e 2019, mediante corrispondente riduzione dell'autorizzazione di spesa di cui all'<ref eId="content__ref_90" href="/akn/it/act/decretoLegge/stato/1985-02-07/12/!main#art_3-com7bis">articolo 3, comma 7-bis, del decreto-legge 7 febbraio 1985, n. 12</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_91" href="/akn/it/act/legge/stato/1985-04-05/118/!main">legge 5 aprile 1985 n.118</ref>; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_14__para_1.__point_c">
+                            <num>c)</num>
+                            <content>
+                                <p>quanto a 56,81 milioni di euro per gli anni dal 2014 al 2019 e a 28,4 milioni di euro per l'anno 2020, mediante corrispondente riduzione dell'autorizzazione di spesa di cui all'<ref eId="content__ref_92" href="/akn/it/act/legge/stato/1988-03-11/67/!main#art_22-com3">articolo 22, comma 3, della legge 11 marzo 1988, n. 67</ref>; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_14__para_1.__point_d">
+                            <num>d)</num>
+                            <content>
+                                <p>quanto a 102,25 milioni di euro per l'anno 2015 e a 73,95 milioni di euro per l'anno 2016, a 24 milioni di euro per l'anno 2017, a 5,94 milioni di euro per l'anno 2018, a 18,51 milioni di euro per l'anno 2019 e a 18,52 milioni di euro a decorrere dall'anno 2020, mediante corrispondente riduzione del Fondo per interventi strutturali di politica economica, di cui all'<ref eId="content__ref_93" href="/akn/it/act/decretoLegge/stato/2004-11-29/282/!main#art_10-com5">articolo 10, comma 5, del decreto-legge 29 novembre 2004, n. 282</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_94" href="/akn/it/act/legge/stato/2004-12-27/307/!main">legge 27 dicembre 2004, n. 307</ref>; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_14__para_1.__point_e">
+                            <num>e)</num>
+                            <content>
+                                <p>quanto a 5 milioni di euro per l'anno 2014 e a 40 milioni per l'anno 2017, mediante corrispondente riduzione della dotazione del fondo di cui all'<ref eId="content__ref_95" href="/akn/it/act/legge/stato/2007-12-24/244/!main#art_2-com616">articolo 2, comma 616, della legge 24 dicembre 2007, n. 244</ref>, relativo allo stato di previsione del Ministero delle infrastrutture e dei trasporti; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_14__para_1.__point_f">
+                            <num>f)</num>
+                            <content>
+                                <p>quanto a 6,295 milioni di euro per l'anno 2014, mediante corrispondente riduzione della dotazione del Fondo di cui all'<ref eId="content__ref_96" href="/akn/it/act/legge/stato/2012-12-24/228/!main#art_1-com515">articolo 1, comma 515, della legge 24 dicembre 2012, n. 228</ref>; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_14__para_1.__point_g">
+                            <num>g)</num>
+                            <content>
+                                <p>quanto a 1,765 milioni di euro per l'anno 2014, mediante corrispondente riduzione della dotazione del Fondo di cui all'<ref eId="content__ref_97" href="/akn/it/act/legge/stato/2013-12-27/147/!main#art_1-com287">articolo 1, comma 287, della legge 27 dicembre 2013, n. 147</ref>; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_14__para_1.__point_h">
+                            <num>h)</num>
+                            <content>
+                                <p>quanto a 15,9 milioni di euro per l'anno 2018, mediante utilizzo delle maggiori entrate derivanti dall'articolo 7. 
+</p>
+                            </content>
+                        </point>
+                    </list>
+                </paragraph>
+                <paragraph eId="art_14__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>I programmi straordinari di edilizia agevolata, assegnatari di risorse ai sensi delle norme di cui alle predette lettere a), b) e c) del comma 1 e per i quali non e' stato attivato il mutuo, sono definanziati. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_14__para_3">
+                    <num>3.</num>
+                    <content>
+                        <p>Il Ministro dell'economia e delle finanze e' autorizzato ad apportare, con propri decreti, le occorrenti variazioni di bilancio per l'attuazione del presente decreto. 
+</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_15">
+                <num>Art. 15.</num>
+                <heading> Entrata in vigore</heading>
+                <paragraph eId="art_15__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>Il presente decreto entra in vigore il giorno successivo a quello della sua pubblicazione nella Gazzetta Ufficiale della Repubblica italiana e sara' presentato alle Camere per la conversione in legge. 
+ </p>
+                    </content>
+                </paragraph>
+            </article>
+        </body>
+        <conclusions>
+            <formula name="formulaFinaleConclusioni">
+                <p>Il presente decreto, munito del sigillo dello Stato, sara' inserito nella Raccolta ufficiale degli atti normativi della Repubblica italiana. E' fatto obbligo a chiunque spetti di osservarlo e di farlo osservare. </p>
+            </formula>
+            <p> Dato a Roma, addi' 28 marzo 2014 </p>
+            <p>NAPOLITANO Renzi, Presidente del Consiglio dei ministri Lupi, Ministro delle infrastrutture e dei trasporti Padoan, Ministro dell'economia e delle finanze Lanzetta, Ministro per gli affari regionali Visto, Il Guardasigilli: Orlando</p>
+        </conclusions>
+    </act>
+</akomaNtoso>

@@ -1,0 +1,33 @@
+FONTE: https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/cedolare-secca/cedolare-secca-come-si-paga
+ACQUISITO IL: 2026-12-15 (estrazione testuale automatica della pagina HTML pubblica; formattazione semplificata)
+==============================================================================
+Software di controllo RLI 
+ Specifiche tecniche 
+Come si paga
+Se si opta per la cedolare secca, alla registrazione del contratto non vanno versate l’imposta di registro e l’imposta di bollo.
+Per l’imposta sostitutiva, scadenze e modalità (acconto e saldo) sono le stesse dell’Irpef.
+La misura dell’acconto è pari al 100% dell’imposta dovuta per l’anno precedente.
+In generale, l’acconto non si paga nel primo anno di esercizio dell’opzione per la cedolare secca, poiché manca la base imponibile di riferimento, cioè l’imposta sostitutiva dovuta per il periodo precedente.
+Passando alle regole specifiche, il pagamento dell’acconto, da eseguire  se la cedolare per l’anno precedente supera i 51,65 euro, va effettuato:
+in un’unica soluzione, entro il 30 novembre, se l’importo è inferiore a 257,52 euro
+in due rate, se l’importo è superiore a 257,52 euro: 
+la prima, pari al 40% dell’acconto complessivamente dovuto, entro il 30 giugno ovvero entro il 30 luglio, con la maggiorazione dello 0,40% a titolo di interesse corrispettivo
+la seconda, il restante 60%, entro il 30 novembre
+Tuttavia, le due rate di acconto sono uguali, cioè entrambe del 50%, per i contribuenti che, contestualmente, esercitano attività per le quali sono stati approvati gli ISA, prescindendo dal fatto che li applichino o meno, e dichiarano ricavi o compensi di ammontare non superiore al limite stabilito dal decreto ministeriale di approvazione. Ricorrendo tali condizioni, la regola si applica anche a coloro che:
+applicano il regime forfetario agevolato (articolo 1, commi 54-89, legge n. 190/2014)
+applicano il regime fiscale di vantaggio per l’imprenditoria giovanile e lavoratori in mobilità (articolo 27, commi 1 e 2, decreto legge n. 98/2011)
+determinano il reddito con altre tipologie di criteri forfetari
+ricadono nelle altre cause di esclusione dagli ISA.
+Il saldo si versa entro il 30 giugno dell’anno successivo a quello cui si riferisce ovvero entro il 30 luglio, con la maggiorazione dello 0,40%.
+Per il versamento della cedolare secca, con F24, vanno utilizzati i codici:
+1840: Cedolare secca locazioni – Acconto prima rata
+1841: Cedolare secca locazioni – Acconto seconda rata o unica soluzione
+1842: Cedolare secca locazioni – Saldo
+La cedolare secca è “compensabile” con le regole ordinarie.
+Link correlati
+Cedolare secca
+Videoconferenza sul modello RLI (slide)
+Modello F24 Elementi identificativi
+Trova l'ufficio
+Codici ufficio da utilizzare per il versamento delle annualità successive
+Guarda il video su YouTube

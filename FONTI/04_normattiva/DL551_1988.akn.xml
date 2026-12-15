@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="UTF-8"?><akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:eli="http://data.europa.eu/eli/ontology#" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:gu="http://www.gazzettaufficiale.it/eli/" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:na="http://www.normattiva.it/eli/" xmlns:nakn="http://normattiva.it/akn/vocabulary" xmlns:nrdfa="http://www.normattiva.it/rdfa/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfa="http://www.w3.org/1999/xhtml#">
+    <act name="monovigente">
+        <meta>
+            <identification source="">
+                <FRBRWork>
+                    <FRBRthis value="/akn/it/act/decreto-legge/stato/1988-12-30/551/!main"/>
+                    <FRBRuri value="/akn/it/act/decreto-legge/stato/1988-12-30/551"/>
+                    <FRBRalias name="urn:nir" value="urn:nir:stato:decreto.legge:1988-12-30;551"/>
+                    <FRBRalias name="eli" value="eli/id/1988/12/31/088G0626/CONSOLIDATED/19981230"/>
+                    <FRBRdate date="1988-12-30" name=""/>
+                    <FRBRauthor as="#author" href=""/>
+                    <preservation>
+                        <nrdfa:eli about="na:id/1988/12/31/088G0626/CONSOLIDATED/19981230" aknrelname="eli/id/1988/12/31/088G0626/CONSOLIDATED/19981230">
+                            <nrdfa:span property="rdf:type" resource="eli:LegalResource"/>
+                            <nrdfa:span content=" Misure urgenti per fronteggiare l'eccezionale carenza di disponibilita' abitative. " lang="it" property="eli:title" xml:lang="it"/>
+                            <nrdfa:span content="http://www.normattiva.it/eli/id/{yyyy}/{mm}/{dd}/{codiceRedazionale}/{tipoVersione}" property="eli:uri_schema"/>
+                            <nrdfa:span content="088G0626" property="eli:id_local"/>
+                            <nrdfa:span property="eli:type_document" resource="gu:tables/resource-type#DECRETO-LEGGE"/>
+                            <nrdfa:span content="1988-12-30" datatype="xsd:date" property="eli:date_document"/>
+                            <nrdfa:span property="eli:version" resource="gu:tables/versions#ORIGINAL"/>
+                        </nrdfa:eli>
+                    </preservation>
+                    <FRBRcountry value="it"/>
+                </FRBRWork>
+                <FRBRExpression>
+                    <FRBRthis value="/akn/it/act/decreto-legge/stato/1988-12-30/551/ita@1998-12-30/!main"/>
+                    <FRBRuri value="/akn/it/act/decreto-legge/stato/1988-12-30/551/ita@1998-12-30"/>
+                    <FRBRdate date="1998-12-30" name=""/>
+                    <FRBRauthor as="#author" href=""/>
+                    <preservation>
+                        <nrdfa:eli about="na:id/1988/12/31/088G0626/CONSOLIDATED/19981230/ita">
+                            <nrdfa:span property="rdf:type" resource="eli:LegalExpression"/>
+                            <nrdfa:span property="eli:realizes" resource="na:id/1988/12/31/088G0626/CONSOLIDATED/19981230"/>
+                            <nrdfa:span property="eli:is_embodied_by" resource="na:id/1988/12/31/088G0626/CONSOLIDATED/19981230/ita/akn"/>
+                            <nrdfa:span property="eli:language" resource="http://publications.europa.eu/resource/authority/language/ITA"/>
+                            <nrdfa:span property="eli:publisher_agent" resource="http://www.ipzs.it"/>
+                        </nrdfa:eli>
+                    </preservation>
+                    <FRBRlanguage language="ita"/>
+                </FRBRExpression>
+                <FRBRManifestation>
+                    <FRBRthis value="/akn/it/act/decreto-legge/stato/1988-12-30/551/ita@1998-12-30/!main.xml"/>
+                    <FRBRuri value="/akn/it/act/decreto-legge/stato/1988-12-30/551/ita@1998-12-30.xml"/>
+                    <FRBRdate date="1988-12-30" name=""/>
+                    <FRBRauthor as="#author" href=""/>
+                    <preservation>
+                        <nrdfa:eli about="na:id/1988/12/31/088G0626/CONSOLIDATED/19981230/ita/akn">
+                            <nrdfa:span property="rdf:type" resource="eli:Format"/>
+                            <nrdfa:span property="eli:format" resource="http://www.iana.org/assignments/media-types/xml"/>
+                        </nrdfa:eli>
+                    </preservation>
+                </FRBRManifestation>
+            </identification>
+            <publication date="1988-12-31" name="" number="306" showAs=""/>
+            <lifecycle source="">
+                <eventRef date="1988-12-31" eId="eventRef_0" source="ro1"/>
+                <eventRef date="1989-02-27" eId="eventRef_1" source="rp1"/>
+                <eventRef date="1996-11-05" eId="eventRef_2" source="rp2"/>
+                <eventRef date="1997-06-20" eId="eventRef_3" source="rp3"/>
+                <eventRef date="1998-02-02" eId="eventRef_4" source="rp4"/>
+                <eventRef date="1998-07-29" eId="eventRef_5" source="rp5"/>
+                <eventRef date="1998-12-15" eId="eventRef_6" source="rp6"/>
+            </lifecycle>
+            <analysis source="">
+                <activeModifications>
+                    <textualMod eId="amod_0" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:1988-12-30;551#1"/>
+                        <destination href="urn:nir:stato:decreto.legge:1982-01-23;9#17"/>
+                        <new>
+                            <nakn:text>convertito con modificazioni dalla L. 21 febbraio 1989, n.61 (in G.U. 27/2/1984, n.48) ha disposto (con l'art. 1 comma 2-bis) la modifica dell'art.17 comma 2.</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="amod_1" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:1988-12-30;551#6"/>
+                        <destination href="urn:nir:stato:decreto.legge:1981-06-26;333#2 quinquies"/>
+                        <new>
+                            <nakn:text>, convertito con modificazioni dalla L. 21 febbraio 1989 n. 61 (in G.U. 27/02/1989 n. 48) ha disposto (con l'art. 6, comma 1) l'abrogazione del comma 1 dell'art. 2-quinquies .</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="amod_2" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:1988-12-30;551#9"/>
+                        <destination href="urn:nir:stato:legge:1978-07-27;392#34"/>
+                        <new>
+                            <nakn:text>, convertito con modificazioni dalla L. 21 febbraio 1989, n. 61 (in G.U. 27/02/1989, n. 48) ha disposto (con l'art. 9 comma 1) l'introduzione di un comma in fine all'art. 34.</nakn:text>
+                        </new>
+                    </textualMod>
+                </activeModifications>
+                <passiveModifications>
+                    <textualMod eId="pmod_0" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_1"/>
+                        <new>
+                            <nakn:text>((5))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_1" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_2"/>
+                        <new>
+                            <nakn:text>(( ARTICOLO ABROGATO DALLA L. 9 DICEMBRE 1998, N. 431 ))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_2" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_3"/>
+                        <new>
+                            <nakn:text>(( ARTICOLO ABROGATO DALLA L. 9 DICEMBRE 1998, N. 431 ))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_3" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_4"/>
+                        <new>
+                            <nakn:text>(( ARTICOLO ABROGATO DALLA L. 9 DICEMBRE 1998, N. 431 ))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_4" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_5"/>
+                        <new>
+                            <nakn:text>(( ARTICOLO ABROGATO DALLA L. 9 DICEMBRE 1998, N. 431 ))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_5" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_6"/>
+                        <new>
+                            <nakn:text>(( ARTICOLO ABROGATO DALLA L. 9 DICEMBRE 1998, N. 431 ))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_6" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_7"/>
+                        <new>
+                            <nakn:text>(( ARTICOLO ABROGATO DALLA L. 9 DICEMBRE 1998, N. 431 ))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_7" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_8"/>
+                        <new>
+                            <nakn:text>((o, in difetto, offerto dal locatore o comunque risultante dalla sentenza di primo grado))</nakn:text>
+                        </new>
+                    </textualMod>
+                </passiveModifications>
+            </analysis>
+            <references source="">
+                <original eId="ro1" href="/akn/it/act/DECRETO-LEGGE/stato/1988-12-30/551/!main" showAs=""/>
+                <passiveRef eId="rp1" href="/akn/it/act/LEGGE/stato/1989-02-21/61/!main" showAs=""/>
+                <passiveRef eId="rp2" href="/akn/it/act/LEGGE/stato/1996-11-04/566/!main" showAs=""/>
+                <passiveRef eId="rp3" href="/akn/it/act/DECRETO-LEGGE/stato/1997-06-19/172/!main" showAs=""/>
+                <passiveRef eId="rp4" href="/akn/it/act/DECRETO-LEGGE/stato/1998-02-02/7/!main" showAs=""/>
+                <passiveRef eId="rp5" href="" showAs=""/>
+                <passiveRef eId="rp6" href="/akn/it/act/LEGGE/stato/1998-12-09/431/!main" showAs=""/>
+            </references>
+            <proprietary source="">
+                <rdf:RDF>
+                    <rdf:Description rdf:about="na:id/1988/12/31/088G0626/CONSOLIDATED/19981230">
+                        <rdf:type rdf:resource="eli:LegalResource"/>
+                        <eli:title xml:lang="it"> Misure urgenti per fronteggiare l'eccezionale carenza di disponibilita' abitative. </eli:title>
+                        <eli:uri_schema>http://www.normattiva.it/eli/id/{yyyy}/{mm}/{dd}/{codiceRedazionale}/{tipoVersione}</eli:uri_schema>
+                        <eli:id_local>088G0626</eli:id_local>
+                        <eli:type_document rdf:resource="gu:tables/resource-type#DECRETO-LEGGE"/>
+                        <eli:date_document rdf:datatype="xsd:date">1988-12-30</eli:date_document>
+                        <eli:version rdf:resource="gu:tables/versions#ORIGINAL"/>
+                    </rdf:Description>
+                    <rdf:Description rdf:about="na:id/1988/12/31/088G0626/CONSOLIDATED/19981230/ita">
+                        <rdf:type rdf:resource="eli:LegalExpression"/>
+                        <eli:realizes rdf:resource="na:id/1988/12/31/088G0626/CONSOLIDATED/19981230"/>
+                        <eli:is_embodied_by rdf:resource="na:id/1988/12/31/088G0626/CONSOLIDATED/19981230/ita/akn"/>
+                        <eli:language rdf:resource="http://publications.europa.eu/resource/authority/language/ITA"/>
+                        <eli:publisher_agent rdf:resource="http://www.ipzs.it"/>
+                    </rdf:Description>
+                    <rdf:Description rdf:about="na:id/1988/12/31/088G0626/CONSOLIDATED/19981230/ita/akn">
+                        <rdf:type rdf:resource="eli:format"/>
+                        <eli:format rdf:resource="http://www.iana.org/assignments/media-types/xml"/>
+                    </rdf:Description>
+                </rdf:RDF>
+            </proprietary>
+        </meta>
+        <preface>
+            <p>
+                <docType>DECRETO-LEGGE</docType>
+                <docDate date="1988-12-30">30 dicembre 1988</docDate>
+                <docNumber>551</docNumber>
+                <docTitle> Misure urgenti per fronteggiare l'eccezionale carenza di
+disponibilita' abitative.
+</docTitle>
+            </p>
+            <p>
+                <authorialNote eId="atn1" placement="bottom">
+                    <p>Entrata in vigore del decreto: 01/01/1989.Decreto-Legge convertito con modificazioni dalla <ref eId="content__ref_1" href="/akn/it/act/legge/stato/1989-02-21/61/!main">L. 21 febbraio 1989, n. 61</ref> (in G.U. 27/02/1989, n.48).</p>
+                </authorialNote>
+            </p>
+        </preface>
+        <preamble>
+            <formula name="formulaInizialePreambolo">
+                <p>IL PRESIDENTE DELLA REPUBBLICA</p>
+            </formula>
+            <citations eId="cits_1">
+                <citation eId="cits_1__cit_1">
+                    <p>Visti gli <ref eId="ref_2" href="/akn/it/act/costituzione/stato/1947-12-27/const/!main#art_77">articoli 77</ref> e <ref eId="ref_3" href="/akn/it/act/costituzione/stato/1947-12-27/const/!main#art_87">87 della Costituzione</ref>;</p>
+                </citation>
+            </citations>
+            <p>Ritenuta la straordinaria necessita' ed urgenza di regolamentare le esecuzioni dei provvedimenti di rilascio degli immobili urbani, tenuto conto anche della eccezionale carenza di disponibilita' abitative;</p>
+            <citations eId="cits_2">
+                <citation eId="cits_2__cit_1">
+                    <p>Vista la deliberazione del Consiglio dei Ministri, adottata nella riunione del 27 dicembre 1988;</p>
+                </citation>
+            </citations>
+            <p>Sulla proposta del Presidente del Consiglio dei Ministri e del Ministro dei lavori pubblici, di concerto con i Ministri dell'interno e di grazia e giustizia;</p>
+            <formula name="formulaFinalePreambolo">
+                <p>E M A N A il seguente decreto:</p>
+            </formula>
+        </preamble>
+        <body>
+            <article eId="art_1">
+                <num>Art. 1.</num>
+                <heading/>
+                <paragraph eId="art_1__para_1">
+                    <num>1.</num>
+                    <list>
+                        <intro eId="art_1__para_1__intro_1">
+                            <p>L'esecuzione delle sentenze di condanna al rilascio di immobili urbani di proprieta' privata e pubblica, adibiti ad uso di abitazione, per cessazione del contratto alla scadenza, nonche' l'esecuzione delle ordinanze di convalida di licenza o di sfratto di cui all'<ref eId="content__ref_4" href="/akn/it/act/codice.procedura.civile/stato/1940-10-28/1443/!main#art_663">articolo 663 del codice di procedura civile</ref> e di quelle di rilascio di cui all'<ref eId="content__ref_5" href="/akn/it/act/codice.procedura.civile/stato/1940-10-28/1443/!main#art_665">articolo 665 del codice di procedura civile</ref> per finita locazione relativa a detti immobili, e' sospesa sino al 30 aprile 1989: 
+ </p>
+                        </intro>
+                        <point eId="art_1__para_1.__point_a">
+                            <num>a)</num>
+                            <content>
+                                <p>nei comuni di Bari, Bologna, Catania, Firenze, Genova, Milano, Napoli, Palermo, Roma, Torino e Venezia, nonche' nei comuni confinanti con gli stessi; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_1__para_1.__point_b">
+                            <num>b)</num>
+                            <content>
+                                <p>negli altri comuni capoluogo di provincia; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_1__para_1.__point_c">
+                            <num>c)</num>
+                            <content>
+                                <p>nei comuni, considerati ad alta tensione abitativa, individuati nella delibera CIPE 30 maggio 1985, pubblicata nella Gazzetta Ufficiale n. 143 del 19 giugno 1985, non compresi nelle lettere precedenti; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_1__para_1.__point_d">
+                            <num>d)</num>
+                            <content>
+                                <p>nei comuni di cui alla delibera CIPE 8 aprile 1987, n. 152, pubblicata nella Gazzetta Ufficiale n. 93 del 22 aprile 1987, non compresi nelle lettere a), b) e c). 
+</p>
+                            </content>
+                        </point>
+                    </list>
+                </paragraph>
+                <paragraph eId="art_1__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>Nei comuni terremotati della Campania e della Basilicata, anche se compresi nelle lettere a), b), c) e d) del comma 1, la sospensione ha effetto sino al 31 dicembre 1989. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_1__para_2-bis">
+                    <num>2-bis.</num>
+                    <content>
+                        <p>E' aumentata al cinquanta per cento la quota di cui al <ref eId="content__ref_6" href="/akn/it/act/decretoLegge/stato/1982-01-23/9/!main#art_17-com2">secondo comma dell'articolo 17 del decreto-legge 23 gennaio 1982, n. 9</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_7" href="/akn/it/act/legge/stato/1982-03-25/94/!main">legge 25 marzo 1982, n. 94</ref>.
+Gli enti ivi previsti, entro trenta giorni dalla stipula del contratto con lo sfrattato, devono darne comunicazione al di lui locatore, a mezzo raccomandata con avviso di ricevimento, al domicilio eletto risultante dalla copia del provvedimento di rilascio allegato alla richiesta di locazione. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_1__para_2-ter">
+                    <num>2-ter.</num>
+                    <content>
+                        <p>Nell'ambito della quota di cui al comma 2- bis gli stessi enti dovranno dare la precedenza agli eventuali sfrattati da propri immobili venduti frazionatamente. <ins eId="ins_1">((5))</ins> 
+ 
+
+---------------
+
+
+ 
+AGGIORNAMENTO (5) 
+ La <ref eId="content__ref_8" href="/akn/it/act/legge/stato/1998-12-09/431/!main">L. 9 dicembre 1998, n. 431</ref> ha disposto (con l'art. 6, comma 1) che "Nei comuni indicati all'<ref eId="content__ref_9" href="/akn/it/act/decretoLegge/stato/1988-12-30/551/!main#art_1">articolo 1 del decreto-legge 30 dicembre 1988, n. 551</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_10" href="/akn/it/act/legge/stato/1989-02-21/61/!main">legge 21 febbraio 1989, n. 61</ref>, e successive modificazioni, le esecuzioni dei provvedimenti di rilascio di immobili adibiti ad uso abitativo per finita locazione sono sospese per un periodo di centottanta giorni a decorrere dalla data di entrata in vigore della presente legge". 
+ Ha inoltre disposto (con l'art. 8, comma 1) che "Nei comuni di cui all'<ref eId="content__ref_11" href="/akn/it/act/decretoLegge/stato/1988-12-30/551/!main#art_1">articolo 1 del decreto-legge 30 dicembre 1988, n. 551</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_12" href="/akn/it/act/legge/stato/1989-02-21/61/!main">legge 21 febbraio 1989, n. 61</ref>, e successive modificazioni, il reddito imponibile derivante al proprietario dai contratti stipulati o rinnovati ai sensi del comma 3 dell'articolo 2 a seguito di accordo definito in sede locale e nel rispetto dei criteri indicati dal decreto di cui al comma 2 dell'articolo 4, ovvero nel rispetto delle condizioni fissate dal decreto di cui al comma 3 del medesimo articolo 4, determinato ai sensi dell'articolo 34 del testo unico delle imposte sui redditi, approvato con <ref eId="content__ref_13" href="/akn/it/act/decretoDelPresidenteDellaRepubblica/stato/1986-12-22/917/!main">decreto del Presidente della Repubblica 22 dicembre 1986, n. 917</ref>, e successive modificazioni, e' ulteriormente ridotto del 30 per cento. Per i suddetti contratti il corrispettivo annuo ai fini della determinazione della base imponibile per l'applicazione dell'imposta proporzionale di registro e' assunto nella misura minima del 70 per cento". 
+</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_1-bis">
+                <num>Art. 1-bis.</num>
+                <heading/>
+                <paragraph>
+                    <content>
+                        <p>
+                            <ins eId="ins_2">(( ARTICOLO ABROGATO DALLA L. 9 DICEMBRE 1998, N. 431 ))</ins>
+                        </p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_2">
+                <num>Art. 2.</num>
+                <heading/>
+                <paragraph>
+                    <content>
+                        <p>
+                            <ins eId="ins_3">(( ARTICOLO ABROGATO DALLA L. 9 DICEMBRE 1998, N. 431 ))</ins>
+                        </p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_3">
+                <num>Art. 3.</num>
+                <heading/>
+                <paragraph>
+                    <content>
+                        <p>
+                            <ins eId="ins_4">(( ARTICOLO ABROGATO DALLA L. 9 DICEMBRE 1998, N. 431 ))</ins>
+                        </p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_4">
+                <num>Art. 4.</num>
+                <heading/>
+                <paragraph>
+                    <content>
+                        <p>
+                            <ins eId="ins_5">(( ARTICOLO ABROGATO DALLA L. 9 DICEMBRE 1998, N. 431 ))</ins>
+                        </p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_5">
+                <num>Art. 5.</num>
+                <heading/>
+                <paragraph>
+                    <content>
+                        <p>
+                            <ins eId="ins_6">(( ARTICOLO ABROGATO DALLA L. 9 DICEMBRE 1998, N. 431 ))</ins>
+                        </p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_6">
+                <num>Art. 6.</num>
+                <heading/>
+                <paragraph eId="art_6__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>Con decorrenza dal 1&#155; maggio 1989 e' abrogata la disposizione di cui all'<ref eId="content__ref_14" href="/akn/it/act/decretoLegge/stato/1981-06-26/333/!main#art_2quinquies-com1">articolo 2-quinquies, comma 1, del decreto-legge 26 giugno 1981, n. 333</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_15" href="/akn/it/act/legge/stato/1981-08-06/456/!main">legge 6 agosto 1981, n. 456</ref>. 
+</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_7">
+                <num>Art. 7.</num>
+                <heading/>
+                <paragraph eId="art_7__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>L'esecuzione delle sentenze di condanna al rilascio di immobili urbani di proprieta' privata e pubblica, adibiti ad una delle attivita' indicate all'<ref eId="content__ref_16" href="/akn/it/act/legge/stato/1978-07-27/392/!main#art_27">articolo 27 della legge 27 luglio 1978, n. 392</ref>, per cessazione del contratto alla scadenza del periodo transitorio di cui alla legge suddetta e successive modificazioni, nonche' delle ordinanze di convalida di licenza o di sfratto di cui all'<ref eId="content__ref_17" href="/akn/it/act/codice.procedura.civile/stato/1940-10-28/1443/!main#art_663">articolo 663 del codice di procedura civile</ref> e di quelle di rilascio di cui all'<ref eId="content__ref_18" href="/akn/it/act/codice.procedura.civile/stato/1940-10-28/1443/!main#art_665">articolo 665 del codice di procedura civile</ref> per finita locazione alla scadenza del medesimo periodo e relativa a detti immobili, e' sospesa sino al 31 dicembre 1989. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_7__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>Per il periodo di sospensione la somma dovuta ai sensi dell'<ref eId="content__ref_19" href="/akn/it/act/codice.civile/stato/1942-03-16/262/!main#art_1591">articolo 1591 del codice civile</ref> e' pari all'ultimo canone corrisposto, aumentato del 100 per cento. 
+</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_8">
+                <num>Art. 8.</num>
+                <heading/>
+                <paragraph>
+                    <content>
+                        <p>
+                            <ins eId="ins_7">(( ARTICOLO ABROGATO DALLA L. 9 DICEMBRE 1998, N. 431 ))</ins>
+                        </p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_9">
+                <num>Art. 9.</num>
+                <heading/>
+                <paragraph eId="art_9__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>All'<ref eId="content__ref_20" href="/akn/it/act/legge/stato/1978-07-27/392/!main#art_34">articolo 34 della legge 27 luglio 1978, n. 392</ref>, e' aggiunto, in fine, il seguente comma: 
+ "Nel giudizio relativo alla spettanza ed alla determinazione dell'indennita' per la perdita dell'avviamento, le parti hanno l'onere di quantificare specificatamente la entita' della somma reclamata o offerta e la corresponsione dell'importo indicato dal conduttore <ins eId="ins_8">((o, in difetto, offerto dal locatore o comunque risultante dalla sentenza di primo grado))</ins> consente, salvo conguaglio all'esito del giudizio, l'esecuzione del provvedimento di rilascio dell'immobile.". 
+</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_10">
+                <num>Art. 10.</num>
+                <heading/>
+                <paragraph eId="art_10__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>Il presente decreto entra in vigore il giorno successivo a quello della sua pubblicazione nella Gazzetta Ufficiale della Repubblica italiana e sara' presentato alle Camere per la conversione in legge. 
+ </p>
+                    </content>
+                </paragraph>
+            </article>
+        </body>
+        <conclusions>
+            <formula name="formulaFinaleConclusioni">
+                <p>Il presente decreto, munito del sigillo dello Stato, sara' inserito nella Raccolta ufficiale degli atti normativi della Repubblica italiana. E' fatto obbligo a chiunque spetti di osservarlo e di farlo osservare. </p>
+            </formula>
+            <p> Dato a Roma, addi' 30 dicembre 1988 </p>
+            <p>COSSIGA DE MITA, Presidente del Consiglio dei Ministri FERRI, Ministro dei lavori pubblici GAVA, Ministro dell'interno VASSALLI, Ministro di grazia e giustizia Visto, il Guardasigilli: VASSALLI</p>
+        </conclusions>
+        <attachments>
+            <attachment>
+                <doc name="Allegato">
+                    <meta>
+                        <identification source="">
+                            <FRBRWork>
+                                <FRBRthis value="/akn/it/act/decreto-legge/stato/1988-12-30/551/!main/annesso_1"/>
+                                <FRBRuri value="/akn/it/act/decreto-legge/stato/1988-12-30/551"/>
+                                <FRBRalias name="urn:nir" value="urn:nir:stato:decreto.legge:1988-12-30;551"/>
+                                <FRBRalias name="eli" value="eli/id/1988/12/31/088G0626/CONSOLIDATED/19981230"/>
+                                <FRBRdate date="1989-01-01" name=""/>
+                                <FRBRauthor as="#author" href=""/>
+                                <FRBRcountry value="it"/>
+                            </FRBRWork>
+                            <FRBRExpression>
+                                <FRBRthis value="/akn/it/act/decreto-legge/stato/1988-12-30/551/ita@1998-12-30/!main/annesso_1"/>
+                                <FRBRuri value="/akn/it/act/decreto-legge/stato/1988-12-30/551/ita@1998-12-30"/>
+                                <FRBRdate date="1998-12-30" name=""/>
+                                <FRBRauthor as="#author" href=""/>
+                                <FRBRlanguage language="ita"/>
+                            </FRBRExpression>
+                            <FRBRManifestation>
+                                <FRBRthis value="/akn/it/act/decreto-legge/stato/1988-12-30/551/ita@1998-12-30/!main/annesso_1.xml"/>
+                                <FRBRuri value="/akn/it/act/decreto-legge/stato/1988-12-30/551/ita@1998-12-30.xml"/>
+                                <FRBRdate date="1988-12-30" name=""/>
+                                <FRBRauthor as="#author" href=""/>
+                            </FRBRManifestation>
+                        </identification>
+                    </meta>
+                    <mainBody>
+                        <paragraph>
+                            <content>
+                                <p> ALLEGATO 
+ (previsto dall'articolo 3) 
+
+ Parte di provvedimento in formato grafico
+</p>
+                            </content>
+                        </paragraph>
+                    </mainBody>
+                </doc>
+            </attachment>
+        </attachments>
+    </act>
+</akomaNtoso>
