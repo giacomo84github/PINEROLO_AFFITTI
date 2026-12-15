@@ -1,0 +1,247 @@
+{
+  "versione": "2026-12-15",
+  "valido_dal": "2025-01-01",
+  "valido_al": null,
+  "fonte": [
+    "00_Accordo",
+    "All01_",
+    "All03_",
+    "All08_",
+    "DLGS23_",
+    "TUIR_",
+    "L160_",
+    "MEF_Prospetto",
+    "MEF_Indicazioni",
+    "scheda_cedolare-secca-come-si-paga",
+    "IMU_Contratti",
+    "DL34_",
+    "L431_"
+  ],
+  "superfici": {
+    "A": 1,
+    "Mh": 1,
+    "Ml": 0.25,
+    "B": 0.8,
+    "C": 0.25,
+    "So": 0.25,
+    "Ba": 0.25,
+    "Te": 0.25,
+    "Sc": 0.1,
+    "Pc": 0,
+    "Ve": 0,
+    "altro": 0
+  },
+  "soglie": [
+    [
+      41,
+      1.3
+    ],
+    [
+      51,
+      1.25
+    ],
+    [
+      67,
+      1.2
+    ]
+  ],
+  "fine": 80,
+  "piano": 80.4,
+  "tolleranze": [
+    2,
+    4
+  ],
+  "punti": [
+    6,
+    4.5
+  ],
+  "jP": 8,
+  "jN": 9,
+  "doppioIngresso": 100,
+  "distanza": 800,
+  "confine": 25,
+  "minimi": [
+    2.5,
+    2,
+    1.5
+  ],
+  "massimi": {
+    "3+2": [
+      [
+        5,
+        4.5,
+        4
+      ],
+      [
+        4.5,
+        4,
+        3.5
+      ],
+      [
+        4,
+        3.5,
+        3
+      ]
+    ],
+    "4+2": [
+      [
+        5.1,
+        4.6,
+        4.1
+      ],
+      [
+        4.6,
+        4.1,
+        3.6
+      ],
+      [
+        4.1,
+        3.6,
+        3.1
+      ]
+    ],
+    "5+2": [
+      [
+        5.2,
+        4.7,
+        4.2
+      ],
+      [
+        4.7,
+        4.2,
+        3.7
+      ],
+      [
+        4.2,
+        3.7,
+        3.2
+      ]
+    ],
+    "6+2": [
+      [
+        5.3,
+        4.8,
+        4.3
+      ],
+      [
+        4.8,
+        4.3,
+        3.8
+      ],
+      [
+        4.3,
+        3.8,
+        3.3
+      ]
+    ]
+  },
+  "minRid": 10,
+  "anni": {
+    "b": 8,
+    "c": 10,
+    "e": 5,
+    "21": 5
+  },
+  "mesiC": 24,
+  "arredo": 5000,
+  "energia": {
+    "A4": 6,
+    "A3": 6,
+    "A2": 6,
+    "A1": 6,
+    "A": 5,
+    "B": 5,
+    "C": 5,
+    "D": 0,
+    "E": 0,
+    "F": -5,
+    "G": -5,
+    "NC": -5,
+    "Assente": -5
+  },
+  "bonus": {
+    "b": 20,
+    "c": 10,
+    "e": 5,
+    "f": 2.5,
+    "g": 2.5,
+    "h": 10,
+    "i": 5,
+    "j": 10
+  },
+  "cedolare": [
+    10,
+    21
+  ],
+  "rivalutazione": 1.05,
+  "moltiplicatore": 160,
+  "fattore": 0.75,
+  "acconti": {
+    "esente": 51.65,
+    "unica": 257.52,
+    "giugno": 40,
+    "isa": 50,
+    "differito": 0.4
+  },
+  "imu": {
+    "2025": {
+      "valido_dal": "2025-01-01",
+      "valido_al": "2025-12-31",
+      "fonte": "MEF_Prospetto",
+      "con": 0.48,
+      "lib": 1.02,
+      "vuoto": 1.06,
+      "sha256": "a69e63f3236e304003ec85187d65facac1c4151f72b4c9257456862bb71c3a13"
+    },
+    "2026": {
+      "valido_dal": "2026-01-01",
+      "valido_al": "2026-12-31",
+      "fonte": "MEF_Indicazioni",
+      "con": 0.48,
+      "lib": 1.02,
+      "vuoto": 1.06,
+      "sha256": "7d920c9e6fa74346662243f378e6299e3bc51094b826f331ff2e305fc1e56352"
+    }
+  },
+  "detrazioni": {
+    "limiti": [
+      15493.71,
+      30987.41
+    ],
+    "base": [
+      [
+        495.8,
+        247.9,
+        0
+      ],
+      [
+        300,
+        150,
+        0
+      ]
+    ],
+    "eta": [
+      20,
+      31
+    ],
+    "anni": 4,
+    "min": 991.6,
+    "max": 2000,
+    "percentuale": 20
+  },
+  "sha256": {
+    "00_Accordo": "c98f6d02da00eb691c5a143da42c7e9f122e9137c7fb6abf91155eb2061911aa",
+    "All01_": "9250bd70c620c84431db5e4cf89b3e5a082b31524b386b41a3c664905f165320",
+    "All03_": "881568cfd50a66c51bfbc2eeb8979e94f3566b66b698ef8b412157fc8e8368cb",
+    "All08_": "66867346b9e245fddf57ea7759ee36fc411f5870035d399b55fdf959e0868c9e",
+    "DLGS23_": "2beba14d002b7229e24efc230e29ab5a2c3d4a60e02bc1dd009967e4d2fcb4f5",
+    "TUIR_": "ee3275d057ed8f36a98a82e97324756b5483dd7d4b0a8baae9ccb9f618b5ac72",
+    "L160_": "33de2c59ae6af07ad4e60dca79bd975e1fdd47cd4577e5452acce4dfe5f7ded0",
+    "MEF_Prospetto": "a69e63f3236e304003ec85187d65facac1c4151f72b4c9257456862bb71c3a13",
+    "MEF_Indicazioni": "7d920c9e6fa74346662243f378e6299e3bc51094b826f331ff2e305fc1e56352",
+    "scheda_cedolare-secca-come-si-paga": "2f923eeda655d6514d2cd3a3e0c3f7b0864688abfc5841867bc52b972ba38c82",
+    "IMU_Contratti": "e0612063abf24947b867aafb72653ad918627ba0a18814b367cd1b5e76221e4e",
+    "DL34_": "9ab9c1685bc966f11edc62d86420d189aa67a026a5c53662226291aa1975cebf",
+    "L431_": "9e249e9f292bf8c902ecdf71bf87ee0c1cbfb77b272f1dea910f99b766471cdb"
+  }
+}

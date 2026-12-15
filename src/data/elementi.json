@@ -1,0 +1,157 @@
+{
+  "1a": [
+    "Autorimessa singola o posto auto coperto a uso esclusivo, oppure posto auto o moto scoperto in cortile condominiale a uso esclusivo",
+    1.0,
+    "1a e 1b alternativi (max 1)"
+  ],
+  "1b": [
+    "Posto auto o moto scoperto in cortile condominiale (non esclusivo)",
+    0.5,
+    ""
+  ],
+  "2": [
+    "Una cantina a uso esclusivo",
+    1.0,
+    ""
+  ],
+  "3": [
+    "Sottotetto o soffitta a uso esclusivo",
+    1.0,
+    ""
+  ],
+  "4a": [
+    "Riscaldamento centralizzato senza valvole termostatiche",
+    0.5,
+    "4a e 4b alternativi"
+  ],
+  "4b": [
+    "Riscaldamento autonomo, oppure centralizzato con valvole termostatiche e contacalorie (salvo impossibilità tecnica per pannelli radianti)",
+    1.0,
+    ""
+  ],
+  "5a": [
+    "Impianto di condizionamento",
+    1.0,
+    "5a e 5b alternativi"
+  ],
+  "5b": [
+    "Condizionamento mobile",
+    0.5,
+    ""
+  ],
+  "6a": [
+    "Stabile con ascensore",
+    1.0,
+    "Elemento 6: vedi sotto e Q-07"
+  ],
+  "6b": [
+    "Senza ascensore, alloggio al piano terra o rialzato",
+    1.0,
+    ""
+  ],
+  "6c": [
+    "Senza ascensore, alloggio al 1° piano",
+    0.5,
+    ""
+  ],
+  "6d": [
+    "Sistemi per l'abbattimento delle barriere architettoniche nello stabile",
+    1.0,
+    ""
+  ],
+  "6e": [
+    "Mansarda con ascensore fino al piano sottostante",
+    0.5,
+    ""
+  ],
+  "7a": [
+    "Area verde condominiale",
+    0.5,
+    "Valida solo con certificazione bilaterale (R-ATT-02). 7a e 7b alternativi"
+  ],
+  "7b": [
+    "Area verde e/o cortile a uso esclusivo",
+    1.0,
+    ""
+  ],
+  "8": [
+    "Allacciamento alla rete gas",
+    0.5,
+    ""
+  ],
+  "9": [
+    "Impianto satellitare centralizzato con derivazione nell'alloggio",
+    1.0,
+    ""
+  ],
+  "10": [
+    "Videocitofono e/o sorveglianza",
+    1.0,
+    ""
+  ],
+  "11": [
+    "Porta blindata con telaio metallico",
+    1.0,
+    ""
+  ],
+  "12": [
+    "Doppi vetri su tutte le aperture verso l'esterno",
+    1.0,
+    "Esclusi i serramenti su verande"
+  ],
+  "13": [
+    "Servizio igienico completo",
+    0.5,
+    ""
+  ],
+  "14": [
+    "Doppi servizi",
+    1.0,
+    "Si somma a 13"
+  ],
+  "15": [
+    "Ogni servizio oltre il secondo",
+    0.5,
+    "Si somma a 13 e 14; è un intero ≥ 0"
+  ],
+  "16": [
+    "Locale lavanderia con lavabo",
+    0.5,
+    ""
+  ],
+  "17": [
+    "Arredo cucina completo con frigorifero e lavatrice",
+    1.0,
+    "Escluso se si applica la maggiorazione h) o i). Impostazione predefinita: escluso anche con e) (Q-08)"
+  ],
+  "18": [
+    "Balcone o terrazzo verandato senza elementi radianti",
+    1.0,
+    ""
+  ],
+  "19": [
+    "Unità oltre 100 mq con doppio ingresso sullo stesso piano",
+    1.0,
+    "Verifica: superficie alloggio > 100"
+  ],
+  "20": [
+    "Fermata bus extraurbano o stazione ferroviaria entro 800 m",
+    1.0,
+    "Calcolabile dalla posizione (OSM o GTFS) con conferma dell'utente"
+  ],
+  "21": [
+    "Interventi di efficientamento energetico negli ultimi 5 anni (anche solo deliberati o in corso)",
+    1.0,
+    "Documentazione e certificazione bilaterale"
+  ],
+  "22": [
+    "Interventi Sismabonus (anche solo deliberati o in corso)",
+    1.0,
+    "Documentazione e certificazione bilaterale"
+  ],
+  "23": [
+    "Interventi nell'alloggio per l'eliminazione delle barriere architettoniche (L. 13/1989)",
+    1.0,
+    "Documentazione e certificazione bilaterale. Regola k): se sono presenti 6d e 23, il loro punteggio complessivo è 1"
+  ]
+}
