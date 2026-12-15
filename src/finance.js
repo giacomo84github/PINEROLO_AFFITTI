@@ -41,6 +41,12 @@ export function cedolare(
     tax: round(base.mul(rate(pct)).mul(rate(share))),
   };
 }
+// Ipotesi prudenziale: il primo periodo d’imposta è quello di decorrenza,
+// anche quando la locazione inizia a metà anno (TUIR, art. 16, c. 1-ter).
+export function youthPeriod(start) {
+  const first = Number(start.slice(0, 4));
+  return { first, last: first + K.detrazioni.anni - 1 };
+}
 export function deduction(p, lib, annual, count, ageYear = 0) {
   const k = K.detrazioni;
   const tier = +p.income <= k.limiti[0] ? 0 : +p.income <= k.limiti[1] ? 1 : 2;
@@ -49,6 +55,7 @@ export function deduction(p, lib, annual, count, ageYear = 0) {
     +p.age + ageYear >= k.eta[0] &&
     +p.age + ageYear < k.eta[1] &&
     !tier &&
+    ageYear >= 0 &&
     ageYear < k.anni;
   const amount = Decimal.max(
     k.base[+lib][tier],

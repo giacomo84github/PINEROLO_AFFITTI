@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import L from "leaflet";
+import "leaflet/dist/leaflet.css";
+import { useArchive, OfflineCard, FileButton } from "./Offline.jsx";
 import { toWorld } from "./geo.js";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -8,6 +10,7 @@ import offices from "../DOCUMENTAZIONE/ELENCO_UFFICI.json";
 import tasks from "../DOCUMENTAZIONE/OBBLIGHI_E_SCADENZE.md?raw";
 import questions from "../DOCUMENTAZIONE/QUESTIONI_NORMATIVE_APERTE.md?raw";
 import catalog from "./data/fonti.json";
+import { youthNote } from "./report.js";
 import { calendar, days } from "./dates.js";
 
 import {
@@ -27,7 +30,12 @@ import {
 import { download, ics } from "./export.js";
 const MD = ({ text }) => (
   <div className="md">
-    <Markdown remarkPlugins={[remarkGfm]}>{text}</Markdown>
+    <Markdown
+      remarkPlugins={[remarkGfm]}
+      components={{ h1: ({ children }) => <h3>{children}</h3> }}
+    >
+      {text}
+    </Markdown>
   </div>
 );
 export function Schedule() {
@@ -163,6 +171,7 @@ export function Documents() {
           ))}
         </div>
       </Card>
+      <Link to="fonti">Scarica i documenti per usarli offline</Link>
       <Card title="Lista di controllo">
         {todo.map(([title, ...lines], i) => (
           <details key={i} open={!i}>
@@ -204,31 +213,42 @@ function OfficeMap({ rows, choose, online }) {
       .zoom({ zoomInTitle: "Ingrandisci", zoomOutTitle: "Riduci" })
       .addTo(m);
     const pin = rows.filter((o) => o.indirizzo.comune === "Pinerolo");
-    const locations = new Map();
-    for (const o of rows) {
-      const { lat, lon } = o.coordinate,
-        k = lat + "," + lon;
-      if (!locations.has(k)) locations.set(k, []);
-      locations.get(k).push(o);
-    }
-    const pts = [];
-    for (const group of locations.values()) {
-      const { lat, lon } = group[0].coordinate,
-        pt = [lat, lon];
-      pts.push(pt);
-      const n = offices.uffici.indexOf(group[0]) + 1;
-      const marker = L.marker(pt, {
-        title: group.map((o) => o.nome).join(" · "),
-        icon: L.divIcon({
-          className: "marker",
-          iconSize: [32, 32],
-          html: group.length > 1 ? group.length + "×" : String(n),
-        }),
-      }).addTo(m);
-      marker.on("click", () => choose(group));
-    }
-    if (pts.length) m.fitBounds(pts, { padding: [40, 40], maxZoom: 16 });
+    const coords = rows.map((o) => [o.coordinate.lat, o.coordinate.lon]);
+    if (coords.length)
+      m.fitBounds(coords, {
+        paddingTopLeft: [80, 48],
+        paddingBottomRight: [44, 48],
+        maxZoom: 16,
+      });
     else m.setView([44.88, 7.33], 13);
+    const markers = L.layerGroup().addTo(m);
+    // Raggruppa i punti che si coprirebbero alla scala corrente.
+    function drawMarkers() {
+      markers.clearLayers();
+      const clusters = [];
+      coords.forEach((pt, i) => {
+        const { x, y } = m.latLngToLayerPoint(pt);
+        const nearby = clusters.find(
+          (c) => Math.abs(x - c.x) < 48 && Math.abs(y - c.y) < 48,
+        );
+        if (nearby) nearby.group.push(rows[i]);
+        else clusters.push({ pt, x, y, group: [rows[i]] });
+      });
+      for (const { pt, group } of clusters) {
+        const n = offices.uffici.indexOf(group[0]) + 1;
+        const marker = L.marker(pt, {
+          title: group.map((o) => o.nome).join(" · "),
+          icon: L.divIcon({
+            className: "marker",
+            iconSize: [44, 44],
+            html: group.length > 1 ? group.length + "×" : String(n),
+          }),
+        }).addTo(markers);
+        marker.on("click", () => choose(group));
+      }
+    }
+    drawMarkers();
+    m.on("zoomend", drawMarkers);
     if (online) {
       L.control.attribution({ prefix: false }).addTo(m);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -340,8 +360,9 @@ export function Offices() {
         />
         <OfficeMap rows={rows} choose={choose} online={online} />
         <small>
-          Mappa schematica · numeri della rubrica, × per sedi condivise.
-          Coordinate ©{" "}
+          Mappa schematica · numeri della rubrica, × per sedi vicine o
+          condivise. Tocca un gruppo per vedere gli uffici, ingrandisci per
+          separarli. Coordinate ©{" "}
           <a href="https://www.openstreetmap.org/copyright">
             contributori OpenStreetMap
           </a>{" "}
@@ -442,7 +463,8 @@ const alternatives = {
   },
 };
 export function Sources() {
-  const { p, patch } = useApp(),
+  const { p, patch, offline } = useApp(),
+    archive = useArchive(offline),
     [term, search] = useState("");
   const hit = (s) => s.toLowerCase().includes(term.toLowerCase());
   return (
@@ -450,6 +472,7 @@ export function Sources() {
       title="Regole e fonti"
       sub="Accordo dal 1° gennaio 2025 · pacchetto del 15 dicembre 2026"
     >
+      <OfflineCard archive={archive} />
       <Card title="25 questioni normative">
         <p>
           22 aperte, 2 parzialmente risolte e Q-25 risolta. Usa le alternative
@@ -504,10 +527,24 @@ export function Sources() {
                     label="Durata pattuita del rinnovo dopo l’ottavo anno"
                   />
                 )}
-                <MD text={body.join("\n")} />
+                {n === 5 ? (
+                  <p>
+                    L’elenco viario non è pubblicato. I confini digitalizzati
+                    sono indicativi. GPS e coordinate servono a mostrare il
+                    punto. Scegli la zona manualmente e, in caso di dubbio,
+                    chiedi conferma all’Ufficio Casa o a un’associazione
+                    firmataria.
+                  </p>
+                ) : (
+                  <MD text={body.join("\n")} />
+                )}
               </details>
             );
           })}
+      </Card>
+      <Card title="Altra questione interpretativa · detrazione giovani">
+        <p>{youthNote}</p>
+        <Link to="imposte">Controlla il periodo della pratica</Link>
       </Card>
       <Card title="Archivio normativo">
         <Input
@@ -538,19 +575,38 @@ export function Sources() {
               <summary>
                 {group[0].fonte.split("/")[1].replaceAll("_", " ")}
               </summary>
-              {group.map(({ fonte, sha256, url }) => (
+              {group.map(({ fonte, sha256, url, note }) => (
                 <article key={fonte}>
                   <a href={"./" + fonte} target="_blank" rel="noreferrer">
                     {fonte.split("/").at(-1)}
                   </a>{" "}
-                  {url.startsWith("https:") && (
-                    <a href={url}>Sito ufficiale ↗</a>
-                  )}
+                  <div className="row">
+                    <a href={url} target="_blank" rel="noreferrer">
+                      Sito ufficiale ↗
+                    </a>
+                    <FileButton archive={archive} path={fonte} />
+                  </div>
+                  {note && <small>{note}</small>}
                   <small>SHA-256 · {sha256}</small>
                 </article>
               ))}
             </details>
           ))}
+        {archive.index && (
+          <details>
+            <summary>Documentazione F01</summary>
+            {Object.keys(archive.index)
+              .filter((path) => path.startsWith("DOCUMENTAZIONE/") && hit(path))
+              .map((path) => (
+                <article key={path} className="row">
+                  <a href={"./" + path} download>
+                    {path.split("/").at(-1)}
+                  </a>
+                  <FileButton archive={archive} path={path} />
+                </article>
+              ))}
+          </details>
+        )}
         <p>
           12.288 combinazioni concordate, 6.144 compatibili e un contratto
           libero.{" "}

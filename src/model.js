@@ -221,7 +221,12 @@ export function score(p, area = surfaces(p).home) {
   )
     errors.push("E-ALT-ELEM");
   for (const id of p.items) {
-    if (!Object.hasOwn(elements, id)) continue;
+    if (!Object.hasOwn(elements, id) || id === "15") continue;
+    if (id === "14" && !has("13")) {
+      excluded[id] = "Serve il servizio completo (13)";
+      errors.push("E-SERVIZI");
+      continue;
+    }
     if (certItems.includes(id) && p.cert !== "two")
       excluded[id] = "Manca la certificazione bilaterale";
     else if (["21", "22", "23"].includes(id) && !p.interventions)
@@ -235,7 +240,18 @@ export function score(p, area = surfaces(p).home) {
     else if (id === "23" && has("6d")) excluded[id] = "Punto unico con 6d";
     else points[id] = elements[id][1];
   }
-  if (+p.baths > 0) points[15] = round(D(p.baths).times(elements[15][1]));
+  if (+p.baths !== 0 || has("15")) {
+    if (
+      has("15") ||
+      !points[14] ||
+      !Number.isInteger(+p.baths) ||
+      +p.baths < 0
+    ) {
+      excluded[15] =
+        "Servono le voci 13 e 14 e un numero intero di servizi ulteriori";
+      if (!errors.includes("E-SERVIZI")) errors.push("E-SERVIZI");
+    } else points[15] = round(D(p.baths).times(elements[15][1]));
+  }
   if (!p.opts.lift) {
     const six = Object.keys(points)
       .filter((id) => id.startsWith("6"))
@@ -320,7 +336,7 @@ export function variation(p, s, base) {
   };
 }
 export const monthly = (mq, v, pct) => round(inc(round(D(mq).mul(v)), pct));
-export function scope(p) {
+export function scope(p, type = p.type) {
   const errors = [],
     warnings = [];
   if (
@@ -328,7 +344,7 @@ export function scope(p) {
     p.excluded ||
     p.category === "A/10" ||
     !types.includes(p.type) ||
-    p.sign < K.valido_dal
+    (type !== "4+4" && p.sign < K.valido_dal)
   )
     errors.push("E-FUORI-AMBITO");
   if (p.invalidInput) errors.push("E-DATI");
@@ -339,7 +355,7 @@ export function scope(p) {
   return { errors, warnings };
 }
 export function quote(p, type = p.type, a = surfaces(p), s = score(p, a.home)) {
-  const general = scope(p);
+  const general = scope(p, type);
   if (!types.includes(type))
     return {
       ...general,
@@ -362,7 +378,14 @@ export function quote(p, type = p.type, a = surfaces(p), s = score(p, a.home)) {
           : "Verificato · libero",
     };
   }
-  const z = (+p.zone || 3) - 1;
+  if (![1, 2, 3].includes(+p.zone))
+    return {
+      ...general,
+      type,
+      errors: [...general.errors, "E-ZONA"],
+      status: "Zona da scegliere",
+    };
+  const z = +p.zone - 1;
   const top = K.massimi[type][z][s.band - 1],
     floor = K.minimi[s.band - 1];
   const low = p.reason ? round(inc(floor, -p.reduction)) : floor;
@@ -372,7 +395,6 @@ export function quote(p, type = p.type, a = surfaces(p), s = score(p, a.home)) {
   const m = variation(p, s, base);
   const errors = [...general.errors, ...m.errors];
   const warnings = [...general.warnings, ...a.warnings, ...m.warnings];
-  if (!p.zone) warnings.push("W-ZONA");
   if (p.cert !== "two") warnings.push("W-ATTESTAZIONE");
   if (!p.substitute) warnings.push("W-IMU");
   if (!a.home || Object.keys(labels).some((k) => +p[k] < 0))

@@ -1,5 +1,9 @@
 import { bonuses, types, zones } from "./model.js";
 
+export const vacancyNote =
+  "Per lo sfitto il netto include l’IMU. Di norma questa sostituisce l’IRPEF fondiaria e le addizionali. Se l’abitazione sfitta soggetta a IMU è nello stesso comune dell’abitazione principale del proprietario, il 50% del reddito fondiario concorre a IRPEF e addizionali. Queste imposte sono escluse dalla simulazione (D.Lgs. 23/2011, artt. 8 e 9, c. 9).";
+export const youthNote =
+  "Il TUIR (art. 16, c. 1-ter) indica i primi quattro anni di durata contrattuale. La stima prudenziale considera quattro periodi d’imposta dalla decorrenza, anche se il primo è parziale. Nessuna quota giovani nel quinto anno solare. Questa lettura va verificata in dichiarazione.";
 export function comparison(p, r) {
   const row = (title, get, fmt = "money") => [
     title,
@@ -46,7 +50,17 @@ export function comparison(p, r) {
   ];
 }
 export const it = (s) => (s ? s.split("-").reverse().join("/") : "—");
-export function draft(p, { s, a, current: { q } }) {
+export const fmt = (n, d = 2) =>
+  n == null
+    ? "—"
+    : Number(n).toLocaleString("it-IT", {
+        minimumFractionDigits: d,
+        maximumFractionDigits: d,
+        useGrouping: "always",
+      });
+export const euro = (n) => (n == null ? "—" : fmt(n) + " €");
+export const pct = (n) => (n == null ? "—" : fmt(n) + "%");
+export function draft(p, { s, a, current: { q } }, money = euro) {
   if (
     q.type === "4+4" ||
     q.errors.length ||
@@ -61,12 +75,7 @@ export function draft(p, { s, a, current: { q } }) {
     ["Immobile", p.address + " · Pinerolo · " + p.cadastral],
     ["L. 431/98 art. 2 c. 3", q.type + " · stipula " + it(p.sign)],
     ["Deposito da confermare (Q-04)", it(p.depositDate)],
-    [
-      "Zona",
-      p.zone
-        ? p.zone + " · " + zones[p.zone - 1]
-        : "Da confermare · simulata Area 3",
-    ],
+    ["Zona", p.zone + " · " + zones[p.zone - 1]],
     [
       "Superficie convenzionale",
       a.conv + " m² + " + a.lift + "% = " + a.mq + " m²",
@@ -81,7 +90,7 @@ export function draft(p, { s, a, current: { q } }) {
         " punti · subfascia " +
         s.band,
     ],
-    ["Euro/m²", String(q.custom ? q.implicit : q.v)],
+    ["Valore al m²", money(q.custom ? q.implicit : q.v)],
     [
       "Variazioni",
       q.delta +
@@ -92,7 +101,7 @@ export function draft(p, { s, a, current: { q } }) {
           .join(", "),
     ],
     ["Minimo ridotto", p.reason ? p.reason + " · " + p.reduction + "%" : "No"],
-    ["Canone mensile", q.rent + " €"],
+    ["Canone mensile", money(q.rent)],
     [
       "Verificare",
       "Q-02, Q-04–10, Q-12, Q-14, Q-18, Q-24 · usare il modello ufficiale prima della firma.",

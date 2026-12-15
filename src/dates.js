@@ -9,6 +9,12 @@ export function months(s, n) {
   d.setUTCDate(Math.min(k, dim(d.getUTCFullYear(), d.getUTCMonth() + 1)));
   return iso(d);
 }
+// Il giorno precedente all’anniversario si calcola prima di normalizzare
+// il mese, così il 29 febbraio termina il 28 anche negli anni non bisestili.
+export function endOfTerm(start, years) {
+  const [y, m, d] = start.split("-").map(Number);
+  return iso(new Date(Date.UTC(y + years, m - 1, d - 1)));
+}
 function easter(y) {
   const f = Math.floor,
     a = y % 19,
@@ -109,7 +115,7 @@ export function calendar(p, type) {
     i <= 3 || year + n <= horizon;
     i++, n += lib ? (i === 2 ? 4 : Number(p.renewYears) || 4) : 2
   ) {
-    const exp = days(months(start, n * 12), -1);
+    const exp = endOfTerm(start, n);
     if (p.end && exp > p.end) break;
     add(
       "cancel" + i,
@@ -150,7 +156,7 @@ export function calendar(p, type) {
       if (y !== year || id.startsWith("imu"))
         add(id + y, y + "-" + day, label, true);
     }
-    const ann = days(months(start, 12 * (y - year + 1)), -1);
+    const ann = endOfTerm(start, y - year + 1);
     if (!p.end || ann <= p.end)
       add(
         "cost" + y,

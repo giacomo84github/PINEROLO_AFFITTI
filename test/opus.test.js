@@ -28,7 +28,8 @@ import {
   f24,
 } from "../src/finance.js";
 import { calendar, pad, workday } from "../src/dates.js";
-import { locate, toPixel, toWorld } from "../src/geo.js";
+import { locate } from "./geo-f02.js";
+import { toPixel, toWorld } from "../src/geo.js";
 import pts from "./zone.json" with { type: "json" };
 const read = (file) => fs.readFileSync(file, "utf8");
 const expected = [

@@ -10,11 +10,18 @@ import {
   HousePlus,
 } from "lucide-react";
 import { types } from "./model.js";
-import { istat, advances, f24, rates } from "./finance.js";
+import { istat, advances, f24, rates, youthPeriod } from "./finance.js";
 import { calendar } from "./dates.js";
-import { comparison, draft, annualRows } from "./report.js";
+import {
+  comparison,
+  draft,
+  annualRows,
+  youthNote,
+  vacancyNote,
+} from "./report.js";
 import {
   Page,
+  Certificate,
   Card,
   Tabs,
   Link,
@@ -34,7 +41,6 @@ import {
   notice,
   Source,
 } from "./ui.jsx";
-import { Certificate } from "./Property.jsx";
 
 function Status({ q }) {
   return (
@@ -53,7 +59,7 @@ function Status({ q }) {
   );
 }
 function Warnings({ q }) {
-  const { r, p, location } = useApp();
+  const { r, p } = useApp();
   return (
     <>
       <Alerts
@@ -61,11 +67,7 @@ function Warnings({ q }) {
           ...q.errors,
           ...r.errors,
           ...q.warnings,
-          ...[
-            location?.warning,
-            location?.error,
-            rates(p, +p.year).warning,
-          ].filter(Boolean),
+          ...[rates(p, +p.year).warning].filter(Boolean),
         ]}
       />
       {Object.values(p.opts).some(Boolean) && (
@@ -78,7 +80,7 @@ function Warnings({ q }) {
   );
 }
 export function Home() {
-  const { p, r, reset, isExample, location, safe } = useApp(),
+  const { p, r, reset, isExample, safe } = useApp(),
     { q, first } = r.current;
   const valid = !q.errors.length;
   const max = Math.max(
@@ -166,8 +168,6 @@ export function Home() {
         !first ||
         q.warnings.some((w) => w !== "W-CERT-BILATERALE") ||
         Object.values(p.opts).some(Boolean) ||
-        location?.warning ||
-        location?.error ||
         first?.property.table.warning) && <Warnings q={q} />}
       <div className="dashboard">
         <Card title="Netto annuo" aside={<Link to="confronto">Confronta</Link>}>
@@ -260,7 +260,11 @@ export function Rent() {
           ]}
           rows={r.rows.map(({ q: t }) => [
             t.type,
-            t.top ? fmt(t.low) + " – " + fmt(t.top) : "Libero",
+            t.top
+              ? fmt(t.low) + " – " + fmt(t.top)
+              : t.type === "4+4"
+                ? "Libero"
+                : "—",
             ...["min", "max", "rent"].map((k) =>
               euro(t.errors.length ? null : t[k]),
             ),
@@ -274,7 +278,10 @@ export function Rent() {
         </p>
       </Card>
       <Tabs />
-      {q.type !== "4+4" && (
+      {!+p.zone && (
+        <Link to="immobile">Scegli la zona per i canoni concordati</Link>
+      )}
+      {q.type !== "4+4" && q.top != null && (
         <Card title={"Concordato " + p.type} aside={<Status q={q} />}>
           <Grid>
             <PerType
@@ -326,7 +333,8 @@ export function Rent() {
   );
 }
 export function Taxes() {
-  const { p, r, patch } = useApp(),
+  const { p, safe, r, patch } = useApp(),
+    term = youthPeriod(safe.start),
     { q, first: a } = r.current;
   const table = rates(p, +p.year),
     next = a && advances(a.ced.tax, p.isa);
@@ -399,6 +407,17 @@ export function Taxes() {
         <p>
           Si applica la detrazione più favorevole, proporzionata ai mesi e
           divisa fra gli intestatari. Verificare anche l’incapienza.
+        </p>
+        <p>
+          <strong>
+            Giovani · {term.first}–{term.last} · stima interpretativa
+          </strong>
+        </p>
+        <p>{youthNote}</p>
+        <p>
+          Verifica la residenza, il reddito fino a 15.493,71 € e l’età da 20 a
+          30 anni in ciascun periodo. L’età è stimata aggiungendo un anno a ogni
+          gennaio. <Source file="TUIR_">TUIR</Source>
         </p>
         <Stats list={[["Detrazione individuale", euro(a?.deduction)]]} />
         <Rules ids="DET" />
@@ -554,6 +573,9 @@ export function Compare() {
           Il pareggio è indicativo per 12 mesi pieni, senza morosità e con
           canone superiore al minimo catastale. Gli importi mancanti richiedono
           dati o correzioni.
+        </p>
+        <p>
+          {vacancyNote} <Source file="DLGS23_">D.Lgs. 23/2011</Source>
         </p>
         <Rules ids="RED CED-08 IMU-01 IMU-03 DET-01 DUR" />
       </Card>

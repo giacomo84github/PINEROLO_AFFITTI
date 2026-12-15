@@ -29,13 +29,27 @@ import {
 import { Ctx, Page, Card, notice, useApp } from "./ui.jsx";
 import { blank, example } from "./model.js";
 import { compare } from "./finance.js";
-import { locate } from "./geo.js";
 import { exportFile, download } from "./export.js";
 import { list, remove, save, validate } from "./storage.js";
 import { Home, Rent, Taxes, Compare } from "./Results.jsx";
-import { Property, Areas, Equipment, Changes } from "./Property.jsx";
-import { Offices, Documents, Schedule, Sources } from "./Resources.jsx";
 import "./style.css";
+
+const section = (load, name) =>
+  React.lazy(async () => ({ default: (await load())[name] }));
+const property = () => import("./Property.jsx");
+const resources = () => import("./Resources.jsx");
+const [Property, Areas, Equipment, Changes] = [
+  "Property",
+  "Areas",
+  "Equipment",
+  "Changes",
+].map((name) => section(property, name));
+const [Offices, Documents, Schedule, Sources] = [
+  "Offices",
+  "Documents",
+  "Schedule",
+  "Sources",
+].map((name) => section(resources, name));
 const sections = [
   ["panoramica", "Panoramica", LayoutDashboard, Home],
   ["immobile", "Immobile e zona", House, Property, "Immobile"],
@@ -136,11 +150,12 @@ function Practices() {
       <Card title="App e dati offline">
         <p>
           {offline
-            ? "Risorse offline pronte."
+            ? "Calcoli, mappa e strumenti di esportazione disponibili offline."
             : "Per la prima installazione è necessaria la connessione e la versione pubblicata in HTTPS."}{" "}
           In Chrome su Android apri il menu e scegli “Aggiungi a schermata
           Home”. Su PC usa l’icona di installazione nella barra degli indirizzi.
         </p>
+        <a href="#fonti">Scegli le fonti da conservare offline</a>
         <div className="row">
           {install && (
             <button
@@ -254,13 +269,6 @@ function App() {
     if (open) drawer.current.showModal();
     else drawer.current.close();
   }, [open]);
-  const location = useMemo(
-    () =>
-      geo && p.lat !== "" && p.lon !== ""
-        ? locate(geo, [+p.lon, +p.lat])
-        : null,
-    [geo, p.lat, p.lon],
-  );
   // Impedisce cicli di calcolo durante la modifica parziale di date e orizzonti.
   const safe = useMemo(() => {
     let invalidInput = false;
@@ -278,9 +286,8 @@ function App() {
       renewYears: Math.min(20, Math.max(1, Math.trunc(+p.renewYears))),
       start: validDate(p.start) ? p.start : blank.start,
       sign: validDate(p.sign) ? p.sign : blank.sign,
-      excluded: p.excluded || !!location?.error,
     };
-  }, [p, location]);
+  }, [p]);
   const r = useMemo(() => compare(safe), [safe]);
   async function persist() {
     try {
@@ -328,7 +335,6 @@ function App() {
         patch,
         r,
         geo,
-        location,
         reset,
         notify,
         isExample: p === example,
@@ -378,7 +384,9 @@ function App() {
           </div>
         </header>
         <main tabIndex={-1}>
-          <View key={key + (key === "pratiche" ? String(dirty) : "")} />
+          <React.Suspense fallback={<p role="status">Apertura sezione…</p>}>
+            <View key={key + (key === "pratiche" ? String(dirty) : "")} />
+          </React.Suspense>
           <footer>
             {notice} <a href="#fonti">Dati al 15/12/2026</a> ·{" "}
             {offline ? "Disponibile offline" : "Versione web"}

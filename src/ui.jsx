@@ -7,19 +7,26 @@ export const rules = rulesText
   .trim()
   .split("\n")
   .slice(1)
-  .map((l) => l.split("\t"));
+  .map((l) => l.split("\t"))
+  .map((row) =>
+    row[0] === "R-ZON-02"
+      ? [
+          row[0],
+          row[1],
+          "Elenco viario non pubblicato. Scelta manuale sulla carta ufficiale",
+          "Confini digitalizzati indicativi",
+          "Confermare la zona in caso di dubbio",
+          "",
+          row[6],
+          row[7],
+          "GPS e coordinate posizionano solo il punto",
+          "Q-05",
+        ]
+      : row,
+  );
 export const Ctx = createContext(null);
 export const useApp = () => useContext(Ctx);
-export const fmt = (n, d = 2) =>
-  n == null
-    ? "—"
-    : Number(n).toLocaleString("it-IT", {
-        minimumFractionDigits: d,
-        maximumFractionDigits: d,
-        useGrouping: "always",
-      });
-export const euro = (n) => (n == null ? "—" : fmt(n) + " €");
-export const pct = (n) => (n == null ? "—" : fmt(n) + "%");
+export { fmt, euro, pct } from "./report.js";
 export const date = (s) => (s ? s.split("-").reverse().join("/") : "—");
 export const areaName = ["Da scegliere", "Centro", "Semicentro", "Periferia"];
 export const notice =
@@ -163,6 +170,19 @@ export function Input({
     </label>
   );
 }
+export function Certificate() {
+  return (
+    <Input
+      k="cert"
+      label="Attestazione di congruità"
+      options={[
+        ["none", "Da acquisire"],
+        ["one", "Una firma"],
+        ["two", "Bilaterale · proprietari e inquilini"],
+      ]}
+    />
+  );
+}
 export function Check(props) {
   return <Input {...props} type="check" />;
 }
@@ -235,6 +255,8 @@ export const messages = {
   "E-B-ANNI": "La costruzione deve precedere la firma di massimo 8 anni.",
   "E-E-ARREDO":
     "Verifica spesa di almeno 5.000 € e acquisto nei 5 anni precedenti.",
+  "E-SERVIZI":
+    "Per il secondo servizio (14) serve il bagno completo (13). Per gli ulteriori servizi (15) servono entrambi. Correggi le dotazioni.",
   "E-ALT-ELEM": "Dotazioni incompatibili. Scegli una sola alternativa.",
   "E-FUORI-AMBITO":
     "Fuori ambito. Verifica comune, categoria, parti e data di stipula.",
@@ -266,9 +288,8 @@ export const messages = {
     "Fuori fascia. Riporta il canone ai minimi o verifica la riduzione motivata. Benefici a rischio.",
   "W-RIPARTIRE":
     "Importo entro i limiti teorici, ma incoerente con le percentuali applicate. Ridistribuisci le maggiorazioni.",
-  "W-ZONA": "Scegli manualmente la zona. La stima provvisoria usa l’Area 3.",
-  "W-ZONA-CONFINE":
-    "Confine a meno di 25 m. Chiedi conferma al Comune o a un’associazione.",
+  "E-ZONA":
+    "Scegli la zona in Immobile e zona per calcolare i canoni concordati.",
   "W-CERT-BILATERALE":
     "Necessaria la firma delle associazioni di entrambe le parti per gli elementi o le variazioni selezionati.",
   "W-CEDOLARE-IMPRESA":

@@ -13,9 +13,10 @@ import {
   bonuses,
   energy,
 } from "./model.js";
-import { locate, toPixel, toWorld } from "./geo.js";
+import { locate, toWorld } from "./geo.js";
 import {
   Page,
+  Certificate,
   Card,
   Input,
   Check,
@@ -31,7 +32,14 @@ import {
   useApp,
 } from "./ui.jsx";
 export function Zone() {
-  const { p, patch, geo, location } = useApp();
+  const { p, patch, geo } = useApp();
+  const point = React.useMemo(
+    () =>
+      geo && p.lat !== "" && p.lon !== ""
+        ? locate(geo, [+p.lon, +p.lat])
+        : null,
+    [p.lat, p.lon, geo],
+  );
   const ref = useRef(),
     map = useRef(),
     [error, setError] = useState("");
@@ -58,7 +66,9 @@ export function Zone() {
         [-5079, 0],
         [0, 14291],
       ],
-      { alt: "Carta ufficiale di Pinerolo con zone rosse e blu" },
+      {
+        alt: "Carta ufficiale di Pinerolo con Centro in rosso, Semicentro in blu e Periferia in grigio",
+      },
     ).addTo(m);
     m.setView([-2250, 5050], -2);
     m.on("click", (e) => {
@@ -69,9 +79,8 @@ export function Zone() {
     return () => m.remove();
   }, [geo]);
   useEffect(() => {
-    if (!geo || !location) return;
-    const [x, y] = toPixel(geo.metadata, [+p.lon, +p.lat]);
-    if (x < 0 || x > 14291 || y < 0 || y > 5079) return;
+    if (!point?.onMap) return;
+    const { x, y } = point;
     const dot = L.circleMarker([-y, x], {
       radius: 10,
       color: "white",
@@ -83,15 +92,15 @@ export function Zone() {
     return () => {
       dot.remove();
     };
-  }, [p.lat, p.lon, geo]);
+  }, [point]);
   return (
     <Card
       title="Zona dell’immobile"
       aside={<Source file="All00">Mappa ufficiale</Source>}
     >
       <p>
-        Scegli il colore sulla carta dell’Accordo. Solo la tua selezione
-        determina il canone.
+        Scegli manualmente la zona sulla carta dell’Accordo. Senza una scelta il
+        canone concordato resta sospeso. Il 4+4 libero non richiede la zona.
       </p>
       <div className="zones">
         {zones.map((name, i) => (
@@ -113,6 +122,16 @@ export function Zone() {
         Area 2 in legenda “Semiperiferia”. L’Area 3 comprende il resto del
         comune, non evidenziato.
       </small>
+      {+p.zone > 0 ? (
+        <button onClick={() => patch({ zone: 0 })}>
+          Annulla scelta della zona
+        </button>
+      ) : null}
+      <p className="alert">
+        I confini digitalizzati e il punto sulla carta sono indicativi. Sono
+        stati osservati scarti anche di 150 m. In caso di dubbio verifica la
+        zona con il Comune o con le associazioni firmatarie.
+      </p>
       <div
         className="map"
         ref={ref}
@@ -154,31 +173,24 @@ export function Zone() {
         </button>
       </div>
       <p>
-        Tocca la carta o inserisci le coordinate per una verifica indicativa.
-        L’indirizzo resta sul dispositivo.
+        Tocca la carta, usa il GPS o inserisci le coordinate per posizionare il
+        punto. La zona resta quella scelta a mano. L’indirizzo resta sul
+        dispositivo.
       </p>
       <Grid>
         <Input k="lat" label="Latitudine" min={-90} max={90} step="any" />
         <Input k="lon" label="Longitudine" min={-180} max={180} step="any" />
       </Grid>
       {error && <p role="status">{error}</p>}
-      {location && !location.error && (
-        <p>
-          <b>Area indicativa {location.zone}</b> · circa{" "}
-          {Math.round(location.dist)} m dal confine colorato. Proposta prudente
-          · Area {location.proposed}.
+      {point && !point.onMap && (
+        <p role="status">
+          Il punto è fuori dalla carta. Verifica le coordinate e il Comune
+          dell’immobile.
         </p>
       )}
-      <Alerts
-        codes={[location?.error, location?.warning, !p.zone && "W-ZONA"].filter(
-          Boolean,
-        )}
-      />
+      {!+p.zone && p.type !== "4+4" && <Alerts codes={["E-ZONA"]} />}
       <small>
-        Q-05 · La carta non è certificata. Scarto in verifica incrociata di
-        circa 31 m, potenzialmente maggiore nelle zone senza riferimenti.
-        Verificare sempre con il Comune. Cartografia comunale · © contributori
-        OpenStreetMap (ODbL) ·{" "}
+        Q-05 · Cartografia comunale · © contributori OpenStreetMap (ODbL) ·{" "}
         <a href="https://github.com/openpolis/geojson-italy">
           ISTAT 2026 via geojson-italy (CC BY)
         </a>{" "}
@@ -391,19 +403,6 @@ export function Areas() {
     </Page>
   );
 }
-export function Certificate() {
-  return (
-    <Input
-      k="cert"
-      label="Attestazione di congruità"
-      options={[
-        ["none", "Da acquisire"],
-        ["one", "Una firma"],
-        ["two", "Bilaterale · proprietari e inquilini"],
-      ]}
-    />
-  );
-}
 export function Equipment() {
   const {
     p,
@@ -452,7 +451,8 @@ export function Equipment() {
                   k="baths"
                   step="1"
                   label="15 · Servizi oltre il secondo"
-                  help="0,5 punti per servizio in più. Conta come una voce."
+                  disabled={!s.points[14] && !+p.baths}
+                  help="Richiede 13 e 14. Ogni servizio in più vale 0,5 punti. Il totale conta come una voce."
                 />
               );
             const alt = groups.find((g) => g.includes(k)) || [];
@@ -461,15 +461,27 @@ export function Equipment() {
                 <Check
                   k={k}
                   obj={{ [k]: p.items.includes(k) }}
-                  on={(v) =>
-                    patch({
-                      items: v
-                        ? [...p.items.filter((id) => !alt.includes(id)), k]
-                        : p.items.filter((id) => id !== k),
-                    })
-                  }
+                  disabled={k === "14" && !s.points[13] && !p.items.includes(k)}
+                  on={(v) => {
+                    const items = v
+                      ? [...p.items.filter((id) => !alt.includes(id)), k]
+                      : p.items.filter(
+                          (id) => id !== k && !(k === "13" && id === "14"),
+                        );
+                    patch(
+                      !v && ["13", "14"].includes(k)
+                        ? { items, baths: 0 }
+                        : { items },
+                    );
+                  }}
                   label={k + " · " + name}
-                  help={s.excluded[k] ? "Escluso · " + s.excluded[k] : note}
+                  help={
+                    s.excluded[k]
+                      ? "Escluso · " + s.excluded[k]
+                      : k === "14"
+                        ? "Richiede il servizio completo (13) e un secondo con almeno lavabo e WC."
+                        : note
+                  }
                 />
                 <b>{s.excluded[k] ? 0 : fmt(pts, 1)}</b>
               </div>
@@ -552,7 +564,7 @@ export function Changes() {
               "Superiore a 24 basi mensili. Per il " +
               q.type +
               " · " +
-              euro(D24(q.base))
+              (q.base == null ? "scegli la zona" : euro(D24(q.base)))
             }
           />
           <Input
@@ -581,7 +593,9 @@ export function Changes() {
         {energy(p) > 0 ? (
           change("d")
         ) : (
-          <p>d) Classe energetica · {pct(q.vals.d)} obbligatorio</p>
+          <p>
+            d) Classe energetica · {pct(q.vals?.d ?? energy(p))} obbligatorio
+          </p>
         )}
         <Rules ids="MAG-B MAG-C MAG-D APE" />
       </Card>
