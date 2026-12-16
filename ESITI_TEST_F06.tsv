@@ -1,0 +1,267 @@
+ID	Ambiente	Prova	Riferimento	Esito	Dettaglio
+A-01	Node 24.22.3	A-01 · senza scelta esplicita niente intervallo, canone, rendita netta o bozza concordati	test/f04.test.js	SUPERATO	Verifica automatica
+A-02	Node 24.22.3	A-02 · i nove punti indipendenti di Opus localizzano solo il segnaposto	test/f04.test.js	SUPERATO	Verifica automatica
+A-03	Node 24.22.3	A-03 · la verifica della PR usa la versione Node documentata	test/f04.test.js	SUPERATO	Verifica automatica
+A-04	Node 24.22.3	A-04 · l’accordo dal 2025 si applica al tipo richiesto nel confronto	test/f04.test.js	SUPERATO	Verifica automatica
+A-05	Node 24.22.3	A-05 · fine annualità, proroghe e disdetta del 29 febbraio	test/f04.test.js	SUPERATO	Verifica automatica
+A-06	Node 24.22.3	A-06 · l’Allegato 1 richiede 13 prima di 14 ed entrambi prima di 15, anche dopo importazione	test/f04.test.js	SUPERATO	Verifica automatica
+A-07	Node 24.22.3	A-07 · il manifest mantiene le icone standard e ha un PNG adattivo 512	test/f04.test.js	SUPERATO	Verifica automatica
+A-09	Node 24.22.3	A-09 · 77 riferimenti HTTPS istituzionali e 13 collegamenti ai PDF operativi	test/f04.test.js	SUPERATO	Verifica automatica
+A-10	Node 24.22.3	A-10 · importi, aliquote e dati non monetari separati nei due formati	test/f04.test.js	SUPERATO	Verifica automatica
+A-11	Node 24.22.3	A-11 · ipotesi dichiarata dei quattro periodi, primo anno parziale ed età	test/f04.test.js	SUPERATO	Verifica automatica
+A-13	Node 24.22.3	A-13 · il deploy Pages resta limitato a main e la base è relativa	test/f04.test.js	SUPERATO	Verifica automatica
+A-14	Node 24.22.3	A-14 · sfitto con IMU, avvertenza sul reddito fondiario e sola cedolare	test/f04.test.js	SUPERATO	Verifica automatica
+IND-DOC-03	Node 24.22.3	IND-DOC-03 · riscontro degli importi intermedi di TC-IMU-03, 04 e 05	test/f04.test.js	SUPERATO	Verifica automatica
+V-01	Node 24.22.3	V-01 · salvataggio senza zona e compatibilità dei backup F02 e F04	test/f04.test.js	SUPERATO	Verifica automatica
+R-01	Node 24.22.3	R-01 · le indicazioni IMU rimandano al portale MEF citato nel PDF	test/f04.test.js	SUPERATO	Verifica automatica
+F06-01	Node 24.22.3	F06-01 · da vuoto nessuna assenza presunta, nessuna zona e nessuna bozza	test/f06.test.js	SUPERATO	Verifica automatica
+F06-02	Node 24.22.3	F06-02 · Cravero, solo dati del proprietario, scenari separati per durata e fascia	test/f06.test.js	SUPERATO	Verifica automatica
+F06-03	Node 24.22.3	F06-03 · diagnosi aritmetica della vecchia schermata, risultato incompatibile escluso	test/f06.test.js	SUPERATO	Verifica automatica
+F06-04	Node 24.22.3	F06-04 · riduzione del minimo esclusa senza motivo e conferma separata	test/f06.test.js	SUPERATO	Verifica automatica
+F06-05	Node 24.22.3	F06-05 · APE ignoto, assente, C, costruzione alternativa e penalità inderogabile	test/f06.test.js	SUPERATO	Verifica automatica
+F06-06	Node 24.22.3	F06-06 · garanzie e recesso richiedono scelte esplicite	test/f06.test.js	SUPERATO	Verifica automatica
+F06-07	Node 24.22.3	F06-07 · il decimo elemento e il punteggio attivano automaticamente le dotazioni superiori	test/f06.test.js	SUPERATO	Verifica automatica
+F06-08	Node 24.22.3	F06-08 · cucina, acquisti e arredamento ricalcolano punti e fascia per ogni combinazione	test/f06.test.js	SUPERATO	Verifica automatica
+F06-09	Node 24.22.3	F06-09 · nessun aumento per acquisto non documentabile o campo nascosto	test/f06.test.js	SUPERATO	Verifica automatica
+F06-10	Node 24.22.3	F06-10 · la soglia stretta dei 24 canoni viene calcolata per ciascuna durata	test/f06.test.js	SUPERATO	Verifica automatica
+F06-11	Node 24.22.3	F06-11 · percentuali motivate, opzioni e valori per metro solo in avanzata	test/f06.test.js	SUPERATO	Verifica automatica
+F06-12	Node 24.22.3	F06-12 · verifica, ripartizione su combinazione compatibile e sostituzione del canone	test/f06.test.js	SUPERATO	Verifica automatica
+F06-13	Node 24.22.3	F06-13 · nessuna agevolazione acquisita in mancanza di attestazione, residenza o dichiarazione	test/f06.test.js	SUPERATO	Verifica automatica
+F06-14	Node 24.22.3	F06-14 · reddito di competenza e cassa del 4+4 sono riconciliati su due esercizi	test/f06.test.js	SUPERATO	Verifica automatica
+F06-15	Node 24.22.3	F06-15 · pertinenze, discontinuità reale presso 41 m² e variazione del punteggio	test/f06.test.js	SUPERATO	Verifica automatica
+F06-16	Node 24.22.3	F06-16 · ottimizzatore indipendente dalle scelte bloccate e dai dati salvati	test/f06.test.js	SUPERATO	Verifica automatica
+F06-17	Node 24.22.3	F06-17 · migrazione idempotente, risposte ed elementi precedenti preservati	test/f06.test.js	SUPERATO	Verifica automatica
+F06-18	Node 24.22.3	F06-18 · stradario e geocodifica non producono una zona	test/f06.test.js	SUPERATO	Verifica automatica
+F06-19	Node 24.22.3	F06-19 · decorrenza opzionale, prova degli interventi e dei servizi dipendenti	test/f06.test.js	SUPERATO	Verifica automatica
+F06-20	Node 24.22.3	F06-20 · confronto su orizzonte comune e parità col libero	test/f06.test.js	SUPERATO	Verifica automatica
+F06-21	Node 24.22.3	F06-21 · senza rendita si calcolano canoni e cedolare provvisoria, resta aperto il netto	test/f06.test.js	SUPERATO	Verifica automatica
+F06-22	Node 24.22.3	F06-22 · scenari di intervento completi, documentati e distinti dalla pratica	test/f06.test.js	SUPERATO	Verifica automatica
+F06-23	Node 24.22.3	F06-23 · confronto fra massimo selezionato e ricerca esaustiva delle opzioni	test/f06.test.js	SUPERATO	Verifica automatica
+F06-24	Node 24.22.3	F06-24 · servizio dipendente senza prerequisiti in vecchio file, niente punti e avviso	test/f06.test.js	SUPERATO	Verifica automatica
+TC-SUP-01	Node 24.22.3	TC-SUP-01	test/opus.test.js	SUPERATO	Verifica automatica
+TC-SUP-02	Node 24.22.3	TC-SUP-02	test/opus.test.js	SUPERATO	Verifica automatica
+TC-SUP-03	Node 24.22.3	TC-SUP-03	test/opus.test.js	SUPERATO	Verifica automatica
+TC-SUP-04	Node 24.22.3	TC-SUP-04	test/opus.test.js	SUPERATO	Verifica automatica
+TC-SUP-05	Node 24.22.3	TC-SUP-05	test/opus.test.js	SUPERATO	Verifica automatica
+TC-SUP-06	Node 24.22.3	TC-SUP-06	test/opus.test.js	SUPERATO	Verifica automatica
+TC-SUP-07	Node 24.22.3	TC-SUP-07	test/opus.test.js	SUPERATO	Verifica automatica
+TC-SUP-08	Node 24.22.3	TC-SUP-08	test/opus.test.js	SUPERATO	Verifica automatica
+TC-SUP-09	Node 24.22.3	TC-SUP-09	test/opus.test.js	SUPERATO	Verifica automatica
+TC-SUP-10	Node 24.22.3	TC-SUP-10	test/opus.test.js	SUPERATO	Verifica automatica
+TC-SUP-11	Node 24.22.3	TC-SUP-11	test/opus.test.js	SUPERATO	Verifica automatica
+TC-SUP-12	Node 24.22.3	TC-SUP-12	test/opus.test.js	SUPERATO	Verifica automatica
+TC-SUP-13	Node 24.22.3	TC-SUP-13	test/opus.test.js	SUPERATO	Verifica automatica
+TC-SUP-14	Node 24.22.3	TC-SUP-14	test/opus.test.js	SUPERATO	Verifica automatica
+TC-SUP-15	Node 24.22.3	TC-SUP-15	test/opus.test.js	SUPERATO	Verifica automatica
+TC-SUP-T1	Node 24.22.3	TC-SUP-T1	test/opus.test.js	SUPERATO	Verifica automatica
+TC-SUP-T2	Node 24.22.3	TC-SUP-T2	test/opus.test.js	SUPERATO	Verifica automatica
+TC-SUP-T3	Node 24.22.3	TC-SUP-T3	test/opus.test.js	SUPERATO	Verifica automatica
+TC-SUP-T4	Node 24.22.3	TC-SUP-T4	test/opus.test.js	SUPERATO	Verifica automatica
+TC-SUP-T5	Node 24.22.3	TC-SUP-T5	test/opus.test.js	SUPERATO	Verifica automatica
+TC-PUN-01	Node 24.22.3	TC-PUN-01	test/opus.test.js	SUPERATO	Verifica automatica
+TC-PUN-02	Node 24.22.3	TC-PUN-02	test/opus.test.js	SUPERATO	Verifica automatica
+TC-PUN-03	Node 24.22.3	TC-PUN-03	test/opus.test.js	SUPERATO	Verifica automatica
+TC-PUN-04	Node 24.22.3	TC-PUN-04	test/opus.test.js	SUPERATO	Verifica automatica
+TC-PUN-05	Node 24.22.3	TC-PUN-05	test/opus.test.js	SUPERATO	Verifica automatica
+TC-PUN-06	Node 24.22.3	TC-PUN-06	test/opus.test.js	SUPERATO	Verifica automatica
+TC-PUN-07	Node 24.22.3	TC-PUN-07	test/opus.test.js	SUPERATO	Verifica automatica
+TC-PUN-08	Node 24.22.3	TC-PUN-08	test/opus.test.js	SUPERATO	Verifica automatica
+TC-PUN-09	Node 24.22.3	TC-PUN-09	test/opus.test.js	SUPERATO	Verifica automatica
+TC-PUN-10a	Node 24.22.3	TC-PUN-10a	test/opus.test.js	SUPERATO	Verifica automatica
+TC-PUN-10b	Node 24.22.3	TC-PUN-10b	test/opus.test.js	SUPERATO	Verifica automatica
+TC-PUN-11	Node 24.22.3	TC-PUN-11	test/opus.test.js	SUPERATO	Verifica automatica
+TC-PUN-12	Node 24.22.3	TC-PUN-12	test/opus.test.js	SUPERATO	Verifica automatica
+TC-PUN-13	Node 24.22.3	TC-PUN-13	test/opus.test.js	SUPERATO	Verifica automatica
+TC-PUN-14	Node 24.22.3	TC-PUN-14	test/opus.test.js	SUPERATO	Verifica automatica
+TC-PUN-15	Node 24.22.3	TC-PUN-15	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CAN-01	Node 24.22.3	TC-CAN-01	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CAN-02	Node 24.22.3	TC-CAN-02	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CAN-03	Node 24.22.3	TC-CAN-03	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CAN-04	Node 24.22.3	TC-CAN-04	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CAN-07	Node 24.22.3	TC-CAN-07	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CAN-09	Node 24.22.3	TC-CAN-09	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CAN-11	Node 24.22.3	TC-CAN-11	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CAN-12	Node 24.22.3	TC-CAN-12	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CAN-05	Node 24.22.3	TC-CAN-05	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CAN-06	Node 24.22.3	TC-CAN-06	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CAN-10	Node 24.22.3	TC-CAN-10	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CAN-13	Node 24.22.3	TC-CAN-13	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CAN-14	Node 24.22.3	TC-CAN-14	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CAN-08a	Node 24.22.3	TC-CAN-08a	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CAN-08b	Node 24.22.3	TC-CAN-08b	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CAN-08c	Node 24.22.3	TC-CAN-08c	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CAN-08d	Node 24.22.3	TC-CAN-08d	test/opus.test.js	SUPERATO	Verifica automatica
+TC-ERR-01	Node 24.22.3	TC-ERR-01	test/opus.test.js	SUPERATO	Verifica automatica
+TC-ERR-02	Node 24.22.3	TC-ERR-02	test/opus.test.js	SUPERATO	Verifica automatica
+TC-ERR-03	Node 24.22.3	TC-ERR-03	test/opus.test.js	SUPERATO	Verifica automatica
+TC-ERR-04	Node 24.22.3	TC-ERR-04	test/opus.test.js	SUPERATO	Verifica automatica
+TC-ERR-05	Node 24.22.3	TC-ERR-05	test/opus.test.js	SUPERATO	Verifica automatica
+TC-ERR-06	Node 24.22.3	TC-ERR-06	test/opus.test.js	SUPERATO	Verifica automatica
+TC-ERR-07	Node 24.22.3	TC-ERR-07	test/opus.test.js	SUPERATO	Verifica automatica
+TC-ERR-08	Node 24.22.3	TC-ERR-08	test/opus.test.js	SUPERATO	Verifica automatica
+TC-ERR-09	Node 24.22.3	TC-ERR-09	test/opus.test.js	SUPERATO	Verifica automatica
+TC-ERR-10	Node 24.22.3	TC-ERR-10	test/opus.test.js	SUPERATO	Verifica automatica
+TC-ERR-11	Node 24.22.3	TC-ERR-11	test/opus.test.js	SUPERATO	Verifica automatica
+TC-ERR-12	Node 24.22.3	TC-ERR-12	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CED-01	Node 24.22.3	TC-CED-01	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CED-02	Node 24.22.3	TC-CED-02	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CED-03	Node 24.22.3	TC-CED-03	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CED-04	Node 24.22.3	TC-CED-04	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CED-05a	Node 24.22.3	TC-CED-05a	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CED-05b	Node 24.22.3	TC-CED-05b	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CED-05c	Node 24.22.3	TC-CED-05c	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CED-06	Node 24.22.3	TC-CED-06	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CED-07	Node 24.22.3	TC-CED-07	test/opus.test.js	SUPERATO	Verifica automatica
+TC-CED-08	Node 24.22.3	TC-CED-08	test/opus.test.js	SUPERATO	Verifica automatica
+TC-IMU-01	Node 24.22.3	TC-IMU-01	test/opus.test.js	SUPERATO	Verifica automatica
+TC-IMU-02	Node 24.22.3	TC-IMU-02	test/opus.test.js	SUPERATO	Verifica automatica
+TC-IMU-03	Node 24.22.3	TC-IMU-03	test/opus.test.js	SUPERATO	Verifica automatica
+TC-IMU-04	Node 24.22.3	TC-IMU-04	test/opus.test.js	SUPERATO	Verifica automatica
+TC-IMU-05	Node 24.22.3	TC-IMU-05	test/opus.test.js	SUPERATO	Verifica automatica
+TC-IMU-06	Node 24.22.3	TC-IMU-06	test/opus.test.js	SUPERATO	Verifica automatica
+TC-IMU-07	Node 24.22.3	TC-IMU-07	test/opus.test.js	SUPERATO	Verifica automatica
+TC-IMU-08	Node 24.22.3	TC-IMU-08	test/opus.test.js	SUPERATO	Verifica automatica
+TC-IMU-09	Node 24.22.3	TC-IMU-09	test/opus.test.js	SUPERATO	Verifica automatica
+TC-IMU-10	Node 24.22.3	TC-IMU-10	test/opus.test.js	SUPERATO	Verifica automatica
+TC-DET-01	Node 24.22.3	TC-DET-01	test/opus.test.js	SUPERATO	Verifica automatica
+TC-DET-02	Node 24.22.3	TC-DET-02	test/opus.test.js	SUPERATO	Verifica automatica
+TC-DET-03	Node 24.22.3	TC-DET-03	test/opus.test.js	SUPERATO	Verifica automatica
+TC-DET-04	Node 24.22.3	TC-DET-04	test/opus.test.js	SUPERATO	Verifica automatica
+TC-DET-05	Node 24.22.3	TC-DET-05	test/opus.test.js	SUPERATO	Verifica automatica
+TC-DET-06	Node 24.22.3	TC-DET-06	test/opus.test.js	SUPERATO	Verifica automatica
+TC-DET-07	Node 24.22.3	TC-DET-07	test/opus.test.js	SUPERATO	Verifica automatica
+TC-DET-08	Node 24.22.3	TC-DET-08	test/opus.test.js	SUPERATO	Verifica automatica
+TC-DET-09	Node 24.22.3	TC-DET-09	test/opus.test.js	SUPERATO	Verifica automatica
+TC-DET-10	Node 24.22.3	TC-DET-10	test/opus.test.js	SUPERATO	Verifica automatica
+TC-DET-11	Node 24.22.3	TC-DET-11	test/opus.test.js	SUPERATO	Verifica automatica
+TC-DET-12	Node 24.22.3	TC-DET-12	test/opus.test.js	SUPERATO	Verifica automatica
+TC-DAT-01	Node 24.22.3	TC-DAT-01	test/opus.test.js	SUPERATO	Verifica automatica
+TC-DAT-02	Node 24.22.3	TC-DAT-02	test/opus.test.js	SUPERATO	Verifica automatica
+TC-DAT-03	Node 24.22.3	TC-DAT-03	test/opus.test.js	SUPERATO	Verifica automatica
+TC-DAT-04	Node 24.22.3	TC-DAT-04	test/opus.test.js	SUPERATO	Verifica automatica
+TC-DAT-05	Node 24.22.3	TC-DAT-05	test/opus.test.js	SUPERATO	Verifica automatica
+TC-DAT-06	Node 24.22.3	TC-DAT-06	test/opus.test.js	SUPERATO	Verifica automatica
+TC-DAT-07	Node 24.22.3	TC-DAT-07	test/opus.test.js	SUPERATO	Verifica automatica
+TC-DAT-08	Node 24.22.3	TC-DAT-08	test/opus.test.js	SUPERATO	Verifica automatica
+TC-DAT-09	Node 24.22.3	TC-DAT-09	test/opus.test.js	SUPERATO	Verifica automatica
+TC-DAT-10	Node 24.22.3	TC-DAT-10	test/opus.test.js	SUPERATO	Verifica automatica
+TC-RED-01	Node 24.22.3	TC-RED-01	test/opus.test.js	SUPERATO	Verifica automatica
+TC-RED-02	Node 24.22.3	TC-RED-02	test/opus.test.js	SUPERATO	Verifica automatica
+TC-RED-03	Node 24.22.3	TC-RED-03	test/opus.test.js	SUPERATO	Verifica automatica
+TC-RED-04	Node 24.22.3	TC-RED-04	test/opus.test.js	SUPERATO	Verifica automatica
+TC-RED-05	Node 24.22.3	TC-RED-05	test/opus.test.js	SUPERATO	Verifica automatica
+TC-RED-06	Node 24.22.3	TC-RED-06	test/opus.test.js	SUPERATO	Verifica automatica
+TC-RED-07	Node 24.22.3	TC-RED-07	test/opus.test.js	SUPERATO	Verifica automatica
+TC-MAT-01	Node 24.22.3	TC-MAT-01	test/opus.test.js	SUPERATO	Verifica automatica
+TC-MAT-02	Node 24.22.3	TC-MAT-02	test/opus.test.js	SUPERATO	Verifica automatica
+TC-MAT-03	Node 24.22.3	TC-MAT-03	test/opus.test.js	SUPERATO	Verifica automatica
+TC-MAT-04	Node 24.22.3	TC-MAT-04	test/opus.test.js	SUPERATO	Verifica automatica
+TC-MAT-05	Node 24.22.3	TC-MAT-05	test/opus.test.js	SUPERATO	Verifica automatica
+TC-MAT-06	Node 24.22.3	TC-MAT-06	test/opus.test.js	SUPERATO	Verifica automatica
+TC-MAT-07	Node 24.22.3	TC-MAT-07	test/opus.test.js	SUPERATO	Verifica automatica
+TC-MAT-08	Node 24.22.3	TC-MAT-08	test/opus.test.js	SUPERATO	Verifica automatica
+TC-ZON-01	Node 24.22.3	TC-ZON-01	test/opus.test.js	SUPERATO	Verifica automatica
+TC-ZON-02	Node 24.22.3	TC-ZON-02	test/opus.test.js	SUPERATO	Verifica automatica
+TC-ZON-03	Node 24.22.3	TC-ZON-03	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-165	Node 24.22.3	Copertura esatta degli ID Opus	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-166	Node 24.22.3	Geometria storica F02 · 100,290	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-167	Node 24.22.3	Geometria storica F02 · 1450,130	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-168	Node 24.22.3	Geometria storica F02 · 850,160	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-169	Node 24.22.3	Geometria storica F02 · 500,450	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-170	Node 24.22.3	Geometria storica F02 · 675,393	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-171	Node 24.22.3	Geometria storica F02 · 718,50	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-172	Node 24.22.3	Geometria storica F02 · 800,510	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-173	Node 24.22.3	Geometria storica F02 · 1070,350	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-174	Node 24.22.3	Geometria storica F02 · 1350,300	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-175	Node 24.22.3	Geometria storica F02 · 300,490	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-176	Node 24.22.3	Geometria storica F02 · 300,302	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-177	Node 24.22.3	Geometria storica F02 · 600,119	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-178	Node 24.22.3	Geometria storica F02 · 650,117	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-179	Node 24.22.3	Geometria storica F02 · 810,49	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-180	Node 24.22.3	Geometria storica F02 · 705,443	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-181	Node 24.22.3	Geometria storica F02 · 820,390	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-182	Node 24.22.3	Geometria storica F02 · 1420,165	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-183	Node 24.22.3	Geometria storica F02 · 1500,81	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-184	Node 24.22.3	Geometria storica F02 · 1618,166	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-185	Node 24.22.3	Geometria storica F02 · 133,326	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-186	Node 24.22.3	Geometria storica F02 · 897,310	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-187	Node 24.22.3	Geometria storica F02 · 374,430	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-188	Node 24.22.3	Prodotto cartesiano, esclusioni, aliquote e intervalli per tutte le zone	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-189	Node 24.22.3	Arrotondamento F24, TIR, Pasquetta	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-190	Node 24.22.3	Ipotesi prudenti e alternative esplicite	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-191	Node 24.22.3	Il canone eccedente non entra nel confronto né nella bozza	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-192	Node 24.22.3	Input fuori ambito e importazione non attendibile	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-193	Node 24.22.3	Fisco · anno parziale, mesi senza residenza e calcolo di cassa	test/opus.test.js	SUPERATO	Verifica automatica
+NODE-194	Node 24.22.3	Le 77 fonti sono integre e l’elenco contiene 33 uffici con coordinate	test/opus.test.js	SUPERATO	Verifica automatica
+WEB-3-PC	PC	Pratica, navigazione, salvataggio, esportazioni e avvio offline	test/app.spec.js	SUPERATO	Chromium 1366 × 900
+WEB-3-MOB	Android simulato	Pratica, navigazione, salvataggio, esportazioni e avvio offline	test/app.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
+WEB-119-PC	PC	Da pratica vuota a calcolo e ripristino JSON	test/app.spec.js	SUPERATO	Chromium 1366 × 900
+WEB-119-MOB	Android simulato	Da pratica vuota a calcolo e ripristino JSON	test/app.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
+WEB-11-PC	PC	A-01, A-02 · GPS all’ospedale, coordinate e tocco non attribuiscono la zona	test/f04.spec.js	SUPERATO	Chromium 1366 × 900
+WEB-11-MOB	Android simulato	A-01, A-02 · GPS all’ospedale, coordinate e tocco non attribuiscono la zona	test/f04.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
+WEB-64-PC	PC	A-06 · i controlli si abilitano in sequenza e si azzerano a cascata	test/f04.spec.js	SUPERATO	Chromium 1366 × 900
+WEB-64-MOB	Android simulato	A-06 · i controlli si abilitano in sequenza e si azzerano a cascata	test/f04.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
+WEB-84-PC	PC	A-08 · collegamenti, comandi e accessibilità nelle 13 sezioni	test/f04.spec.js	SUPERATO	Chromium 1366 × 900
+WEB-84-MOB	Android simulato	A-08 · collegamenti, comandi e accessibilità nelle 13 sezioni	test/f04.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
+WEB-139-PC	PC	A-09, A-12 · avvio leggero, download singolo, pacchetti, verifica e rimozione offline	test/f04.spec.js	SUPERATO	Chromium 1366 × 900
+WEB-139-MOB	Android simulato	A-09, A-12 · avvio leggero, download singolo, pacchetti, verifica e rimozione offline	test/f04.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
+WEB-282-PC	PC	A-04, A-11, A-14 · durata esplicita, 4+4 anteriore e limiti della stima	test/f04.spec.js	SUPERATO	Chromium 1366 × 900
+WEB-282-MOB	Android simulato	A-04, A-11, A-14 · durata esplicita, 4+4 anteriore e limiti della stima	test/f04.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
+WEB-302-PC	PC	V-01 · regole e questione Q-05 provengono dai documenti aggiornati	test/f04.spec.js	SUPERATO	Chromium 1366 × 900
+WEB-302-MOB	Android simulato	V-01 · regole e questione Q-05 provengono dai documenti aggiornati	test/f04.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
+WEB-329-PC	PC	V-01 · riapertura di una pratica senza zona e importazione di un backup F04	test/f04.spec.js	SUPERATO	Chromium 1366 × 900
+WEB-329-MOB	Android simulato	V-01 · riapertura di una pratica senza zona e importazione di un backup F04	test/f04.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
+P3-PC	PC	Percorso vuoto 3+2 · non arredato · 320 px	test/f06.spec.js	SUPERATO	Chromium 1366 × 900
+P3-MOB	Android simulato	Percorso vuoto 3+2 · non arredato · 320 px	test/f06.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
+P4-PC	PC	Percorso vuoto 4+2 · arredato completo · 360 px	test/f06.spec.js	SUPERATO	Chromium 1366 × 900
+P4-MOB	Android simulato	Percorso vuoto 4+2 · arredato completo · 360 px	test/f06.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
+P5-PC	PC	Percorso vuoto 5+2 · nuova costruzione · 390 px	test/f06.spec.js	SUPERATO	Chromium 1366 × 900
+P5-MOB	Android simulato	Percorso vuoto 5+2 · nuova costruzione · 390 px	test/f06.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
+P6-PC	PC	Percorso vuoto 6+2 · ristrutturazione · 430 px	test/f06.spec.js	SUPERATO	Chromium 1366 × 900
+P6-MOB	Android simulato	Percorso vuoto 6+2 · ristrutturazione · 430 px	test/f06.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
+PL-PC	PC	Percorso vuoto 4+4 · APE non conosciuto · 390 px	test/f06.spec.js	SUPERATO	Chromium 1366 × 900
+PL-MOB	Android simulato	Percorso vuoto 4+4 · APE non conosciuto · 390 px	test/f06.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
+F06-C-PC	PC	F06-C · Via Enrico Cravero senza civico né informazioni aggiunte	test/f06.spec.js	SUPERATO	Chromium 1366 × 900
+F06-C-MOB	Android simulato	F06-C · Via Enrico Cravero senza civico né informazioni aggiunte	test/f06.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
+F06-Z-PC	PC	F06-Z · indirizzo, civico e 4+4 senza zona, risposta online controllata e servizio indisponibile	test/f06.spec.js	SUPERATO	Chromium 1366 × 900
+F06-Z-MOB	Android simulato	F06-Z · indirizzo, civico e 4+4 senza zona, risposta online controllata e servizio indisponibile	test/f06.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
+F06-M-PC	PC	F06-M · modalità avanzata, motivazione, consultazione ed esportazione delle combinazioni	test/f06.spec.js	SUPERATO	Chromium 1366 × 900
+F06-M-MOB	Android simulato	F06-M · modalità avanzata, motivazione, consultazione ed esportazione delle combinazioni	test/f06.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
+F06-L-PC	PC	F06-L · vecchio file con arredo incompatibile, alternative ed esclusione preventiva	test/f06.spec.js	SUPERATO	Chromium 1366 × 900
+F06-L-MOB	Android simulato	F06-L · vecchio file con arredo incompatibile, alternative ed esclusione preventiva	test/f06.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
+F06-S-PC	PC	F06-S · soglia dei 41 m², veranda con punti e riduzione del minimo	test/f06.spec.js	SUPERATO	Chromium 1366 × 900
+F06-S-MOB	Android simulato	F06-S · soglia dei 41 m², veranda con punti e riduzione del minimo	test/f06.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
+F05-ZON-01	Opus F05	Senza zona: E-ZONA e stato 'Zona da scegliere' per ogni concordato	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	Atteso [true,true,true,true], osservato [true,true,true,true]
+F05-ZON-02	Opus F05	Senza zona: nessuna proiezione per i concordati, anche con canone offerto, 4+4 disponibile	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	Atteso [false,false,false,false,true], osservato [false,false,false,false,true]
+F05-ZON-03	Opus F05	Senza zona: nessuna bozza All. 8	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	Atteso [], osservato []
+F05-ZON-04	Opus F05	Le coordinate non influiscono sulla zona (ospedale con zona 3 scelta)	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	Atteso 4, osservato 4
+F05-ZON-05	Opus F05	Zona fuori dominio (4) trattata come non scelta	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	Atteso true, osservato true
+F05-AMB-01	Opus F05	4+4 stipulato 31/12/2024 ammesso	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	Atteso [], osservato []
+F05-AMB-02	Opus F05	3+2 stipulato 31/12/2024 fuori ambito	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	Atteso true, osservato true
+F05-AMB-03	Opus F05	Confronto con stipula 2024: concordati esclusi, 4+4 calcolato	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	Atteso [false,false,false,false,true], osservato [false,false,false,false,true]
+F05-DAT-01	Opus F05	Fine termine: 26298 combinazioni decorrenza 2025-2032 x durate 1..12 contro riferimento indipendente	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	Atteso 0, osservato 0
+F05-DAT-02	Opus F05	29/02/2028 3+2: disdetta 28/08/2030, scadenza 28/02/2031, RLI 31/03/2031 (30/03 domenica)	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	"Atteso [""2030-08-28"",""2031-02-28"",""2031-03-31""], osservato [""2030-08-28"",""2031-02-28"",""2031-03-31""]"
+F05-DAT-03	Opus F05	Regressione TC-DAT-03/05/07	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	"Atteso [""2029-01-31"",""2032-03-01"",""2029-08-30"",""2029-02-28""], osservato [""2029-01-31"",""2032-03-01"",""2029-08-30"",""2029-02-28""]"
+F05-DAT-04	Opus F05	29/02/2028 4+4: scadenze 28/02/2032 (bisestile: 28 e non 29) e 28/02/2036	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	"Atteso [""2032-02-28"",""2036-02-28""], osservato [""2032-02-28"",""2036-02-28""]"
+F05-DAT-05	Opus F05	Rendiconto annuale dal 29/02/2028: 28/02/2029 e 28/02/2032	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	"Atteso [""2029-02-28"",""2032-02-28""], osservato [""2029-02-28"",""2032-02-28""]"
+F05-SRV-01	Opus F05	14 senza 13 -> E-SERVIZI, 0 punti	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	Atteso [0,0,true], osservato [0,0,true]
+F05-SRV-02	Opus F05	13+14 -> 1,5 punti	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	Atteso [1.5,2,false], osservato [1.5,2,false]
+F05-SRV-03	Opus F05	13+14+2 ulteriori -> 2,5 punti, 3 elementi (TC-PUN-13)	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	Atteso [2.5,3,false], osservato [2.5,3,false]
+F05-SRV-04	Opus F05	13 + 1 ulteriore senza 14 -> E-SERVIZI	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	Atteso [0.5,1,true], osservato [0.5,1,true]
+F05-SRV-05	Opus F05	servizi ulteriori non interi (1,5) -> E-SERVIZI	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	Atteso true, osservato true
+F05-SRV-06	Opus F05	E-SERVIZI blocca il canone (stato Da correggere)	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	"Atteso ""Da correggere"", osservato ""Da correggere"""
+F05-DET-01	Opus F05	Giovani: periodi 2026-2029 con quota giovani, 2030 no	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	Atteso [600,1200,495.8], osservato [600,1200,495.8]
+F05-DET-02	Opus F05	Anno precedente la decorrenza: nessuna quota giovani	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	Atteso 495.8, osservato 495.8
+F05-SFI-01	Opus F05	12 mesi sfitti: cedolare 0, IMU > 0	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	Atteso [0,true], osservato [0,true]
+F05-FUZZ	Opus F05	20.000 pratiche con confronto indipendente	a018a29 · COLLAUDO_F05/prove_f05/fuzz_f05.mjs	SUPERATO	0 differenze
+BUILD-01	PWA	Compilazione, archivio e controllo impronte	npm run build	SUPERATO	18 risorse, 4.221.396 byte nella cache iniziale, 86 documenti separati
+FONTI-01	Catalogo	Rigenerazione a parità di contenuto	python3 scripts/fonti.py	SUPERATO	Nessuna variazione di src/data/fonti.json
+PWA-01	PWA	Aggiornamento dalla build precedente sulla stessa origine, vecchia pratica e fonte conservate	scripts/test-update.mjs	SUPERATO	OK · cache 6e39585924e33620 → 65b23839151d547c · un solo guscio attivo · riapertura IndexedDB 506,52 € e accordo di 289744 byte offline
+APK-00	Android SDK	Compilazione e firma separata	android/build.sh	SUPERATO	Versione 1.1.0-f06 · firma v2 e v3, zipalign 16 KB e identità .anteprima
+APK-01	APK estratto	13 sezioni e calcolo iniziale senza rete né service worker	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
+APK-02	APK estratto	PDF, Excel, JSON e iCalendar trasmessi integralmente	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
+APK-03	APK estratto	punto GPS, Area 3 manuale, salvataggio, riapertura e ripristino JSON	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
+APK-04	APK estratto	rifiuto file alterato, salvataggio e rimozione offline, SHA-256 della mappa da 7,5 MB	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
+APK-05	APK estratto	86 documenti verificati nella cache e apertura offline del 3+2 dopo il riavvio	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
+EXT-01	Servizio esterno	Risposta di Photon live per una via con civico	test/f06.spec.js	DA VERIFICARE	F06-Z verifica successo ed errore con servizio simulato. La rete di collaudo limita la connessione esterna.
+FIS-01	Accettazione	Installazione e percorso su telefono Android del proprietario, tastiera, GPS, TalkBack e condivisione file	GUIDA_RAPIDA_UTENTE.md	ATTESA PROVA DIRETTA	Nessun rilascio o merge

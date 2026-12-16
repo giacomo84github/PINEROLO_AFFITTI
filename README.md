@@ -2,20 +2,24 @@
 
 Applicazione web installabile per simulare una locazione abitativa intera a Pinerolo in cedolare secca. Confronta 3+2, 4+2, 5+2, 6+2 e 4+4. Le simulazioni non sostituiscono l’attestazione delle associazioni firmatarie.
 
+## Anteprima F06
+
+La [guida rapida](GUIDA_RAPIDA_UTENTE.md) illustra i dieci passaggi. Il [rapporto F06](RAPPORTO_F06.md) collega il registro delle 52 anomalie, le prove e le [schermate](EVIDENZE_F06/). L’[anteprima Android](android/README.md) si installa accanto alla versione precedente. Il rilascio definitivo attende il collaudo del proprietario.
+
 ## Uso
 
-- All’apertura trovi l’esempio della fase F01. Seleziona **Nuova pratica** per partire da dati vuoti.
-- In **Immobile e zona** consulta la carta ufficiale. Se sei presso l’immobile, **GPS** mostra la posizione del dispositivo. Puoi anche inserire le coordinate o toccare la carta per spostare il punto. I confini digitalizzati e il punto sono indicativi.
+- All’apertura trovi la modalità **Semplice**. Seleziona **Nuova pratica** per inserire i dati oppure **Apri esempio** per esplorare il caso F01.
+- In **Immobile e zona** cerca la via e il civico e consulta la carta ufficiale. Solo **Cerca online** trasmette l’indirizzo a Photon di komoot. Se sei presso l’immobile, **GPS** mostra la posizione del dispositivo. Puoi anche inserire le coordinate o toccare la carta per spostare il punto. I confini digitalizzati e il punto sono indicativi.
 - Premi uno dei tre pulsanti per scegliere **Area 1 rossa** (Centro), **Area 2 blu** (Semicentro) o **Area 3 grigia** (Periferia). Con **Annulla scelta della zona** puoi rimuovere la selezione. Se hai dubbi, lascia la zona vuota e chiedi conferma al Comune o a un’associazione firmataria.
-- Senza zona, i quattro concordati restano sospesi con errore **E-ZONA**, anche se indichi un canone proposto. Il 4+4 è indipendente dalla zona e può avere stipula precedente al 2025. Le simulazioni fiscali partono dal 2025.
-- Inserisci le misure e le dotazioni. Per il secondo servizio (14) indica prima quello completo (13). Per gli altri (15) servono sia 13 sia 14. Verifica le maggiorazioni e i requisiti documentali. In **Canoni** puoi specificare un valore al metro quadrato o verificare una proposta per ogni durata.
-- Compila **Imposte e residenza** e **Confronto**. Verifica l’anno fiscale, le ipotesi e le voci escluse prima di usare i risultati.
+- Senza zona, i quattro concordati restano sospesi con un collegamento alla scelta della zona, anche se indichi un canone proposto. Il 4+4 è indipendente dalla zona e può avere stipula precedente al 2025. Le simulazioni fiscali partono dal 2025.
+- Inserisci i metri calpestabili e rispondi alle domande su dotazioni e contratto. In **Canoni** scegli un importo o verifica una proposta per ogni durata. Le personalizzazioni e la matrice completa sono in **Avanzata**.
+- Compila **Imposte e netto** e **Confronto**. Verifica l’anno fiscale, le ipotesi e le voci escluse prima di usare i risultati.
 - Usa **Salva** per mantenere la pratica sul dispositivo. **Le mie pratiche** permette di riaprirla, cancellarla o importare un JSON. **Esporta** produce PDF, Excel e backup JSON. Il calendario iCalendar è nello scadenzario.
 - Per l’installazione su Android usa Chrome, menu **Aggiungi a schermata Home**, poi **Installa**. Su PC usa l’icona di installazione in Chrome o Edge. Attendi **Disponibile offline** prima di scollegarti. I dati personali risiedono in IndexedDB nel browser, senza cifratura applicativa. I file esportati contengono dati personali.
 
 ## Documenti offline e aggiornamenti
 
-La prima installazione salva circa 4,1 MB per interfaccia, carta indicativa, calcoli ed esportazioni. In **Regole e fonti → Fonti offline** puoi scaricare le 77 fonti (29,8 MB) e, separatamente, i 9 documenti F01 (3,0 MB). Per un singolo file usa **Scarica offline** accanto al nome nell’archivio. I collegamenti ai siti ufficiali richiedono la connessione.
+La prima installazione salva circa 4,2 MB per interfaccia, carta indicativa, calcoli ed esportazioni. In **Regole e fonti → Fonti offline** puoi scaricare le 77 fonti (29,8 MB) e, separatamente, i 9 documenti F01 (3,0 MB). Per un singolo file usa **Scarica offline** accanto al nome nell’archivio. I collegamenti ai siti ufficiali richiedono la connessione.
 
 Resta nella sezione fino a download completato. Se interrompi, riprendi dai file mancanti. Puoi rimuovere le copie in qualsiasi momento senza perdere le pratiche. Gli aggiornamenti conservano le copie facoltative con la stessa impronta. Chi aggiorna da F02 deve scegliere nuovamente i documenti da mantenere.
 
@@ -38,9 +42,13 @@ npm run preview
 
 Per usare Chromium di sistema su Linux esegui `CHROMIUM=/usr/bin/chromium npm run e2e`. Per lo sviluppo interattivo esegui `npm run dev`. Il service worker viene generato solo nella build di produzione. Non aprire il file HTML direttamente dal disco.
 
+Per rigenerare le evidenze usa `EVIDENZE_F06=EVIDENZE_F06 npm run e2e`. Per provare l’aggiornamento compila separatamente la revisione precedente e usa `PREVIOUS_DIST=/percorso/vecchia/dist node scripts/test-update.mjs`.
+
+Lo stradario locale è l’estratto G674 dell’[archivio ANNCSU del 28 gennaio 2025, Agenzia delle Entrate e Istat, tramite onData](https://github.com/ondata/archivio_anncsu/tree/main/output). Per rigenerarlo usa Python con DuckDB e `python3 scripts/strade.py /percorso/INDIR_ITA_20250128.parquet`. Le coordinate disponibili provengono dalla rubrica e, su richiesta, dal servizio [Photon](https://photon.komoot.io/) basato su OpenStreetMap.
+
 ## Pubblicazione su GitHub Pages
 
-In **Settings → Pages → Build and deployment → Source** seleziona **GitHub Actions**. Il [workflow](.github/workflows/pages.yml) verifica le pull request verso `main`. Pubblica la cartella `dist` solo da `main`, dopo il superamento dei controlli, con il percorso `/PINEROLO_AFFITTI/`. La selezione della sorgente da sola non pubblica la pull request.
+In **Settings → Pages → Build and deployment → Source** seleziona **GitHub Actions**. Il [workflow](.github/workflows/pages.yml) verifica le pull request verso `main` e `codex/f02-applicazione`. Pubblica la cartella `dist` solo da `main`, dopo il superamento dei controlli, con il percorso `/PINEROLO_AFFITTI/`. La selezione della sorgente da sola non pubblica la pull request.
 
 ## Documentazione di progetto
 
