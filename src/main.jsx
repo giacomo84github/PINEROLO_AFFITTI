@@ -32,6 +32,7 @@ import { compare } from "./finance.js";
 import { exportFile, download } from "./export.js";
 import { list, remove, save, validate } from "./storage.js";
 import { Home, Rent, Taxes, Compare } from "./Results.jsx";
+import { android, androidLinks } from "./android.js";
 import "./style.css";
 
 const section = (load, name) =>
@@ -80,12 +81,17 @@ function Practices() {
   return (
     <Page
       title="Le mie pratiche"
-      sub="Dati locali nel browser di questo dispositivo."
+      sub={
+        android
+          ? "Le pratiche sono salvate in questa app sul dispositivo."
+          : "Dati locali nel browser di questo dispositivo."
+      }
     >
       <Card title="Archivio locale">
         <p>
-          I dati non sono cifrati. Usa un dispositivo personale. Se cancelli i
-          dati del sito perderai le pratiche. Conserva una copia JSON al sicuro.
+          L’app non cifra le pratiche. Usa un dispositivo personale. Se cancelli
+          i dati {android ? "dell’app o la disinstalli" : "del sito"} perderai
+          le pratiche. Conserva una copia JSON al sicuro.
         </p>
         <div className="row">
           <button onClick={() => reset()}>
@@ -155,46 +161,58 @@ function Practices() {
           </div>
         ))}
       </Card>
-      <Card title="App e dati offline">
-        <p>
-          {offline
-            ? "Calcoli, mappa e strumenti di esportazione disponibili offline."
-            : "Per la prima installazione è necessaria la connessione e la versione pubblicata in HTTPS."}{" "}
-          In Chrome su Android apri il menu e scegli “Aggiungi a schermata
-          Home”. Su PC usa l’icona di installazione nella barra degli indirizzi.
-        </p>
-        <a href="#fonti">Scegli le fonti da conservare offline</a>
-        <div className="row">
-          {install && (
+      {android ? (
+        <Card title="Android · App e dati offline">
+          <p>
+            Calcoli, carta delle zone ed esportazioni sono inclusi nell’app. Per
+            aggiornare, installa il nuovo APK senza disinstallare quello
+            attuale. Prima di cambiare telefono esporta ogni pratica in JSON.
+          </p>
+          <a href="#fonti">Scegli le fonti da conservare offline</a>
+        </Card>
+      ) : (
+        <Card title="App e dati offline">
+          <p>
+            {offline
+              ? "Calcoli, mappa e strumenti di esportazione disponibili offline."
+              : "Per la prima installazione è necessaria la connessione e la versione pubblicata in HTTPS."}{" "}
+            In Chrome su Android apri il menu e scegli “Aggiungi a schermata
+            Home”. Su PC usa l’icona di installazione nella barra degli
+            indirizzi.
+          </p>
+          <a href="#fonti">Scegli le fonti da conservare offline</a>
+          <div className="row">
+            {install && (
+              <button
+                onClick={() => {
+                  install.prompt();
+                  setInstall(null);
+                }}
+              >
+                Installa applicazione
+              </button>
+            )}
             <button
-              onClick={() => {
-                install.prompt();
-                setInstall(null);
+              onClick={async () => {
+                try {
+                  const reg = await navigator.serviceWorker.getRegistration();
+                  if (!reg) throw Error();
+                  await reg.update();
+                  notify(
+                    "Controllo eseguito. Dopo il download ricarica la pagina per usare eventuali aggiornamenti.",
+                  );
+                } catch {
+                  notify(
+                    "Aggiornamento non disponibile. Verifica la connessione.",
+                  );
+                }
               }}
             >
-              Installa applicazione
+              Controlla aggiornamenti
             </button>
-          )}
-          <button
-            onClick={async () => {
-              try {
-                const reg = await navigator.serviceWorker.getRegistration();
-                if (!reg) throw Error();
-                await reg.update();
-                notify(
-                  "Controllo eseguito. Dopo il download ricarica la pagina per usare eventuali aggiornamenti.",
-                );
-              } catch {
-                notify(
-                  "Aggiornamento non disponibile. Verifica la connessione.",
-                );
-              }
-            }}
-          >
-            Controlla aggiornamenti
-          </button>
-        </div>
-      </Card>
+          </div>
+        </Card>
+      )}
     </Page>
   );
 }
@@ -207,7 +225,7 @@ function App() {
     [open, menu] = useState(false),
     [exporting, show] = useState(false),
     [msg, notify] = useState("");
-  const [offline, ready] = useState(false),
+  const [offline, ready] = useState(android),
     [install, setInstall] = useState(null);
   const dialog = useRef(),
     drawer = useRef();
@@ -246,13 +264,18 @@ function App() {
       .catch(() =>
         notify("Cartografia non disponibile. Seleziona la zona manualmente."),
       );
-    if (import.meta.env.PROD && "serviceWorker" in navigator)
+    const cleanup = android && androidLinks(notify);
+    if (!android && import.meta.env.PROD && "serviceWorker" in navigator)
       navigator.serviceWorker
         .register("./sw.js")
         .then(() => navigator.serviceWorker.ready)
         .then(() => ready(true))
         .catch(() => notify("Cache offline non disponibile"));
-    return () => window.removeEventListener("hashchange", change);
+    return () => {
+      window.removeEventListener("hashchange", change);
+      window.removeEventListener("beforeinstallprompt", prompt);
+      if (cleanup) cleanup();
+    };
   }, []);
   useEffect(() => {
     if (!dirty) return;

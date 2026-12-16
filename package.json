@@ -6,6 +6,8 @@
     "dev": "vite",
     "test": "node --test test/*.test.js",
     "build": "vite build && node scripts/offline.js",
+    "build:android": "vite build --mode android --outDir android/build/www && node scripts/offline.js --android",
+    "apk": "bash android/build.sh",
     "preview": "vite preview",
     "e2e": "playwright test"
   },

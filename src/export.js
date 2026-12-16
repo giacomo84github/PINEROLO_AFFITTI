@@ -1,3 +1,4 @@
+import { android, saveAndroid } from "./android.js";
 import { zipSync, strToU8 } from "fflate";
 import {
   comparison,
@@ -13,7 +14,9 @@ import {
 import { calendar, days } from "./dates.js";
 import { D, types, K } from "./model.js";
 export function download(name, content, type) {
-  const url = URL.createObjectURL(new Blob([content], { type }));
+  const blob = new Blob([content], { type });
+  if (android) return saveAndroid(name, blob);
+  const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
   a.download = name;
@@ -311,5 +314,9 @@ export async function exportFile(kind, p, r) {
       styles: { fontSize: 9, cellPadding: name === "Confronto" ? 1.8 : 2.2 },
     });
   });
-  doc.save("pinerolo-affitti.pdf");
+  return download(
+    "pinerolo-affitti.pdf",
+    doc.output("arraybuffer"),
+    "application/pdf",
+  );
 }
