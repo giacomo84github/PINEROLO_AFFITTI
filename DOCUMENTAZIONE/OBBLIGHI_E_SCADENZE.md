@@ -19,7 +19,7 @@ Simboli usati nella colonna "Chi":
 |---|---|---|---|---|---|
 | 1 | Disporre di un **APE** valido e riportare l'indice di prestazione energetica negli annunci | L | tutti | D.Lgs. 192/2005 art. 6 c. 8 | CERTA |
 | 2 | Consegnare al conduttore informazioni e copia dell'APE | L | tutti (nuove locazioni) | D.Lgs. 192/2005 art. 6 c. 2 | CERTA |
-| 3 | Verificare la **zona**, misurare le **superfici nette** e individuare gli **elementi** dell'All. 1 | L e C | CON | Accordo, capp. I e IX | CERTA |
+| 3 | Verificare la **zona** (scelta manuale sulla mappa dell'All. 0; nei casi dubbi conferma del Comune o di un'associazione), misurare le **superfici nette** e individuare gli **elementi** dell'All. 1 | L e C | CON | Accordo, capp. I e IX | CERTA |
 | 4 | Raccogliere la documentazione delle maggiorazioni: fatture di ristrutturazione (c), fatture e foto dell'arredo (e), certificato di agibilità o titolo edilizio per la data di costruzione (b), APE (d), documentazione degli interventi 21, 22, 23 | L | CON | Accordo, cap. IX e All. 1 | CERTA |
 | 5 | Usare **esclusivamente il contratto tipo** dell'All. 3 | L e C | CON | Accordo, cap. I F-1; DM art. 1 c. 10 | CERTA |
 | 6 | Indicare in contratto i mq utili e il valore €/mq applicato (invito) | L e C | CON | Accordo, C-2 | CERTA (raccomandazione) |

@@ -58,7 +58,7 @@ Fase successiva: F02, sviluppo a cura di Codex. Questa fase non ha prodotto codi
 Le scelte che incidono di più sul canone o sulle imposte sono:
 
 - Q-02: attestazione da una o due organizzazioni. Impostazione predefinita: due.
-- Q-05: zone senza elenco viario. La mappa va digitalizzata.
+- Q-05: zone senza elenco viario. La mappa va digitalizzata. *(Superato dalla variazione V-01 del 16/12/2026: zona a selezione manuale, vedi sotto.)*
 - Q-06: base e discontinuità della maggiorazione a).
 - Q-07: elemento 6 e regola k).
 - Q-08: elemento 17 e lettera e).
@@ -83,7 +83,7 @@ Il concordato offre al conduttore una detrazione maggiore e una durata minima vi
 
 ## 5. Limiti della fase
 
-- **Cartografia.** La mappa ufficiale è un'immagine raster e l'elenco viario non è pubblicato. La descrizione delle zone è indicativa. La digitalizzazione dei poligoni, con verifica umana, è la prima attività di F02.
+- **Cartografia.** La mappa ufficiale è un'immagine raster e l'elenco viario non è pubblicato. La descrizione delle zone è indicativa. La digitalizzazione dei poligoni, con verifica umana, è la prima attività di F02. *(Superato dalla variazione V-01 del 16/12/2026.)*
 - **Fonti non acquisite.**
   - Risoluzione AE 31/E/2018 e nota MIT del 2018 sull'attestazione.
   - Istruzioni della dichiarazione IMU (DM 29/07/2022).
@@ -99,7 +99,7 @@ Il concordato offre al conduttore una detrazione maggiore e una durata minima vi
 1. Implementare il motore di calcolo come modulo puro e deterministico, in aritmetica decimale, con i parametri in file JSON versionati (`valido_dal` / `valido_al` / `fonte`).
 2. Far passare **tutti** i casi di `CASI_TEST.md`, incluso il controllo incrociato sulle 6.144 righe ammissibili della matrice (TC-MAT).
 3. Implementare le impostazioni predefinite e le alternative delle questioni aperte come opzioni, con un avviso nell'interfaccia.
-4. Digitalizzare le zone (GeoJSON) e aggiungere almeno 20 casi di prova sulle zone, verificati da due persone.
+4. Digitalizzare le zone (GeoJSON) e aggiungere almeno 20 casi di prova sulle zone, verificati da due persone. *(Superato dalla variazione V-01 del 16/12/2026.)*
 5. Mostrare per ogni risultato le regole `R-…` applicate e i collegamenti alle fonti in `FONTI/`.
 6. PWA offline-first, dati solo sul dispositivo, attribuzione OSM.
 
@@ -109,3 +109,16 @@ Il concordato offre al conduttore una detrazione maggiore e una durata minima vi
 - I valori attesi dei casi di prova sono stati calcolati con un'implementazione di riferimento indipendente in aritmetica decimale e ricontrollati a mano per i casi TC-SUP-01, TC-CAN-01, TC-CED-01, TC-IMU-01..04 e TC-RED-01.
 - Le date (giorni della settimana, anni bisestili, fine mese) sono state verificate con il calendario.
 - I file in `FONTI/` sono stati scaricati dai siti ufficiali e controllati: i PDF sono validi e i testi estraibili. L'impronta SHA-256 di ogni file è nell'inventario.
+
+## 7. Aggiornamento del 16/12/2026 — variazione V-01 (zona)
+
+Dopo il collaudo F03 (anomalia A-01: scarti di 80–120 m tra la mappa digitalizzata e il territorio), le correzioni F04 e la verifica F05, il committente ha modificato la regola cartografica:
+
+- Area 1 rossa (Centro), Area 2 blu (Semicentro), Area 3 grigia (Periferia);
+- selezione della zona esclusivamente manuale;
+- mappa, GPS e coordinate esclusivamente indicativi;
+- nessuna zona predefinita: senza scelta i concordati non si calcolano (E-ZONA);
+- eliminati il requisito di precisione di 5 m e l'avviso entro 25 m dal confine.
+
+Il dettaglio, l'elenco dei documenti aggiornati e il testo originario sono nella Specifica, §16. I punti di questo rapporto contrassegnati come superati restano per tracciabilità.
+

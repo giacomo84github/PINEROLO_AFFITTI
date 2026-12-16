@@ -91,10 +91,13 @@ Riepilogo:
 ## Q-05 — Elenco viario mancante e confini delle zone (A)
 
 - L'Accordo cita un "elenco viario" che non è pubblicato. La mappa è un raster senza riferimenti geografici e i confini passano anche a metà isolato.
-- **Impostazione predefinita.**
-  - Digitalizzazione dei poligoni con controllo di qualità (Specifica §3).
-  - Avviso entro 25 m dal confine.
-  - Nei casi dubbi, la zona con il **valore inferiore** (prudenza), con possibilità di scegliere l'altra dopo conferma esterna.
+- **Impostazione adottata (variazione V-01 del 16/12/2026, Specifica §3 e §16).**
+  - La zona è scelta **esclusivamente dall'utente**: Area 1 rossa (Centro), Area 2 blu (Semicentro), Area 3 grigia (Periferia, territorio senza campitura).
+  - **Nessuna zona predefinita.** Senza scelta i concordati non si calcolano (E-ZONA); il 4+4 sì.
+  - Mappa, confini digitalizzati, GPS e coordinate sono **solo indicativi**: posizionano un punto, non propongono né modificano la zona.
+  - Nei casi dubbi l'utente lascia la zona vuota e chiede conferma al Comune o a un'associazione firmataria.
+  - Nessuna alternativa configurabile: la questione resta aperta finché non è disponibile l'elenco viario.
+- **Impostazione originaria F01, superata.** Digitalizzazione dei poligoni con controllo di qualità (RMSE ≤ 5 m, doppia verifica umana); avviso entro 25 m dal confine (W-ZONA-CONFINE); nei casi dubbi la zona con il valore inferiore. Superata perché il collaudo F03 ha misurato scarti di 80–120 m tra mappa e territorio.
 - **Chi risolve.** Il Comune (Ufficio Casa o Urbanistica) o le associazioni firmatarie: richiesta dell'elenco viario o dello shapefile.
 
 ## Q-06 — Maggiorazione a): base di calcolo, discontinuità, fascia 80–80,40 (A)

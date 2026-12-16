@@ -138,8 +138,8 @@ Data di deposito dell'Accordo in Comune: il modulo IMU riporta 22/01/2025, la sc
 
 | Fonte | Motivo | Effetto |
 |---|---|---|
-| Elenco viario delle aree (Accordo, cap. I, A-1) | Non pubblicato sul sito del Comune | La zona si determina solo sulla mappa. Va digitalizzata o chiesta al Comune (Q-05) |
-| Mappa vettoriale o georeferenziata delle zone | Non disponibile, la mappa è un'immagine raster | La PWA richiede la digitalizzazione dei poligoni (attività F02, a cura di Codex o con verifica umana) |
+| Elenco viario delle aree (Accordo, cap. I, A-1) | Non pubblicato sul sito del Comune | La zona si sceglie a mano confrontando l'immobile con la mappa; nei casi dubbi va chiesta al Comune (Q-05; variazione V-01 del 16/12/2026) |
+| Mappa vettoriale o georeferenziata delle zone | Non disponibile, la mappa è un'immagine raster | Eventuali confini digitalizzati sono solo indicativi e non determinano la zona. Prima della variazione V-01 del 16/12/2026 era richiesta la digitalizzazione dei poligoni con verifica umana |
 | Risoluzione AE 31/E/2018 e nota MIT del 2018 sull'attestazione per i contratti non assistiti | Non acquisite dalla rete in questa sessione | Citate solo come riferimenti da verificare (Q-02) |
 | Decreto MEF 29/07/2022 e istruzioni della dichiarazione IMU | Non scaricati | Si applica il c. 768-bis (modello vigente nelle more del nuovo decreto) |
 | Delibera delle aliquote IMU 2027 | Non ancora pubblicata al 15/12/2026 | Q-01 |
