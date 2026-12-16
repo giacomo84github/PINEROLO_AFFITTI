@@ -4,6 +4,7 @@ Progetto: PINEROLO_AFFITTI. PWA (Android e PC) per la locazione abitativa nel Co
 Destinatario: il team di sviluppo (Codex), fase F02 e successive.
 Stato: specifica normativa, matematica e funzionale. **Non contiene codice applicativo.**
 Data di riferimento normativo: 15/12/2026.
+Aggiornamento: 16/12/2026, variazione V-01 (zona a selezione manuale, §3 e §16).
 
 Documenti collegati:
 
@@ -58,24 +59,27 @@ Regime fiscale: **solo cedolare secca** (art. 3 D.Lgs. 23/2011). Il regime IRPEF
 
 ## 3. Determinazione della zona (Accordo cap. I, A-1; All. 0)
 
-| Area | Nome nell'Accordo | Colore in mappa | Note |
+> **Variazione V-01 del 16/12/2026.** Questa sezione sostituisce la regola F01 originaria (geolocalizzazione con poligoni georeferenziati, RMSE ≤ 5 m, avviso entro 25 m dal confine, zona prudente predefinita). La decisione è del committente, dopo il collaudo F03 (anomalia A-01) e la verifica F05. Il testo originario è conservato al §16.
+
+| Area | Nome nell'Accordo | Colore | Note |
 |---|---|---|---|
-| 1 | Centro | rosso | — |
-| 2 | Semicentro | blu | La legenda della mappa riporta "SEMIPERIFERIA" (Q-03). L'app usa "Area 2 – Semicentro" e cita la discrepanza |
-| 3 | Periferia | nessuna evidenziazione | Tutto il territorio comunale non colorato |
+| 1 | Centro | **rossa** | campitura rossa della mappa |
+| 2 | Semicentro | **blu** | campitura blu. La legenda della mappa riporta "SEMIPERIFERIA" (Q-03). L'app usa "Area 2 – Semicentro" e cita la discrepanza |
+| 3 | Periferia | **grigia** | il resto del territorio comunale, privo di campitura nella mappa. Il grigio è il colore convenzionale dell'app |
 
-L'**elenco viario** citato dall'Accordo **non è pubblicato** (Q-05). La zona va quindi determinata in uno di questi modi:
+L'**elenco viario** citato dall'Accordo **non è pubblicato** (Q-05). La zona si determina quindi così:
 
-1. **Geolocalizzazione.** Si individua il punto dell'immobile tramite indirizzo, mappa o coordinate GPS e si verifica in quale poligono cade. I poligoni dell'Area 1 e dell'Area 2 vanno **digitalizzati in F02** dalla mappa ufficiale (`FONTI/01_.../All00_Mappa.pdf`, raster) con questi controlli:
-   - georeferenziazione su almeno 6 punti di controllo (incroci riconoscibili);
-   - errore quadratico medio ≤ 5 m;
-   - doppia verifica umana dei confini;
-   - poligoni pubblicati in GeoJSON con metadati sulla fonte.
-2. **Conferma dell'utente.** L'app mostra la mappa ufficiale ritagliata attorno al punto e chiede di confermare la zona. Se il punto dista meno di 25 m da un confine, la zona va segnalata come **incerta**. In quel caso si suggerisce la verifica presso un'associazione firmataria o il Comune. L'impostazione predefinita prudente usa la zona con i valori più bassi finché l'utente non conferma (Q-05).
+1. **Selezione esclusivamente manuale.** L'utente sceglie Area 1, Area 2 o Area 3 confrontando la posizione dell'immobile con la mappa ufficiale (`FONTI/01_comune_pinerolo_accordo_territoriale_2024/All00_Mappa.pdf`). È l'unico dato che determina i valori del canone. La scelta si può annullare.
+2. **Nessuna zona predefinita.** Una nuova pratica non ha zona. Finché l'utente non la sceglie:
+   - i canoni dei concordati (3+2, 4+2, 5+2, 6+2) non si calcolano: errore **E-ZONA**, senza minimo, massimo, proiezioni né bozza dell'All. 8, anche se è indicato un canone proposto;
+   - il 4+4 a canone libero si calcola, perché non dipende dalla zona.
+3. **Mappa, GPS e coordinate esclusivamente indicativi.** La mappa ufficiale, gli eventuali confini digitalizzati, il GPS, le coordinate inserite e il tocco sulla carta servono solo a mostrare un punto di riferimento. Non classificano l'immobile, non propongono una zona, non modificano la scelta dell'utente e non producono avvisi di vicinanza ai confini.
+4. **Nessun requisito di precisione cartografica.** Sono eliminati il requisito di georeferenziazione con errore quadratico medio ≤ 5 m, la doppia verifica umana dei confini come condizione di funzionamento e l'avviso entro 25 m dal confine (W-ZONA-CONFINE). L'app dichiara in modo permanente che confini e punto sono indicativi e che gli scarti possono arrivare a circa 150 m (il collaudo F03 ha misurato 80–120 m tra la carta e il territorio).
+5. **Casi dubbi.** Se l'immobile è vicino a un confine o la mappa non è chiara, l'utente lascia la zona vuota e chiede conferma al Comune o a un'associazione firmataria. L'app non applica una zona prudente al posto dell'utente.
 
 Descrizione delle aree, ricavata dall'esame visivo della mappa. È indicativa e non sostituisce la mappa.
 
-- **Area 1 (rosso)**:
+- **Area 1 (rossa)**:
   - centro storico (Piazza Vittorio Veneto, Piazza Cavour, Via Trieste, Piazza d'Armi);
   - la parte a sud di Corso Torino (Via Demo, Via Midana, Via Juvarra, Piazza Foro Boario, Via Bignone);
   - a nord fino a Via Paolo Boselli;
@@ -88,7 +92,7 @@ Descrizione delle aree, ricavata dall'esame visivo della mappa. È indicativa e 
   - Via Tommaso Giustetto ad Abbadia;
   - a sud-est: Via Vigone, Via Vecchia di Buriasco, Stradale Poirino, Via Marino, Corso della Costituzione, Via Torrente Lemina;
   - **Gerbido di Riva**: Via Madre Teresa di Calcutta, Via Sapelli.
-- **Area 3**: tutto il resto del territorio comunale, comprese le frazioni collinari e di pianura non colorate.
+- **Area 3 (grigia)**: tutto il resto del territorio comunale, comprese le frazioni collinari e di pianura non colorate.
 
 I ritagli di lavoro sono in `FONTI/08_elaborazioni_cartografiche/Mappa_zone_*.jpg`.
 
@@ -556,7 +560,7 @@ Esempio di riferimento (TC-FIS-01 e 02), concordato 3+2 contro libero a 650 €:
 | ID | Modulo | Descrizione |
 |---|---|---|
 | F-01 | Anagrafica dell'immobile | Indirizzo, coordinate, dati catastali (categoria, rendita per abitazione e pertinenze), quote dei comproprietari |
-| F-02 | Zona | Geolocalizzazione e poligoni, conferma, avviso vicino ai confini (§3) |
+| F-02 | Zona | Selezione manuale fra Area 1 rossa, Area 2 blu e Area 3 grigia, senza zona predefinita; mappa, GPS e coordinate solo indicativi (§3, variazione V-01 del 16/12/2026) |
 | F-03 | Superfici | Inserimento per categoria, calcolo di S_conv e S_mq, avvisi (§4.2–4.3) |
 | F-04 | Dotazioni | Checklist dei 23 elementi con regole di alternatività ed esclusione, calcolo di P, N e subfascia (§4.4–4.5) |
 | F-05 | Maggiorazioni | Selezione di b–j con verifica dei presupposti (date, soglie di spesa, compatibilità) (§4.8) |
@@ -575,7 +579,7 @@ Esempio di riferimento (TC-FIS-01 e 02), concordato 3+2 contro libero a 650 €:
 - Installabile (manifest e service worker), funzionante offline. Interfaccia in italiano. Layout responsive per telefono Android e desktop.
 - Accessibilità WCAG 2.1 AA.
 - **Privacy**: i dati restano sul dispositivo (IndexedDB). Nessun invio a server senza consenso esplicito.
-- La geocodifica online richiede consenso e va fatta preferibilmente con un servizio che consenta l'uso; in alternativa, inserimento manuale delle coordinate.
+- La geocodifica online richiede consenso e va fatta preferibilmente con un servizio che consenta l'uso; in alternativa, inserimento manuale delle coordinate. Il punto ottenuto è solo indicativo e non determina la zona (§3).
 - Motore di calcolo deterministico e separato dall'interfaccia, testabile con i casi di `CASI_TEST.md`.
 - Dati normativi in file versionati con `valido_dal` e `valido_al`, `fonte` e `sha256` della fonte.
 - Avvisi standard: "Stima non vincolante; il canone concordato richiede l'attestazione delle associazioni firmatarie".
@@ -594,7 +598,7 @@ Esempio di riferimento (TC-FIS-01 e 02), concordato 3+2 contro libero a 650 €:
 | E-FUORI-AMBITO | errore | Contratto, locatore o immobile fuori ambito (§1.2) |
 | W-ECCEDENTE | avviso grave | Canone proposto > massimo |
 | W-INFERIORE | avviso | Canone proposto < minimo |
-| W-ZONA-CONFINE | avviso | Punto entro 25 m da un confine di zona |
+| E-ZONA | errore | Concordato senza zona scelta dall'utente: canone non calcolato (§3). Sostituisce W-ZONA-CONFINE, soppresso con la variazione V-01 del 16/12/2026 |
 | W-SUP-NONMONO | informativo | S_conv vicino alle soglie 41 o 51 (effetto non monotono) |
 | W-CERT-BILATERALE | informativo | Scelte che richiedono la certificazione bilaterale |
 | W-APE-ASSENTE | avviso | APE mancante: −5% applicato e sanzioni D.Lgs. 192/2005 |
@@ -608,7 +612,7 @@ Esempio di riferimento (TC-FIS-01 e 02), concordato 3+2 contro libero a 650 €:
 ```json
 {
   "pratica": {
-    "immobile": {"indirizzo": "", "lat": 0, "lon": 0, "zona": 1, "zona_confermata": true,
+    "immobile": {"indirizzo": "", "lat": 0, "lon": 0, "zona": null,
                   "catasto": [{"categoria": "A/2", "rendita": 0, "tipo": "abitazione"}],
                   "anno_costruzione": 0, "classe_energetica": "D"},
     "superfici": {"alloggio": 0, "mansarda_alta": 0, "mansarda_bassa": 0, "box": 0,
@@ -630,6 +634,60 @@ Esempio di riferimento (TC-FIS-01 e 02), concordato 3+2 contro libero a 650 €:
 ## 15. Tracciabilità con le questioni aperte
 
 Tutte le impostazioni predefinite interpretative sono elencate in `QUESTIONI_NORMATIVE_APERTE.md`, ciascuna con l'alternativa e l'effetto economico. Codex deve implementarle come opzioni configurabili, con l'impostazione predefinita indicata.
+
+---
+
+## 16. Registro delle variazioni della specifica
+
+| ID | Data | Origine | Contenuto | Documenti modificati |
+|---|---|---|---|---|
+| V-01 | 16/12/2026 | Collaudo F03 (anomalia A-01, grave), correzioni F04, verifica F05; decisione del committente | La zona si sceglie esclusivamente a mano: Area 1 rossa (Centro), Area 2 blu (Semicentro), Area 3 grigia (Periferia). Nessuna zona predefinita: senza scelta i concordati restano sospesi (E-ZONA). Mappa, confini digitalizzati, GPS e coordinate sono solo indicativi. Eliminati il requisito RMSE ≤ 5 m, la doppia verifica umana come condizione, l'avviso W-ZONA-CONFINE entro 25 m e la zona prudente predefinita | `SPECIFICA_FUNZIONALE.md` §3, §13.1 (F-02), §13.2, §13.3, §14; `MATRICE_REGOLE_NORMATIVE.tsv` (R-ZON-01, R-ZON-02); `QUESTIONI_NORMATIVE_APERTE.md` (Q-05); `CASI_TEST.md` §11 (TC-ZON-01…03); `FONTI_NORMATIVE.md` §2; `OBBLIGHI_E_SCADENZE.md` (riga 3); `RAPPORTO_F01.md` |
+
+Non cambiano i valori del canone per zona, le 105 regole come numero e identificativi, le 25 questioni, i 125 casi di prova come identificativi e la matrice delle combinazioni.
+
+### 16.1 Testo originario del §3 (F01, 15/12/2026), superato dalla V-01
+
+Il testo seguente è conservato solo per tracciabilità. Non è più in vigore.
+
+> **3. Determinazione della zona (Accordo cap. I, A-1; All. 0)**
+>
+> | Area | Nome nell'Accordo | Colore in mappa | Note |
+> |---|---|---|---|
+> | 1 | Centro | rosso | — |
+> | 2 | Semicentro | blu | La legenda della mappa riporta "SEMIPERIFERIA" (Q-03). L'app usa "Area 2 – Semicentro" e cita la discrepanza |
+> | 3 | Periferia | nessuna evidenziazione | Tutto il territorio comunale non colorato |
+>
+> L'**elenco viario** citato dall'Accordo **non è pubblicato** (Q-05). La zona va quindi determinata in uno di questi modi:
+>
+> 1. **Geolocalizzazione.** Si individua il punto dell'immobile tramite indirizzo, mappa o coordinate GPS e si verifica in quale poligono cade. I poligoni dell'Area 1 e dell'Area 2 vanno **digitalizzati in F02** dalla mappa ufficiale (`FONTI/01_.../All00_Mappa.pdf`, raster) con questi controlli:
+>    - georeferenziazione su almeno 6 punti di controllo (incroci riconoscibili);
+>    - errore quadratico medio ≤ 5 m;
+>    - doppia verifica umana dei confini;
+>    - poligoni pubblicati in GeoJSON con metadati sulla fonte.
+> 2. **Conferma dell'utente.** L'app mostra la mappa ufficiale ritagliata attorno al punto e chiede di confermare la zona. Se il punto dista meno di 25 m da un confine, la zona va segnalata come **incerta**. In quel caso si suggerisce la verifica presso un'associazione firmataria o il Comune. L'impostazione predefinita prudente usa la zona con i valori più bassi finché l'utente non conferma (Q-05).
+>
+> Descrizione delle aree, ricavata dall'esame visivo della mappa. È indicativa e non sostituisce la mappa.
+>
+> - **Area 1 (rosso)**:
+>   - centro storico (Piazza Vittorio Veneto, Piazza Cavour, Via Trieste, Piazza d'Armi);
+>   - la parte a sud di Corso Torino (Via Demo, Via Midana, Via Juvarra, Piazza Foro Boario, Via Bignone);
+>   - a nord fino a Via Paolo Boselli;
+>   - l'asse di Via Saluzzo, San Leonardo Murialdo, Via Puccini, Via Carducci fino a Via Toscanini;
+>   - il nucleo di **Abbadia Alpina** (Via Nazionale, Via Grosso, Via Valmaggi);
+>   - il nucleo di **Riva** (Corso Torino, Via Maestra, Via Monte Albergian, Via Vandalino, Via Fornaci, Via Aurora).
+> - **Area 2 (blu)**:
+>   - a nord: Via Martiri del XXI, Via Papa Giovanni XXIII, Borgo Losano, Via Santa Lucia, Strada Serena, la zona della stazione e Piazza Europa;
+>   - a ovest: Stradale Fenestrelle, Via Brigata Cagliari, l'area dell'ospedale, San Maurizio, San Michele, Tabona, Via Luigi Einaudi, Via Novarea, Via Asiago;
+>   - Via Tommaso Giustetto ad Abbadia;
+>   - a sud-est: Via Vigone, Via Vecchia di Buriasco, Stradale Poirino, Via Marino, Corso della Costituzione, Via Torrente Lemina;
+>   - **Gerbido di Riva**: Via Madre Teresa di Calcutta, Via Sapelli.
+> - **Area 3**: tutto il resto del territorio comunale, comprese le frazioni collinari e di pianura non colorate.
+
+Elementi originari superati in altri punti della specifica:
+
+- §13.1, F-02: "Geolocalizzazione e poligoni, conferma, avviso vicino ai confini (§3)".
+- §13.3: "W-ZONA-CONFINE | avviso | Punto entro 25 m da un confine di zona".
+- §14: `"zona": 1, "zona_confermata": true`.
 
 ---
 

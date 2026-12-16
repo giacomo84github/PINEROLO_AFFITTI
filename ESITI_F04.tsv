@@ -1,0 +1,278 @@
+id	descrizione_storica_F03	esito_F03_772c438	riscontro_F04_1770dec	nota_F04
+CDX-001	TC-SUP-01	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-002	TC-SUP-02	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-003	TC-SUP-03	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-004	TC-SUP-04	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-005	TC-SUP-05	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-006	TC-SUP-06	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-007	TC-SUP-07	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-008	TC-SUP-08	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-009	TC-SUP-09	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-010	TC-SUP-10	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-011	TC-SUP-11	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-012	TC-SUP-12	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-013	TC-SUP-13	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-014	TC-SUP-14	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-015	TC-SUP-15	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-016	TC-SUP-T1	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-017	TC-SUP-T2	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-018	TC-SUP-T3	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-019	TC-SUP-T4	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-020	TC-SUP-T5	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-021	TC-PUN-01	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-022	TC-PUN-02	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-023	TC-PUN-03	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-024	TC-PUN-04	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-025	TC-PUN-05	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-026	TC-PUN-06	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-027	TC-PUN-07	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-028	TC-PUN-08	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-029	TC-PUN-09	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-030	TC-PUN-10a	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-031	TC-PUN-10b	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-032	TC-PUN-11	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-033	TC-PUN-12	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-034	TC-PUN-13	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-035	TC-PUN-14	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-036	TC-PUN-15	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-037	TC-CAN-01	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-038	TC-CAN-02	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-039	TC-CAN-03	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-040	TC-CAN-04	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-041	TC-CAN-07	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-042	TC-CAN-09	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-043	TC-CAN-11	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-044	TC-CAN-12	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-045	TC-CAN-05	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-046	TC-CAN-06	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-047	TC-CAN-10	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-048	TC-CAN-13	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-049	TC-CAN-14	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-050	TC-CAN-08a	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-051	TC-CAN-08b	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-052	TC-CAN-08c	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-053	TC-CAN-08d	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-054	TC-ERR-01	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-055	TC-ERR-02	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-056	TC-ERR-03	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-057	TC-ERR-04	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-058	TC-ERR-05	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-059	TC-ERR-06	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-060	TC-ERR-07	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-061	TC-ERR-08	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-062	TC-ERR-09	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-063	TC-ERR-10	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-064	TC-ERR-11	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-065	TC-ERR-12	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-066	TC-CED-01	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-067	TC-CED-02	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-068	TC-CED-03	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-069	TC-CED-04	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-070	TC-CED-05a	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-071	TC-CED-05b	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-072	TC-CED-05c	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-073	TC-CED-06	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-074	TC-CED-07	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-075	TC-CED-08	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-076	TC-IMU-01	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-077	TC-IMU-02	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-078	TC-IMU-03	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-079	TC-IMU-04	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-080	TC-IMU-05	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-081	TC-IMU-06	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-082	TC-IMU-07	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-083	TC-IMU-08	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-084	TC-IMU-09	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-085	TC-IMU-10	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-086	TC-DET-01	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-087	TC-DET-02	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-088	TC-DET-03	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-089	TC-DET-04	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-090	TC-DET-05	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-091	TC-DET-06	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-092	TC-DET-07	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-093	TC-DET-08	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-094	TC-DET-09	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-095	TC-DET-10	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-096	TC-DET-11	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-097	TC-DET-12	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-098	TC-DAT-01	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-099	TC-DAT-02	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-100	TC-DAT-03	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-101	TC-DAT-04	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-102	TC-DAT-05	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-103	TC-DAT-06	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-104	TC-DAT-07	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-105	TC-DAT-08	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-106	TC-DAT-09	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-107	TC-DAT-10	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-108	TC-RED-01	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-109	TC-RED-02	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-110	TC-RED-03	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-111	TC-RED-04	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-112	TC-RED-05	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-113	TC-RED-06	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-114	TC-RED-07	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-115	TC-MAT-01	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-116	TC-MAT-02	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-117	TC-MAT-03	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-118	TC-MAT-04	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-119	TC-MAT-05	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-120	TC-MAT-06	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-121	TC-MAT-07	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-122	TC-MAT-08	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-123	TC-ZON-01	PASS	STORICO	Asserzione originale su geometria F02 isolata in test/geo-f02.js. Controlli attivi in A-01 e A-02.
+CDX-124	TC-ZON-02	PASS	STORICO	Asserzione originale su geometria F02 isolata in test/geo-f02.js. Controlli attivi in A-01 e A-02.
+CDX-125	TC-ZON-03	PASS	STORICO	Asserzione originale su geometria F02 isolata in test/geo-f02.js. Controlli attivi in A-01 e A-02.
+CDX-126	Copertura esatta degli ID Opus	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-127	Mappa · 100,290	PASS	STORICO	Asserzione originale su geometria F02 isolata in test/geo-f02.js. Controlli attivi in A-01 e A-02.
+CDX-128	Mappa · 1450,130	PASS	STORICO	Asserzione originale su geometria F02 isolata in test/geo-f02.js. Controlli attivi in A-01 e A-02.
+CDX-129	Mappa · 850,160	PASS	STORICO	Asserzione originale su geometria F02 isolata in test/geo-f02.js. Controlli attivi in A-01 e A-02.
+CDX-130	Mappa · 500,450	PASS	STORICO	Asserzione originale su geometria F02 isolata in test/geo-f02.js. Controlli attivi in A-01 e A-02.
+CDX-131	Mappa · 675,393	PASS	STORICO	Asserzione originale su geometria F02 isolata in test/geo-f02.js. Controlli attivi in A-01 e A-02.
+CDX-132	Mappa · 718,50	PASS	STORICO	Asserzione originale su geometria F02 isolata in test/geo-f02.js. Controlli attivi in A-01 e A-02.
+CDX-133	Mappa · 800,510	PASS	STORICO	Asserzione originale su geometria F02 isolata in test/geo-f02.js. Controlli attivi in A-01 e A-02.
+CDX-134	Mappa · 1070,350	PASS	STORICO	Asserzione originale su geometria F02 isolata in test/geo-f02.js. Controlli attivi in A-01 e A-02.
+CDX-135	Mappa · 1350,300	PASS	STORICO	Asserzione originale su geometria F02 isolata in test/geo-f02.js. Controlli attivi in A-01 e A-02.
+CDX-136	Mappa · 300,490	PASS	STORICO	Asserzione originale su geometria F02 isolata in test/geo-f02.js. Controlli attivi in A-01 e A-02.
+CDX-137	Mappa · 300,302	PASS	STORICO	Asserzione originale su geometria F02 isolata in test/geo-f02.js. Controlli attivi in A-01 e A-02.
+CDX-138	Mappa · 600,119	PASS	STORICO	Asserzione originale su geometria F02 isolata in test/geo-f02.js. Controlli attivi in A-01 e A-02.
+CDX-139	Mappa · 650,117	PASS	STORICO	Asserzione originale su geometria F02 isolata in test/geo-f02.js. Controlli attivi in A-01 e A-02.
+CDX-140	Mappa · 810,49	PASS	STORICO	Asserzione originale su geometria F02 isolata in test/geo-f02.js. Controlli attivi in A-01 e A-02.
+CDX-141	Mappa · 705,443	PASS	STORICO	Asserzione originale su geometria F02 isolata in test/geo-f02.js. Controlli attivi in A-01 e A-02.
+CDX-142	Mappa · 820,390	PASS	STORICO	Asserzione originale su geometria F02 isolata in test/geo-f02.js. Controlli attivi in A-01 e A-02.
+CDX-143	Mappa · 1420,165	PASS	STORICO	Asserzione originale su geometria F02 isolata in test/geo-f02.js. Controlli attivi in A-01 e A-02.
+CDX-144	Mappa · 1500,81	PASS	STORICO	Asserzione originale su geometria F02 isolata in test/geo-f02.js. Controlli attivi in A-01 e A-02.
+CDX-145	Mappa · 1618,166	PASS	STORICO	Asserzione originale su geometria F02 isolata in test/geo-f02.js. Controlli attivi in A-01 e A-02.
+CDX-146	Mappa · 133,326	PASS	STORICO	Asserzione originale su geometria F02 isolata in test/geo-f02.js. Controlli attivi in A-01 e A-02.
+CDX-147	Mappa · 897,310	PASS	STORICO	Asserzione originale su geometria F02 isolata in test/geo-f02.js. Controlli attivi in A-01 e A-02.
+CDX-148	Mappa · 374,430	PASS	STORICO	Asserzione originale su geometria F02 isolata in test/geo-f02.js. Controlli attivi in A-01 e A-02.
+CDX-149	Prodotto cartesiano, esclusioni, aliquote e intervalli per tutte le zone	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-150	Arrotondamento F24, TIR, Pasquetta	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-151	Ipotesi prudenti e alternative esplicite	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-152	Il canone eccedente non entra nel confronto né nella bozza	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-153	Input fuori ambito e importazione non attendibile	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-154	Fisco · anno parziale, mesi senza residenza e calcolo di cassa	PASS	OK	Node 24.22.3 e 22.24.0.
+CDX-155	Le 77 fonti sono integre e l’elenco contiene 33 uffici con coordinate	PASS	OK	Node 24.22.3 e 22.24.0.
+E2E-01	Pratica, navigazione, salvataggio, esportazioni e avvio offline [PC 1366×900]	PASS	OK	Chromium, test/app.spec.js.
+E2E-02	Da pratica vuota a calcolo e ripristino JSON [PC 1366×900]	PASS	OK	Chromium, test/app.spec.js.
+E2E-03	Pratica, navigazione, salvataggio, esportazioni e avvio offline [Android simulato 390×844]	PASS	OK	Chromium, test/app.spec.js.
+E2E-04	Da pratica vuota a calcolo e ripristino JSON [Android simulato 390×844]	PASS	OK	Chromium, test/app.spec.js.
+BLD-01	npm ci + npm run build (vite + scripts/offline.js)	PASS	OK	npm ci e build di produzione. 22 risorse di base e 86 file facoltativi.
+CI-01	"Job ""verifica"" sul commit 772c438 (npm test, build, e2e su Node 24)"	PASS	OK	GitHub Actions 49673331803, verifica su Node 24.
+CI-02	"Job ""pubblica"" su PR"	PASS	OK	GitHub Actions 49673331803, pubblicazione esclusa dalla PR.
+IND-FUZZ-01	Confronto casuale di 20.000 pratiche (superfici, punteggio, subfascia, zona, durata, classe energetica) con motore di riferimento a interi scritto dalla specifica F01	PASS	AGGIORNATO	4.307 differenze su 20.000 con il riferimento originale. Zero applicando il vincolo 14/13 a parità di dati.
+IND-FUZZ-00	Prima esecuzione del confronto con arrotondamento binario nel riferimento	PASS	STORICO	Riprodotte le 1.771 differenze di arrotondamento binario con il codice 772c438. Usati centesimi interi nel confronto.
+IND-ACC-01	acconto: 51,65 esente	PASS	OK	probes.mjs invariato.
+IND-ACC-02	acconto: 51,66 unico novembre	PASS	OK	probes.mjs invariato.
+IND-ACC-03	acconto: 257,51 unico novembre	PASS	OK	probes.mjs invariato.
+IND-ACC-04	acconto: 257,52 40/60	PASS	OK	probes.mjs invariato.
+IND-ACC-05	acconto ISA 50/50	PASS	OK	probes.mjs invariato.
+IND-CED-01	cedolare 10% su canone > rendita	PASS	OK	probes.mjs invariato.
+IND-CED-02	cedolare 21% libero	PASS	OK	probes.mjs invariato.
+IND-CED-03	base = rendita x 1,05 se canone inferiore	PASS	OK	probes.mjs invariato.
+IND-CED-04	quota 50%	PASS	OK	probes.mjs invariato.
+IND-IMU-01	IMU concordato residente+attestazione+sostitutiva: 1000x168x0,48%x75%	PASS	OK	probes.mjs invariato.
+IND-IMU-02	IMU libero 1,02%	PASS	OK	probes.mjs invariato.
+IND-IMU-03	IMU sfitto 12 mesi a disposizione 1,06%	PASS	OK	probes.mjs invariato.
+IND-IMU-04	IMU concordato senza residenza: 1,02% x 75%	PASS	OK	probes.mjs invariato.
+IND-IMU-05	IMU concordato senza sostitutiva: 1,02% x 75%	PASS	OK	probes.mjs invariato.
+IND-IMU-06	IMU concordato senza attestazione: 1,02% pieno	PASS	OK	probes.mjs invariato.
+IND-IMU-07	IMU residenza dal 17/03 (mese non computato)	PASS	OK	probes.mjs invariato.
+IND-IMU-08	IMU residenza dal 16/03 (mese computato)	PASS	OK	probes.mjs invariato.
+IND-IMU-09	IMU pertinenza C/6 ridotta 75%	PASS	OK	probes.mjs invariato.
+IND-IMU-10	IMU seconda C/6 (ulteriore) senza agevolazioni	PASS	OK	probes.mjs invariato.
+IND-IMU-11	Aliquote 2027 non deliberate: avviso W-DATI-SCADUTI	PASS	OK	probes.mjs invariato.
+IND-DET-01	detrazione concordato 15.493,71	PASS	OK	probes.mjs invariato.
+IND-DET-02	detrazione concordato 15.493,72	PASS	OK	probes.mjs invariato.
+IND-DET-03	detrazione concordato oltre 30.987,41	PASS	OK	probes.mjs invariato.
+IND-DET-04	detrazione libero fascia 1	PASS	OK	probes.mjs invariato.
+IND-DET-05	giovane 25 anni canone 6000: 20% = 1200	PASS	OK	probes.mjs invariato.
+IND-DET-06	giovane canone 12000: tetto 2000	PASS	OK	probes.mjs invariato.
+IND-DET-07	giovane canone 3000: minimo 991,60	PASS	OK	probes.mjs invariato.
+IND-DET-08	giovane 31 anni: escluso	PASS	OK	probes.mjs invariato.
+IND-DET-09	giovane 5° anno: escluso	PASS	OK	probes.mjs invariato.
+IND-DET-10	due conduttori: ripartizione	PASS	OK	probes.mjs invariato.
+IND-SUP-01	S=41,00 -> x1,30	PASS	OK	probes.mjs invariato.
+IND-SUP-02	S=41,01 -> x1,25	PASS	OK	probes.mjs invariato.
+IND-SUP-03	S=67,01 -> 80,40	PASS	OK	probes.mjs invariato.
+IND-SUP-04	S=80,00 -> 80,40	PASS	OK	probes.mjs invariato.
+IND-SUP-05	S=80,01 -> 80,01	PASS	OK	probes.mjs invariato.
+IND-SUP-06	scoperto oltre limite: 10% capped a A+Mh+Ml	PASS	OK	probes.mjs invariato.
+IND-SUP-07	tolleranza 2% esatta (limite incluso)	PASS	OK	probes.mjs invariato.
+IND-SUP-08	tolleranza 4% oltre 67 (esatta 4%)	PASS	OK	probes.mjs invariato.
+IND-PUN-01	P=4,5 -> subfascia 2	PASS	OK	probes.mjs invariato.
+IND-PUN-02	P=5,99 non possibile; P=6 -> subfascia 1	PASS	OK	probes.mjs invariato.
+IND-PUN-03	P=8 e N=8 -> j non ammessa	PASS	OK	probes.mjs invariato.
+IND-PUN-04	19 escluso se alloggio <= 100	PASS	OK	probes.mjs invariato.
+IND-PUN-05	19 conta se alloggio > 100	PASS	OK	probes.mjs invariato.
+IND-PUN-06	6d+23 punto unico (k)	PASS	OK	probes.mjs invariato.
+IND-PUN-07	elemento 15 senza elemento 14 (verifica coerenza)	PASS	AGGIORNATO	F03 attendeva un punto senza 13 e 14. F04 restituisce zero punti, zero elementi ed E-SERVIZI.
+IND-VAR-01	h+i incompatibili	PASS	OK	probes.mjs invariato.
+IND-VAR-02	b con d positiva incompatibili	PASS	OK	probes.mjs invariato.
+IND-VAR-03	j fuori subfascia 1	PASS	OK	probes.mjs invariato.
+IND-VAR-04	c richiede spesa > 24 canoni base	PASS	OK	probes.mjs invariato.
+IND-VAR-05	riduzione 10% senza attestazione bilaterale	PASS	OK	probes.mjs invariato.
+IND-VAR-06	riduzione 11% fuori range	PASS	OK	probes.mjs invariato.
+IND-VAR-07	classe G applica -5% automatico	PASS	OK	probes.mjs invariato.
+IND-VAR-08	classe A2 d=+6 ammessa	PASS	OK	probes.mjs invariato.
+IND-VAR-09	d=+5 con classe D -> E-RANGE	PASS	OK	probes.mjs invariato.
+IND-VAR-10	canone offerto oltre il massimo -> Non conforme	PASS	OK	probes.mjs invariato.
+IND-VAR-11	valore euro/mq sotto minimo -> E-VALORE	PASS	OK	probes.mjs invariato.
+IND-AMB-01	stipula 2024 concordato fuori ambito	PASS	OK	probes.mjs invariato.
+IND-AMB-02	stipula 2024 4+4 libero (non dipende dall'Accordo)	FAIL	OK	probes.mjs invariato.
+IND-AMB-03	A/10 fuori ambito	PASS	OK	probes.mjs invariato.
+IND-AMB-04	locatore impresa fuori ambito	PASS	OK	probes.mjs invariato.
+IND-DAT-01	TC-DAT-05 6+2 01/02/2026 scadenza	PASS	OK	probes.mjs invariato.
+IND-DAT-02	TC-DAT-05 RLI proroga 01/03/2032	PASS	OK	probes.mjs invariato.
+IND-DAT-03	TC-DAT-05 fine proroga	PASS	OK	probes.mjs invariato.
+IND-DAT-04	RLI 15/01+30 = 14/02 sabato -> 16/02	PASS	OK	probes.mjs invariato.
+IND-DAT-05	comunicazione +60 = Lunedi dell'Angelo non slitta	PASS	OK	probes.mjs invariato.
+IND-DAT-06	4+4 scadenze 4, 8, 12 anni	PASS	OK	probes.mjs invariato.
+IND-DAT-07	disdetta 6 mesi prima 4+4	PASS	OK	probes.mjs invariato.
+IND-DAT-08	decorrenza 29/02/2028: 1a scadenza 28/02/2031	FAIL	OK	probes.mjs invariato.
+IND-DAT-09	decorrenza 31/01/2026: scadenza 30/01/2029	PASS	OK	probes.mjs invariato.
+IND-DAT-10	4 ottobre festivo dal 2026 (L. 151/2025), non nel 2024 (venerdi)	PASS	OK	probes.mjs invariato.
+IND-DAT-11	4 ottobre 2027 (lunedi) festivo -> slittamento	PASS	OK	probes.mjs invariato.
+IND-DAT-12	Pasquetta 2027 = 29/03	PASS	OK	probes.mjs invariato.
+IND-DAT-13	8 dicembre festivo	PASS	OK	probes.mjs invariato.
+IND-DAT-14	2 giugno festivo -> slittamento	PASS	OK	probes.mjs invariato.
+IND-DAT-15	festivita patronale locale non sposta termini fiscali (giorno feriale qualsiasi)	PASS	OK	probes.mjs invariato.
+IND-CMP-01	confronto contiene 5 contratti	PASS	OK	probes.mjs invariato.
+IND-CMP-02	4+4 di pareggio: netto libero = netto concordato (+-1 euro)	PASS	OK	probes.mjs invariato.
+IND-PWA-01	manifest: name, short_name, start_url, display standalone, icone 192 e 512 raggiungibili	PASS	OK	browser.cjs su Pixel 7 simulato, prima e dopo il download.
+IND-PWA-02	icona maskable presente (consigliata per Android)	FAIL	OK	browser.cjs su Pixel 7 simulato, prima e dopo il download.
+IND-PWA-03	meta viewport e lang=it	PASS	OK	browser.cjs su Pixel 7 simulato, prima e dopo il download.
+IND-PWA-04	service worker attivo con ambito /PINEROLO_AFFITTI/	PASS	OK	browser.cjs su Pixel 7 simulato, prima e dopo il download.
+IND-PWA-05	cache offline popolata (>=100 risorse)	PASS	AGGIORNATO	22 risorse alla prima apertura. Dopo entrambi i download facoltativi 108, prova superata.
+IND-OFF-01	ricarica offline mostra il calcolo (506,52)	PASS	OK	browser.cjs su Pixel 7 simulato, prima e dopo il download.
+IND-OFF-02	fonte PDF dell'Accordo disponibile offline	PASS	AGGIORNATO	Prima del download risposta 503. Dopo la scelta PDF disponibile senza rete, 289.744 byte.
+IND-OFF-03	zone.geojson disponibile offline	PASS	OK	browser.cjs su Pixel 7 simulato, prima e dopo il download.
+IND-UI-01	nessuno scorrimento orizzontale a 412 px su 13 sezioni	PASS	OK	browser.cjs su Pixel 7 simulato, prima e dopo il download.
+IND-UI-02	campi di input con etichetta accessibile	PASS	OK	browser.cjs su Pixel 7 simulato, prima e dopo il download.
+IND-UI-03	comandi con area di tocco >= 24 px (WCAG 2.5.8)	FAIL	OK	browser.cjs su Pixel 7 simulato, prima e dopo il download.
+IND-EXP-01	PDF scaricato	PASS	OK	browser.cjs su Pixel 7 simulato, prima e dopo il download.
+IND-EXP-02	XLSX scaricato	PASS	OK	browser.cjs su Pixel 7 simulato, prima e dopo il download.
+IND-ZON-01	tre pulsanti di zona (scelta manuale)	PASS	OK	browser.cjs su Pixel 7 simulato, prima e dopo il download.
+IND-CON-01	nessun errore JavaScript in console	PASS	AGGIORNATO	Il controllo storico registra il 503 del documento non salvato. Nessun errore dopo il download.
+IND-OPT-01	Q-06 'home': soglia sull'alloggio (A 40 + box 20 -> conv 56, base 40 -> x1,30 = 72,80)	PASS	OK	opts.mjs invariato.
+IND-OPT-02	Q-06 predefinito: soglia su S_conv 56 -> x1,20 = 67,20	PASS	OK	opts.mjs invariato.
+IND-OPT-03	Q-08 'noEH': e)+h) -> E-ARR-EH	PASS	OK	opts.mjs invariato.
+IND-OPT-04	Q-08 predefinito: e)+h) ammesse	PASS	OK	opts.mjs invariato.
+IND-OPT-05	Q-10 predefinito: h) al 5% -> E-RANGE	PASS	OK	opts.mjs invariato.
+IND-OPT-06	Q-10 'partial': h) al 5% ammessa	PASS	OK	opts.mjs invariato.
+IND-OPT-07	Q-16 'noAnnex': pertinenza senza riduzione 75% (100x168x0,48% = 80,64 invece di 60,48)	PASS	OK	opts.mjs invariato.
+IND-OPT-08	Q-24: minimo ridotto con d=-5 predefinito cumulato; 'noStack' senza cumulo	PASS	OK	opts.mjs invariato.
+IND-OPT-09	Q-17 'limitExtension' riduce il cumulato 6+2 su 8 anni (proroga oltre il 6° anno)	PASS	OK	opts.mjs invariato.
+IND-NET-01	Richieste di rete verso terzi navigando 13 sezioni senza consensi	PASS	OK	Nelle 13 sezioni solo 127.0.0.1:4176 con cartografia esterna disattivata.
+IND-EXP-03	Contenuto del PDF esportato (pdftotext): 13 pagine, fogli Pratica, Confronto, Scadenze, Bozza All. 8, annualità	PASS	OK	pdftotext, nove sezioni in 12 pagine. TC-RED-01 confermato, euro e due decimali.
+IND-EXP-04	Contenuto dello XLSX (openpyxl): 9 fogli, celle numeriche	PASS	OK	openpyxl, 9 fogli. Importi e percentuali numerici con formato e colonne dedicate.
+IND-DOC-01	Risoluzione dei 13 collegamenti ai moduli e allegati (All03, All08, All10, All11, RLI modello e istruzioni, IMU, firmatari, Accordo, prospetto MEF, All00, All01)	PASS	OK	13 prefissi risolti senza ambiguità, PDF e impronte verificati.
+IND-DOC-02	Catalogo fonti: campo url valorizzato	FAIL	OK	77 URL HTTPS istituzionali. Controllo locale, accesso esterno bloccato dal proxy.
+IND-DOC-03	Valori attesi di CASI_TEST (49 importi e date) presenti nelle asserzioni Codex	PASS	OK	Confronto con CASI_TEST.md inclusi gli importi intermedi di TC-IMU-03, 04 e 05.
+IND-DAT-16	Festività del 4 ottobre dal 2026	PASS	OK	Riferimento documentale F03 alla L. 151/2025. Verifica 4 ottobre 2024 e 2027, festività dal 2026.
+IND-ZON-02	Sovrapposizione dei poligoni GeoJSON sulla carta raster dell'Accordo (trasformazione inversa del metadato)	PASS	OK	Rieseguito px.mjs e riesaminata la sovrapposizione F03. Raster e poligoni invariati.
+IND-ZON-03	Posizione dei 10 punti di controllo Codex sulla carta	PASS	OK	Riesaminati i dieci punti di controllo. Restano concentrati al centro e a est.
+IND-ZON-04	Georeferenziazione su punti indipendenti (Nominatim/OSM): cimitero, Piazza d'Armi, ospedale, Le Due Valli, Piazza Vittorio Veneto, Piazza Cavour, Piazza San Donato	FAIL	RESIDUO	Rieseguito mark.mjs sui nove punti. Precisione entro 5 m non dimostrata. Uso esclusivamente indicativo.
+IND-ZON-05	Ospedale E. Agnelli (via Brigata Cagliari 39), Area 2 secondo F01 §3	FAIL	AGGIORNATO	GPS simulato presso l’ospedale. Nessuna zona suggerita, nessuna modifica della selezione.
+IND-ZON-06	Indipendenza dei 22 punti di test/zone.json	INFO	AGGIORNATO	22 controlli interni storici affiancati dai nove punti esterni F03 per il test del segnaposto.

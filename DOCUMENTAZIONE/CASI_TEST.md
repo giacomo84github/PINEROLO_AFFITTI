@@ -234,10 +234,17 @@ Questo controllo incrociato deve passare su tutte le 6.144 righe ammissibili.
 
 ## 11. Zona (TC-ZON)
 
-| ID | Punto | Atteso |
-|---|---|---|
-| TC-ZON-01 | Municipio, Piazza Vittorio Veneto 1 (44,8873035; 7,3323154) | Area 1 |
-| TC-ZON-02 | punto a meno di 25 m da un confine digitalizzato | W-ZONA-CONFINE; zona proposta = quella con valori inferiori |
-| TC-ZON-03 | punto fuori dal territorio comunale | errore "fuori ambito" |
+Casi riscritti con la variazione V-01 del 16/12/2026 (Specifica §3 e §16). Gli identificativi sono invariati.
 
-Ulteriori casi di zona (almeno 20 punti, di cui 10 vicino ai confini) vanno generati in F02 dopo la digitalizzazione dei poligoni. Ogni punto va verificato da due persone sulla mappa ufficiale (Q-05).
+| ID | Situazione | Atteso |
+|---|---|---|
+| TC-ZON-01 | nuova pratica, nessuna zona scelta; immobile di TC-CAN-01 (80,40 mq, subfascia 1) con canone proposto di 400 €/mese per il 3+2 | 3+2, 4+2, 5+2, 6+2: **E-ZONA**, nessun minimo, massimo, proiezione né bozza dell'All. 8; 4+4 calcolato |
+| TC-ZON-02 | pratica senza zona; punto impostato con GPS o coordinate all'ospedale E. Agnelli (44,8827029; 7,3196319), poi con un tocco sulla carta | il punto si sposta; **nessuna** zona selezionata o proposta; nessun avviso di confine; i concordati restano in E-ZONA |
+| TC-ZON-03 | scelta manuale dell'Area 2 blu, poi modifica delle coordinate, poi "Annulla scelta" | dopo la scelta: valori dell'Area 2 (immobile di TC-CAN-01, 3+2 subfascia 1: valore base massimo 4,50 €/mq invece di 5,00 dell'Area 1); la modifica delle coordinate non cambia la zona; dopo l'annullamento: E-ZONA |
+
+Casi originari F01, superati dalla V-01 e conservati per tracciabilità:
+
+- `TC-ZON-01` (F01): Municipio, Piazza Vittorio Veneto 1 (44,8873035; 7,3323154) → Area 1 per geolocalizzazione.
+- `TC-ZON-02` (F01): punto a meno di 25 m da un confine digitalizzato → W-ZONA-CONFINE; zona proposta = quella con valori inferiori.
+- `TC-ZON-03` (F01): punto fuori dal territorio comunale → errore "fuori ambito".
+- Indicazione F01: almeno 20 ulteriori punti di zona, di cui 10 vicino ai confini, verificati da due persone (Q-05). Non più richiesta.
