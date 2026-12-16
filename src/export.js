@@ -113,6 +113,27 @@ function sheets(p, r) {
           .map(([, v]) => v)
           .join(", ") || "Predefinite",
       ],
+      ...(r.simulation
+        ? [
+            ["Ipotesi fiscali", r.fiscalNote],
+            ["Classe energetica", p.ape || "Da verificare, stima neutra"],
+            [
+              "Date",
+              p.sign && p.start
+                ? "Come indicate"
+                : "Date mancanti. Simulazione preliminare",
+            ],
+            ...r.rows
+              .filter((x) => x.plan)
+              .map((x) => [
+                x.q.type + " · fascia " + x.plan.s.band,
+                x.plan.s.P +
+                  " punti, variazione " +
+                  pct(x.q.delta) +
+                  (x.rejected ? " · proposta esclusa, usato il massimo" : ""),
+              ]),
+          ]
+        : []),
       ["Sfitto", vacancyNote],
       ["Detrazione giovani", youthNote],
       ["Controlli", [...r.errors, ...q.errors, ...q.warnings].join(", ")],
@@ -129,9 +150,26 @@ function sheets(p, r) {
     ],
     Scadenze: [
       ["Data", "Adempimento", "Termine iniziale"],
-      ...calendar(p, p.type).map((e) => [it(e.date), e.title, it(e.raw)]),
+      ...(p.sign && p.start ? calendar(p, p.type) : []).map((e) => [
+        it(e.date),
+        e.title,
+        it(e.raw),
+      ]),
     ],
   };
+  if (r.simulation)
+    out["Ipotesi fiscali"] = [
+      ["Stima annuale", ...types],
+      ...[
+        ["Netto di riferimento", (x) => x.currentTax.net],
+        ["Cedolare di riferimento", (x) => x.currentTax.ced.tax],
+        ["IMU di riferimento", (x) => x.currentTax.property.tax],
+        ["Risparmio potenziale", (x) => x.saving],
+      ].map(([label, fn]) => [
+        label,
+        ...r.rows.map((x) => (x.first ? cell(fn(x)) : "")),
+      ]),
+    ];
   const d = draft(p, r, cell);
   if (d.length) out["Bozza All. 8"] = [["Campo", "Bozza per verifica"], ...d];
   for (const row of r.rows)

@@ -30,7 +30,7 @@ final class LocalPage extends WebViewClient {
         headers.put("Content-Security-Policy",
                 "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; " +
                 "img-src 'self' data: blob: https://tile.openstreetmap.org; font-src 'self'; " +
-                "connect-src 'self' https://raw.githubusercontent.com; manifest-src 'self'; " +
+                "connect-src 'self' https://raw.githubusercontent.com https://photon.komoot.io; manifest-src 'self'; " +
                 "base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'");
     }
 
@@ -56,8 +56,9 @@ final class LocalPage extends WebViewClient {
         if (!"https".equals(uri.getScheme()) || !"GET".equals(request.getMethod()))
             return unavailable();
         if (!"appassets.androidplatform.net".equals(uri.getEncodedAuthority())) {
-            // Le due destinazioni servono i documenti facoltativi e le tessere cartografiche.
+            // Destinazioni facoltative per documenti, ricerca indirizzo e strade.
             if (!request.isForMainFrame() && ("raw.githubusercontent.com".equals(uri.getEncodedAuthority())
+                    || ("photon.komoot.io".equals(uri.getEncodedAuthority()) && "/api/".equals(uri.getPath()))
                     || "tile.openstreetmap.org".equals(uri.getEncodedAuthority()))) return null;
             return unavailable();
         }

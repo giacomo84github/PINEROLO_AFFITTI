@@ -6,7 +6,9 @@ import { createHash } from "node:crypto";
 import { unzipSync } from "fflate";
 import { chromium, expect } from "@playwright/test";
 import sources from "./sources.json" with { type: "json" };
-const apk = unzipSync(readFileSync("android/build/Pinerolo-Affitti.apk"));
+const apk = unzipSync(
+  readFileSync(process.argv[2] || "android/build/Pinerolo-Affitti.apk"),
+);
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const index = JSON.parse(Buffer.from(apk["assets/www/archivio.json"]));
 assert.equal(hash(apk["assets/www/archivio.json"]), sources.sha256);
@@ -65,7 +67,7 @@ try {
         contentType: mime[path.split(".").at(-1)],
         headers: {
           "Content-Security-Policy":
-            "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'",
+            "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://photon.komoot.io; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'",
         },
       });
     }
@@ -127,6 +129,7 @@ try {
   const button = (name) => page.getByRole("button", { name, exact: true });
   await page.goto(origin + "/index.html");
   await connect();
+  await button("Apri esempio").click();
   await expect(page.locator("footer")).toContainText("Disponibile offline");
   await expect(page.locator(".kpi").first()).toContainText("506,52");
   for (const key of [
@@ -184,7 +187,7 @@ try {
   await jump("immobile");
   await button("Annulla scelta della zona").click();
   await button("GPS").click();
-  await expect(page.getByLabel("Latitudine")).toHaveValue("44.8827029");
+  await expect(page.getByLabel("Latitudine")).toHaveValue("44,8827029");
   await expect(page.locator(".zone[aria-pressed=true]")).toHaveCount(0);
   await page.locator(".z2").click();
   await page.getByLabel("Nome pratica").fill("Test APK");

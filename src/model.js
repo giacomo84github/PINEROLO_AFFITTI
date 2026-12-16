@@ -208,7 +208,7 @@ export function surfaces(p) {
     lift: conv ? round(D(mq).div(conv).minus(1).mul(100)) : 0,
   };
 }
-const recent = (date, ref, n) =>
+export const recent = (date, ref, n) =>
   !!date && !!ref && date <= ref && date >= months(ref, -12 * n);
 export function score(p, area = surfaces(p).home) {
   const errors = [],
@@ -277,6 +277,7 @@ export function score(p, area = surfaces(p).home) {
   };
 }
 export function energy(p) {
+  if (p.ape === "" && !(p.study && p.future)) return 0; // APE ignoto, ipotesi neutra esplicita nella guida
   return K.energia[p.study && p.future ? p.future : p.ape] ?? K.energia.Assente;
 }
 export function variation(p, s, base) {

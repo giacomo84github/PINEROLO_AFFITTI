@@ -62,6 +62,7 @@ export const euro = (n) => (n == null ? "—" : fmt(n) + " €");
 export const pct = (n) => (n == null ? "—" : fmt(n) + "%");
 export function draft(p, { s, a, current: { q } }, money = euro) {
   if (
+    (p.answers && (!p.start || !p.sign || !p.ape)) ||
     q.type === "4+4" ||
     q.errors.length ||
     q.verdict !== "CONFORME" ||

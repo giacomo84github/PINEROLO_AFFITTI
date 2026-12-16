@@ -257,7 +257,7 @@ export function irr(flows, purchase, sale) {
 }
 // Proroga iniziale alle condizioni in corso, poi rinnovi taciti.
 // A ogni scadenza piena si ponderano canone e sfitto da nuovo contratto.
-function projection(p, q) {
+export function projection(p, q) {
   const lib = q.type === "4+4",
     initial = +q.type[0],
     release = rate(p.release);
@@ -270,7 +270,10 @@ function projection(p, q) {
     paid = 0;
   const firstYear = +p.year;
   const lastYear = firstYear + (+p.years || 1);
-  const cap = p.opts.limitExtension && !lib ? quote(p, "3+2").max : null;
+  const cap =
+    p.opts.limitExtension && !lib
+      ? (p.extensionCap ?? quote(p, "3+2").max)
+      : null;
   for (
     let y = Math.min(firstYear, Number(p.start.slice(0, 4)));
     y < lastYear;
@@ -335,7 +338,7 @@ function projection(p, q) {
 function blend(a, b, weight) {
   return round(D(a).plus(D(b).minus(a).times(weight)));
 }
-export function compare(p) {
+export function compare(p, scenarios) {
   const a = surfaces(p),
     s = score(p, a.home);
   const errors = [];
@@ -360,7 +363,7 @@ export function compare(p) {
   )
     errors.push("E-DATI");
   const rows = types.map((type) => {
-    const q = quote(p, type, a, s);
+    const q = scenarios?.[type]?.q || quote(p, type, a, s);
     if (
       q.errors.length ||
       errors.length ||
@@ -368,7 +371,7 @@ export function compare(p) {
       (q.verdict && q.verdict !== "CONFORME")
     )
       return { q };
-    const years = projection(p, q),
+    const years = projection(scenarios?.[type]?.taxInput || p, q),
       flows = years.map((row) => row.flow);
     return {
       q,
