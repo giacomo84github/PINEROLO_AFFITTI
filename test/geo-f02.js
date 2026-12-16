@@ -1,5 +1,5 @@
 // Classificatore storico, solo per le prove geometriche F01/F02.
-import { K } from "../src/model.js";
+const sogliaStorica = 25;
 const xy = ([x, y]) => [x * 79000, y * 111130];
 function ring(point, coords) {
   let inside = false,
@@ -35,9 +35,9 @@ export function locate(geo, point) {
   if (!areas[2].inside) return { error: "E-FUORI-AMBITO" };
   const zone = areas[0].inside ? 1 : areas[1].inside ? 2 : 3;
   const dist = Math.min(areas[0].min, areas[1].min);
-  const boundary = dist < K.confine;
+  const boundary = dist < sogliaStorica;
   const proposed = boundary
-    ? zone === 1 && areas[1].min < K.confine
+    ? zone === 1 && areas[1].min < sogliaStorica
       ? 2
       : 3
     : zone;

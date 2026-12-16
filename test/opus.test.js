@@ -28,8 +28,9 @@ import {
   f24,
 } from "../src/finance.js";
 import { calendar, pad, workday } from "../src/dates.js";
-import { locate } from "./geo-f02.js";
-import { toPixel, toWorld } from "../src/geo.js";
+import { locate as locateF02 } from "./geo-f02.js";
+import { locate, toPixel, toWorld } from "../src/geo.js";
+import { draft } from "../src/report.js";
 import pts from "./zone.json" with { type: "json" };
 const read = (file) => fs.readFileSync(file, "utf8");
 const expected = [
@@ -503,19 +504,59 @@ tc("MAT-08", () => {
     for (const col of [23, 28, 33]) eq(+r[col], [2.25, 1.8, 1.35][+r[4] - 1]);
 });
 const geo = JSON.parse(read("public/zone.geojson"));
-tc("ZON-01", () => eq(locate(geo, [example.lon, example.lat]).zone, 1));
-tc("ZON-02", () => {
-  const z = locate(geo, pts[11].point);
-  eq([z.warning, z.proposed], ["W-ZONA-CONFINE", 2]);
+// V-01 del 16/12/2026, CASI_TEST §11. Il punto e la zona sono dati distinti.
+tc("ZON-01", () => {
+  const p = {
+    ...sample,
+    zone: blank.zone,
+    lat: blank.lat,
+    lon: blank.lon,
+    offers: { "3+2": 400 },
+  };
+  const r = compare(p);
+  eq([r.a.mq, r.s.band], [80.4, 1]);
+  for (const row of r.rows.slice(0, 4)) {
+    eq(row.q.errors, ["E-ZONA"]);
+    eq(
+      [row.q.min, row.q.max, row.q.rent, row.years],
+      [undefined, undefined, undefined, undefined],
+    );
+    eq(draft(p, { ...r, current: row }), []);
+  }
+  eq(r.rows.at(-1).first.net, 5133.84);
 });
-tc("ZON-03", () => eq(locate(geo, [7.68, 45.07]).error, "E-FUORI-AMBITO"));
+tc("ZON-02", () => {
+  const hospital = [7.3196319, 44.8827029];
+  const touch = toWorld(geo.metadata, 5050, 2250);
+  const markers = [hospital, touch].map(([lon, lat]) => {
+    const point = locate(geo, [lon, lat]);
+    eq(Object.keys(point).sort(), ["onMap", "x", "y"]);
+    eq(point.onMap, true);
+    const p = { ...sample, zone: blank.zone, lat, lon };
+    for (const { q } of compare(p).rows.slice(0, 4)) {
+      eq(q.errors, ["E-ZONA"]);
+      eq(q.warnings, []);
+    }
+    return point;
+  });
+  assert.notDeepEqual(markers[0], markers[1]);
+});
+tc("ZON-03", () => {
+  const blue = { ...sample, zone: 2 };
+  const moved = { ...blue, lon: 7.3196319, lat: 44.8827029 };
+  eq([quote(sample).top, quote(blue).top, quote(moved).top], [5, 4.5, 4.5]);
+  eq(quote(moved).rent, 455.87);
+  const cleared = quote({ ...moved, zone: blank.zone });
+  eq(cleared.errors, ["E-ZONA"]);
+  eq(cleared.rent, undefined);
+});
 test("Copertura esatta degli ID Opus", () => {
   eq(expected.length, 125);
   eq(expected.sort(), registered.sort());
 });
 for (const { x, y, point, zone, dist, proposed } of pts)
-  test("Mappa · " + x + "," + y, () => {
-    const z = locate(geo, point);
+  test("Geometria storica F02 · " + x + "," + y, () => {
+    const z = locateF02(geo, point);
     eq(
       [z.zone, z.proposed, z.warning],
       [zone, proposed, dist < 25 ? "W-ZONA-CONFINE" : null],
@@ -658,11 +699,10 @@ test("Ipotesi prudenti e alternative esplicite", () => {
     771.12,
   );
 });
-test("Il canone eccedente non entra nel confronto né nella bozza", async () => {
+test("Il canone eccedente non entra nel confronto né nella bozza", () => {
   const p = { ...sample, offers: { "3+2": 506.53 } };
   const r = compare(p);
   eq(r.current.first, undefined);
-  const { draft } = await import("../src/report.js");
   eq(draft(p, r), []);
 });
 test("Input fuori ambito e importazione non attendibile", async () => {

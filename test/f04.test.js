@@ -15,7 +15,7 @@ const geo = JSON.parse(read("public/zone.geojson"));
 const workflow = read(".github/workflows/pages.yml");
 
 test("A-01 · senza scelta esplicita niente intervallo, canone, rendita netta o bozza concordati", () => {
-  assert.equal(blank.zone, 0);
+  assert.equal(blank.zone, null);
   for (const zone of [0, "", null, undefined, 4]) {
     const p = {
       ...example,
@@ -295,4 +295,25 @@ test("IND-DOC-03 · riscontro degli importi intermedi di TC-IMU-03, 04 e 05", ()
   );
   assert.equal(+(units[0].tax + units[1].tax).toFixed(2), 423.36);
   assert.equal(units[2].tax, 137.09);
+});
+
+test("V-01 · salvataggio senza zona e compatibilità dei backup F02 e F04", () => {
+  for (const zone of [null, 0, "0", ""]) {
+    const p = validate(JSON.parse(JSON.stringify({ ...example, zone })));
+    assert.equal(p.zone, null);
+    assert.deepEqual(quote(p).errors, ["E-ZONA"]);
+  }
+  for (const zone of [1, 2, 3])
+    assert.equal(validate({ ...example, zone: String(zone) }).zone, zone);
+  for (const zone of [false, true, {}, [1], -1, 4])
+    assert.throws(() => validate({ ...blank, zone }));
+});
+
+test("R-01 · le indicazioni IMU rimandano al portale MEF citato nel PDF", () => {
+  const entry = catalog.find((c) =>
+    c.fonte.endsWith("MEF_Indicazioni_versamento_seconda_rata_IMU_2026.pdf"),
+  );
+  assert.equal(entry.url, "https://www.finanze.gov.it/");
+  assert.match(entry.note, /seconda rata dell’IMU per l’anno 2026/);
+  assert.equal(readFileSync(entry.fonte).toString("ascii", 0, 4), "%PDF");
 });

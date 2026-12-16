@@ -44,6 +44,16 @@ test("A-01, A-02 · GPS all’ospedale, coordinate e tocco non attribuiscono la 
   await page.getByText("Cancella punto").click();
   await expect(page.locator(".leaflet-overlay-pane path")).toHaveCount(0);
   await expect(selected).toContainText("Semicentro");
+  await view(page, "canoni", "Canoni");
+  const row = page.locator("tbody").first().locator("tr").first();
+  await expect(row).toContainText("4,50");
+  await expect(row).toContainText("455,87");
+  await view(page, "immobile", "Immobile e zona");
+  await page.getByText("Annulla scelta della zona").click();
+  await expect(selected).toHaveCount(0);
+  await view(page, "canoni", "Canoni");
+  await expect(row).toContainText("Zona da scegliere");
+  await expect(row).not.toContainText("455,87");
 });
 
 test("A-06 · i controlli si abilitano in sequenza e si azzerano a cascata", async ({
@@ -222,9 +232,40 @@ test("A-09, A-12 · avvio leggero, download singolo, pacchetti, verifica e rimoz
     return ok;
   });
   expect(verified).toBe(86);
+  const contract = await page
+    .locator('article a[href*="All03_Contratto"]')
+    .getAttribute("href");
+  expect(contract).toContain("3+2.pdf");
+  const encoded = contract.replace("+", "%2B");
+  const copies = await page.evaluate(
+    async (urls) =>
+      Promise.all(
+        urls.map(async (path) => {
+          const res = await fetch(path);
+          const hash = await crypto.subtle.digest(
+            "SHA-256",
+            await res.arrayBuffer(),
+          );
+          return [
+            res.status,
+            res.headers.get("Content-Type"),
+            Array.from(new Uint8Array(hash)),
+          ];
+        }),
+      ),
+    [contract, encoded, contract.replace("+", "%2b") + "?download=1"],
+  );
+  expect(copies[0].slice(0, 2)).toEqual([200, "application/pdf"]);
+  expect(copies[1]).toEqual(copies[0]);
+  expect(copies[2]).toEqual(copies[0]);
   await page.getByText("Rimuovi tutte le copie offline").click();
   await count(0);
   expect((await verify())[0]).toBe(503);
+  await expect
+    .poll(() =>
+      page.evaluate(async (url) => (await fetch(url)).status, encoded),
+    )
+    .toBe(503);
   await view(page, "panoramica", "Panoramica");
   await expect(page.locator(".kpi").first()).toContainText("506,52");
 });
@@ -244,4 +285,73 @@ test("A-04, A-11, A-14 · durata esplicita, 4+4 anteriore e limiti della stima",
   await view(page, "confronto", "Confronto economico");
   await expect(page.locator("main")).toContainText("50% del reddito fondiario");
   await expect(page.locator("main")).toContainText("IRPEF e addizionali");
+});
+
+test("V-01 · regole e questione Q-05 provengono dai documenti aggiornati", async ({
+  page,
+}) => {
+  await page.goto("./#fonti");
+  const questions = page
+    .locator("details")
+    .filter({ has: page.locator("summary", { hasText: /^Q-\d\d/ }) });
+  await expect(questions).toHaveCount(25);
+  const question = page.locator("summary").filter({ hasText: /^Q-05/ });
+  await question.click();
+  const body = question.locator("..").locator(".md");
+  await expect(body).toContainText("V-01 del 16/12/2026");
+  await expect(body).toContainText("Nessuna zona predefinita");
+  await expect(body).toContainText("Impostazione originaria F01, superata");
+  await page.getByLabel(/Cerca fra/).fill("R-ZON-02");
+  const rule = page.locator("article").filter({ hasText: "R-ZON-02" });
+  await expect(rule).toContainText(
+    "nessuna classificazione automatica della zona",
+  );
+  await expect(rule).toContainText("V-01 16/12/2026");
+  await view(page, "immobile", "Immobile e zona");
+  await expect(
+    page.locator(".alert").filter({ hasText: "80–120 m" }),
+  ).toContainText("margine di circa 150 m");
+});
+
+test("V-01 · riapertura di una pratica senza zona e importazione di un backup F04", async ({
+  page,
+}) => {
+  await page.goto("./");
+  await page.getByText("Nuova pratica", { exact: true }).click();
+  await page.getByLabel("Nome pratica").fill("Zona da verificare");
+  await page.getByLabel("Latitudine").fill("44.8827029");
+  await page.getByLabel("Longitudine").fill("7.3196319");
+  await page.getByRole("button", { name: "Salva", exact: true }).click();
+  await expect(page.getByRole("status")).toContainText("salvata");
+  await page.reload();
+  await view(page, "pratiche", "Le mie pratiche");
+  await page.getByRole("button", { name: /Zona da verificare/ }).click();
+  const verify = async (label) => {
+    await expect(page.locator("header")).toContainText(label);
+    await view(page, "immobile", "Immobile e zona");
+    await expect(page.locator(".zone[aria-pressed=true]")).toHaveCount(0);
+    await expect(page.getByLabel("Latitudine")).toHaveValue("44.8827029");
+    await expect(page.locator(".leaflet-overlay-pane path")).toBeVisible();
+    await view(page, "pratiche", "Le mie pratiche");
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("button", { name: "Esporta JSON" }).click(),
+    ]);
+    const data = JSON.parse(
+      Buffer.concat(
+        await (await download.createReadStream()).toArray(),
+      ).toString(),
+    );
+    expect(data.zone).toBeNull();
+    return data;
+  };
+  const practice = await verify("Zona da verificare");
+  await page.locator("input[type=file]").setInputFiles({
+    name: "pratica-f04.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(
+      JSON.stringify({ ...practice, name: "Pratica F04", zone: 0 }),
+    ),
+  });
+  await verify("Pratica F04");
 });

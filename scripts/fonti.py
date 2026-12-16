@@ -54,8 +54,9 @@ def official(path):
     if name.startswith("MEF_Prospetto"):
         return dict(url=mef, note="Seleziona Pinerolo (G674), anno 2025, prospetto 741.")
     if name.startswith("MEF_Indicazioni"):
-        return dict(url="https://www.finanze.gov.it/it/fiscalita-regionale-e-locale/Imposta-municipale-propria-IMU/",
-                    note="Dipartimento delle Finanze · sezione IMU.")
+        # Indirizzo istituzionale riportato nel PDF. La scheda IMU precedente restituisce 404.
+        return dict(url="https://www.finanze.gov.it/",
+                    note="Portale del Dipartimento delle Finanze. Cerca «Indicazioni per il versamento della seconda rata dell’IMU per l’anno 2026» o apri il PDF locale.")
     assert name.startswith(("00_Accordo", "All", "Lista_", "Mappa_zone")), name
     return dict(url=agreement, note="Comune di Pinerolo · Accordo 2024 e allegati.")
 

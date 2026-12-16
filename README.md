@@ -5,7 +5,9 @@ Applicazione web installabile per simulare una locazione abitativa intera a Pine
 ## Uso
 
 - All’apertura trovi l’esempio della fase F01. Seleziona **Nuova pratica** per partire da dati vuoti.
-- In **Immobile e zona** scegli manualmente **rossa** (1, Centro), **blu** (2, Semicentro) o **grigia** (3, Periferia). I confini digitalizzati e il punto sulla carta sono indicativi. GPS, coordinate e tocco spostano il punto. Senza una scelta esplicita, i quattro concordati restano sospesi. Il 4+4 è indipendente dalla zona e può avere stipula precedente al 2025. Le simulazioni fiscali partono dal 2025.
+- In **Immobile e zona** consulta la carta ufficiale. Se sei presso l’immobile, **GPS** mostra la posizione del dispositivo. Puoi anche inserire le coordinate o toccare la carta per spostare il punto. I confini digitalizzati e il punto sono indicativi.
+- Premi uno dei tre pulsanti per scegliere **Area 1 rossa** (Centro), **Area 2 blu** (Semicentro) o **Area 3 grigia** (Periferia). Con **Annulla scelta della zona** puoi rimuovere la selezione. Se hai dubbi, lascia la zona vuota e chiedi conferma al Comune o a un’associazione firmataria.
+- Senza zona, i quattro concordati restano sospesi con errore **E-ZONA**, anche se indichi un canone proposto. Il 4+4 è indipendente dalla zona e può avere stipula precedente al 2025. Le simulazioni fiscali partono dal 2025.
 - Inserisci le misure e le dotazioni. Per il secondo servizio (14) indica prima quello completo (13). Per gli altri (15) servono sia 13 sia 14. Verifica le maggiorazioni e i requisiti documentali. In **Canoni** puoi specificare un valore al metro quadrato o verificare una proposta per ogni durata.
 - Compila **Imposte e residenza** e **Confronto**. Verifica l’anno fiscale, le ipotesi e le voci escluse prima di usare i risultati.
 - Usa **Salva** per mantenere la pratica sul dispositivo. **Le mie pratiche** permette di riaprirla, cancellarla o importare un JSON. **Esporta** produce PDF, Excel e backup JSON. Il calendario iCalendar è nello scadenzario.
@@ -17,7 +19,9 @@ La prima installazione salva circa 4,1 MB per interfaccia, carta indicativa, cal
 
 Resta nella sezione fino a download completato. Se interrompi, riprendi dai file mancanti. Puoi rimuovere le copie in qualsiasi momento senza perdere le pratiche. Gli aggiornamenti conservano le copie facoltative con la stessa impronta. Chi aggiorna da F02 deve scegliere nuovamente i documenti da mantenere.
 
-Il [rapporto F04](RAPPORTO_F04.md) descrive le 14 anomalie, i test, i limiti fiscali e cartografici e lo stato di Pages. Il [rapporto F02](RAPPORTO_F02.md) documenta la versione precedente.
+Dopo l’aggiornamento alla [variazione V-01](RAPPORTO_V01.md), riapri **Fonti offline** e scarica di nuovo i documenti F01 modificati che vuoi leggere senza connessione. I backup JSON precedenti restano importabili. Lo zero delle pratiche senza zona viene convertito in `null`.
+
+Il [rapporto F04](RAPPORTO_F04.md) descrive le 14 anomalie, i test e i limiti fiscali e cartografici al termine di quella fase. Il [rapporto F02](RAPPORTO_F02.md) documenta la versione iniziale.
 
 ## Sviluppo e collaudo
 
@@ -33,6 +37,10 @@ npm run preview
 ```
 
 Per usare Chromium di sistema su Linux esegui `CHROMIUM=/usr/bin/chromium npm run e2e`. Per lo sviluppo interattivo esegui `npm run dev`. Il service worker viene generato solo nella build di produzione. Non aprire il file HTML direttamente dal disco.
+
+## Pubblicazione su GitHub Pages
+
+In **Settings → Pages → Build and deployment → Source** seleziona **GitHub Actions**. Il [workflow](.github/workflows/pages.yml) verifica le pull request verso `main`. Pubblica la cartella `dist` solo da `main`, dopo il superamento dei controlli, con il percorso `/PINEROLO_AFFITTI/`. La selezione della sorgente da sola non pubblica la pull request.
 
 ## Documentazione di progetto
 

@@ -51,7 +51,7 @@ meta={'fonte':str(src),'sha256':hashlib.sha256(src.read_bytes()).hexdigest(),
       'matrice':mat.tolist(),'residui':res.tolist(),'origine':origin.tolist(),'scala':scale.tolist(),
       'fonte_controlli':'© OpenStreetMap contributors ODbL via https://github.com/LucaCraft89/piedemove/blob/5349cd17a5ac3a53fa74b4a7b59ae085ebc2f197/assets/lines.bin.gz',
       'rmse_affine_m':rms(res),'rmse_adattamento_m':rms(convert(pixels)-meters),'rmse_esclusione_m':loo,
-      'stato':'Indicativa, verifica indipendente e doppio controllo umano necessari. Controlli concentrati in centro e a est.'}
+      'stato':'V-01 del 16/12/2026. Confini e posizione indicativi. La zona si sceglie solo a mano. Controlli concentrati in centro e a est.'}
 print(rms(res),loo)
 features=[]
 b,g,r=cv.split(im)

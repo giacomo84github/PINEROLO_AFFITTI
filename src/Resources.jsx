@@ -470,7 +470,7 @@ export function Sources() {
   return (
     <Page
       title="Regole e fonti"
-      sub="Accordo dal 1° gennaio 2025 · pacchetto del 15 dicembre 2026"
+      sub="Accordo dal 1° gennaio 2025 · fonti del 15/12/2026 · zona aggiornata con V-01 del 16/12/2026"
     >
       <OfflineCard archive={archive} />
       <Card title="25 questioni normative">
@@ -527,17 +527,7 @@ export function Sources() {
                     label="Durata pattuita del rinnovo dopo l’ottavo anno"
                   />
                 )}
-                {n === 5 ? (
-                  <p>
-                    L’elenco viario non è pubblicato. I confini digitalizzati
-                    sono indicativi. GPS e coordinate servono a mostrare il
-                    punto. Scegli la zona manualmente e, in caso di dubbio,
-                    chiedi conferma all’Ufficio Casa o a un’associazione
-                    firmataria.
-                  </p>
-                ) : (
-                  <MD text={body.join("\n")} />
-                )}
+                <MD text={body.join("\n")} />
               </details>
             );
           })}

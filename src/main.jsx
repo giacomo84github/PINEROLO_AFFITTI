@@ -129,7 +129,15 @@ function Practices() {
         )}
         {items.map((item) => (
           <div className="deadline" key={item.id}>
-            <button onClick={() => reset(item.data, item.id)}>
+            <button
+              onClick={() => {
+                try {
+                  reset(validate(item.data), item.id);
+                } catch {
+                  notify("Pratica non valida o incompatibile.");
+                }
+              }}
+            >
               {item.data.name || "Pratica"} ·{" "}
               {new Date(item.modified).toLocaleDateString("it")}
             </button>

@@ -7,23 +7,7 @@ export const rules = rulesText
   .trim()
   .split("\n")
   .slice(1)
-  .map((l) => l.split("\t"))
-  .map((row) =>
-    row[0] === "R-ZON-02"
-      ? [
-          row[0],
-          row[1],
-          "Elenco viario non pubblicato. Scelta manuale sulla carta ufficiale",
-          "Confini digitalizzati indicativi",
-          "Confermare la zona in caso di dubbio",
-          "",
-          row[6],
-          row[7],
-          "GPS e coordinate posizionano solo il punto",
-          "Q-05",
-        ]
-      : row,
-  );
+  .map((l) => l.split("\t"));
 export const Ctx = createContext(null);
 export const useApp = () => useContext(Ctx);
 export { fmt, euro, pct } from "./report.js";

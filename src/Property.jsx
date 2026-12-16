@@ -99,7 +99,8 @@ export function Zone() {
       aside={<Source file="All00">Mappa ufficiale</Source>}
     >
       <p>
-        Scegli manualmente la zona sulla carta dell’Accordo. Senza una scelta il
+        Guarda la mappa e premi uno dei tre pulsanti colorati per scegliere la
+        zona. Se tocchi la mappa sposti solo il punto. Senza una scelta il
         canone concordato resta sospeso. Il 4+4 libero non richiede la zona.
       </p>
       <div className="zones">
@@ -123,14 +124,15 @@ export function Zone() {
         comune, non evidenziato.
       </small>
       {+p.zone > 0 ? (
-        <button onClick={() => patch({ zone: 0 })}>
+        <button onClick={() => patch({ zone: null })}>
           Annulla scelta della zona
         </button>
       ) : null}
       <p className="alert">
-        I confini digitalizzati e il punto sulla carta sono indicativi. Sono
-        stati osservati scarti anche di 150 m. In caso di dubbio verifica la
-        zona con il Comune o con le associazioni firmatarie.
+        I confini digitalizzati e il punto sulla carta sono indicativi. Nel
+        collaudo sono stati stimati scarti di 80–120 m. Per prudenza considera
+        un margine di circa 150 m. Se hai dubbi, lascia la zona vuota e chiedi
+        conferma al Comune o a un’associazione firmataria.
       </p>
       <div
         className="map"
@@ -173,9 +175,9 @@ export function Zone() {
         </button>
       </div>
       <p>
-        Tocca la carta, usa il GPS o inserisci le coordinate per posizionare il
-        punto. La zona resta quella scelta a mano. L’indirizzo resta sul
-        dispositivo.
+        Se sei presso l’immobile, premi GPS per mostrare la posizione del
+        dispositivo. Altrimenti tocca la carta o inserisci le coordinate. La
+        zona resta quella scelta a mano. L’indirizzo resta sul dispositivo.
       </p>
       <Grid>
         <Input k="lat" label="Latitudine" min={-90} max={90} step="any" />

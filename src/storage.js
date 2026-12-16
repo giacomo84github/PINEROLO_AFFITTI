@@ -48,14 +48,14 @@ const num = (v, min = 0, max = 1e10) =>
       +v <= max,
   );
 export function validate(data) {
-  check(
-    data?.version === 1 &&
-      types.includes(data.type) &&
-      [0, 1, 2, 3].includes(+data.zone),
-  );
+  check(data?.version === 1 && types.includes(data.type));
   const p = { ...blank, ...data };
+  // Nelle pratiche F02 e F04 lo zero rappresentava una zona non scelta.
+  check([null, "", 0, "0", 1, "1", 2, "2", 3, "3"].includes(p.zone));
+  p.zone = Number(p.zone) || null;
   for (const [k, v] of Object.entries(p)) {
     check(Object.hasOwn(blank, k));
+    if (k === "zone") continue;
     if (typeof blank[k] === "boolean") check(typeof v === "boolean");
     else if (
       str.includes(k) ||

@@ -51,7 +51,7 @@ export const blank = {
   address: "",
   lat: "",
   lon: "",
-  zone: 0,
+  zone: null,
   category: "A/2",
   cadastral: "",
   rent: "",

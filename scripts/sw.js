@@ -36,7 +36,9 @@ self.addEventListener("activate", (event) =>
 );
 async function respond(req) {
   const url = req.url.split(/[?#]/)[0];
-  const document = documents.get(url);
+  // Nei nomi dei file "+" e "%2B" identificano lo stesso carattere.
+  // Non decodificare altri delimitatori, ad esempio slash o punti interrogativi.
+  const document = documents.get(url.replace(/%2b/gi, "+"));
   if (document) {
     const saved = await caches.open(optional);
     const copy = await saved.match(document);
