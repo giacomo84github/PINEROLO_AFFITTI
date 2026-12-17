@@ -1,6 +1,6 @@
 # F06 · Pinerolo Affitti per il proprietario
 
-**Stato al 17 dicembre 2026** · **1.2.0-f06 · anteprima per il proprietario**. Aggiorna la 1.1.1-f06 di `39d3b8f`. La validazione su smartphone fisico e l’autorizzazione al rilascio restano aperte. Nessun merge, pubblicazione su Pages o release dell’APK.
+**Stato al 17 dicembre 2026** · **1.2.1-f06 · anteprima per il proprietario**. Aggiorna la 1.2.0-f06 di `344bf00`. La validazione su smartphone fisico e l’autorizzazione al rilascio restano aperte. Nessun merge, pubblicazione su Pages o release dell’APK.
 
 Il ramo `codex/f06-usabilita` parte dalla versione Android `6bde31a`, successiva a `a920db1` della [PR #2](https://github.com/giacomo84github/PINEROLO_AFFITTI/pull/2). La [PR #3](https://github.com/giacomo84github/PINEROLO_AFFITTI/pull/3) è diretta a `codex/f02-applicazione`, così la revisione riguarda le modifiche successive alla PR #2. Il codice della prima anteprima F06 è in `e6f8b91`. Il workflow ammette la verifica della PR su entrambi i rami di destinazione e riserva il deploy a `main`.
 
@@ -8,12 +8,19 @@ Il ramo `codex/f06-usabilita` parte dalla versione Android `6bde31a`, successiva
 
 - [Guida rapida per il proprietario](GUIDA_RAPIDA_UTENTE.md) e [istruzioni Android](android/README.md)
 - [Registro di 52 anomalie](REGISTRO_ANOMALIE_UX.tsv) con causa, intervento, file, prove, evidenza e stato
-- [Matrice di accettazione](MATRICE_ACCETTAZIONE_F06.tsv) con 20 punti iniziali, 6 dell’addendum, 13 casi operativi e 13 punti finali M01–M13
+- [Matrice di accettazione](MATRICE_ACCETTAZIONE_F06.tsv) con 20 punti iniziali, 6 dell’addendum, 13 casi operativi, 13 punti M01–M13 e 5 verifiche U01–U05 del mandato più recente
 - [Esiti effettivi](ESITI_TEST_F06.tsv) e [schermate dell’app eseguita](EVIDENZE_F06/)
 
 Il mandato riporta i numeri e i titoli delle sole UX-41–52. Nel ramo applicativo e nel ramo Opus consultato manca un elenco originario numerato delle prime 40. Per UX-01–40 ho ricostruito la numerazione dai requisiti e dalle regressioni descritte, indicandone la provenienza in ogni riga. L’ultima colonna distingue le due fonti. I punti del mandato finale sono tracciati separatamente nella matrice senza rinumerare i rilievi. Le anomalie storiche mantengono gli identificatori A e R nella colonna di tracciabilità e nel riscontro in fondo al rapporto.
 
-Per le prove nel browser i codici senza suffisso indicano entrambe le esecuzioni `-PC` e `-MOB`. P3, P4, P5, P6 e PL sono i percorsi da vuoto rispettivamente su 3+2, 4+2, 5+2, 6+2 e 4+4. Le sigle F06-C, Z, M, L, S e O identificano rispettivamente Cravero, zona, percorso unico, migrazione, superfici e ottimizzazione. F06-P controlla pertinenze e clausole, F06-Q verifica il netto e le firme, F06-U riproduce il cambio di filtro mentre si carica la carta degli uffici.
+Per le prove nel browser i codici senza suffisso indicano entrambe le esecuzioni `-PC` e `-MOB`. P3, P4, P5, P6 e PL sono i percorsi da vuoto rispettivamente su 3+2, 4+2, 5+2, 6+2 e 4+4. Le sigle F06-C, Z, M, L, S e O identificano rispettivamente Cravero, zona, percorso unico, migrazione, superfici e ottimizzazione. F06-P controlla pertinenze e clausole, F06-Q verifica il netto e le firme, F06-U riproduce il cambio di filtro mentre si carica la carta degli uffici. F06-A verifica ambito e riapertura, F06-N verifica netto e canone 4+4 equivalente.
+
+## Ultime correzioni della 1.2.1
+
+- **Ambito della locazione**. Le [tre domande](EVIDENZE_F06/Ambito-locazione.png) sono positive e partono da «Sì». Ogni «No» mostra un [avviso immediato](EVIDENZE_F06/Ambito-avviso.png) sul 10% e sulle agevolazioni IMU. Per l’inquilino che stipula per attività d’impresa o professionale, l’app segnala l’incertezza fiscale. Le risposte già salvate mantengono il significato delle vecchie spunte. MF-16 verifica le otto combinazioni nei backup. F06-A ha individuato e verificato la correzione di una pratica con una sola eccezione e senza indirizzo che alla riapertura sembrava vuota.
+- **Metri e dotazioni**. Il punto 2 dell’ultimo mandato sostituisce la precedente richiesta UX-52 sugli effetti economici delle pertinenze. I primi due passi calcolano soltanto le metrature. I valori già indicati servono a formulare le domande sulle [dotazioni](EVIDENZE_F06/Pertinenze-recuperate.png). Cambiare i metri di una pertinenza lascia invariate le risposte. Il punteggio dipende dalle scelte in Dotazioni e dai requisiti dell’accordo. Un giardino indicato solo in metri richiede la scelta dell’uso, anche alla riapertura di una vecchia pratica. Un punto prima dedotto dalla sola misura può quindi mancare fino alla risposta. MF-04, F06-P e F06-S coprono i due passaggi.
+- **Confronto**. Per i concordati su dodici mesi la [scheda](EVIDENZE_F06/Netto-mensile-4-4.png) presenta il netto mensile e subito sotto il canone lordo 4+4 che darebbe lo stesso netto. Il 4+4 non ripete il confronto con sé stesso. Con 250,00 € lordi, 300,00 € di cedolare e 725,76 € di IMU annue, senza altre spese, restano 164,52 € mensili. Servirebbero 425,16 € al mese con il libero. F06-N verifica anche il passaggio a 26,14 € netti e a 250,00 € equivalenti senza attestazione. Restano gli avvisi sulle agevolazioni e la quantificazione delle conseguenze fiscali. Eliminati il netto alternativo e i movimenti di cassa, anche dai riepiloghi esportati.
+- **ISTAT**. Una nota nel [confronto](EVIDENZE_F06/Confronto-ISTAT.png) ricorda che durante la cedolare secca il canone non prevede adeguamenti ISTAT. Le formule di calcolo e il formato delle pratiche sono invariati rispetto al commit `344bf00`.
 
 ## Che cosa cambia per chi affitta
 
@@ -24,7 +31,7 @@ La panoramica inizia vuota. Si può scegliere un esempio separato. Per la prima 
 | Quanto posso chiedere? | [Canoni](EVIDENZE_F06/5-2_390_05-intervalli.png) mostra intervalli, canone scelto, massimo potenziale e stima con le prove indicate per ciascuna durata. |
 | Quale durata conviene? | [Grafico](EVIDENZE_F06/5-2_390_07-grafico.png) e [orizzonte comune](EVIDENZE_F06/5-2_390_07-pluriennale.png) confrontano il netto annuale e cumulato a parità di ipotesi. |
 | Quanto pago di tasse? | [Imposte](EVIDENZE_F06/5-2_390_06-imposte.png) distingue cedolare, IMU, requisiti, riferimento attuale e agevolazioni ipotizzate. |
-| Quanto mi resta? | [Scheda a 320 px](EVIDENZE_F06/3-2_320_07-scheda.png) con netto mensile equivalente, netto annuale e canone libero di parità. |
+| Quanto mi resta? | [Scheda a 320 px](EVIDENZE_F06/3-2_320_07-scheda.png) con netto mensile, mensile equivalente 4+4 e netto annuale. |
 | Come posso aumentare il canone? | [Possibilità di aumento](EVIDENZE_F06/5-2_390_05-ottimizza.png) e [modifiche future](EVIDENZE_F06/5-2_390_05-interventi.png) con costi, prove e conseguenze. |
 | Quali condizioni devo rispettare? | [Dotazioni](EVIDENZE_F06/5-2_390_03-dotazioni.png), [clausole](EVIDENZE_F06/5-2_390_04-condizioni.png) e dettaglio delle variazioni. |
 | Che documenti devo preparare? | [Attestazione](EVIDENZE_F06/5-2_390_08-documenti.png) e [registrazione](EVIDENZE_F06/5-2_390_08-registrazione.png) in una procedura di nove fasi. |
@@ -41,12 +48,12 @@ La panoramica inizia vuota. Si può scegliere un esempio separato. Per la prima 
 
 Il mandato unico prevale sui punti precedenti relativi a modalità avanzata, personalizzazioni, filtri di ottimizzazione ed esportazione dell’intera matrice. L’interfaccia ha un solo percorso, una coppia Indietro e Avanti per passo e un unico menu Esporta. Il riepilogo delle risposte mancanti si aggiorna automaticamente. La matrice resta fra i documenti originali e nei test del motore.
 
-- **Misure e dotazioni**. Restano i coefficienti originali. Per la tolleranza contrattuale rimane una nota sul 2% fino a 67 m² e sul 4% oltre. Il campo e il calcolo dello scostamento sono esclusi anche per i backup. Le prove storiche sulle soglie restano eseguibili separatamente. Le [pertinenze](EVIDENZE_F06/Pertinenze-recuperate.png) determinano quali requisiti chiedere. Un giardino già esclusivo dà il punto. Box, cantina e soffitta richiedono l’uso esclusivo. La modifica di una misura aggiorna le dipendenze.
+- **Misure e dotazioni**. Restano i coefficienti originali. Per la tolleranza contrattuale rimane una nota sul 2% fino a 67 m² e sul 4% oltre. Il campo e il calcolo dello scostamento sono esclusi anche per i backup. Le prove storiche sulle soglie restano eseguibili separatamente. I metri di box, cantina, soffitta e giardino non bastano per stabilire i punti. Si indica l’uso in Dotazioni.
 - **Arredi**. Una [risposta sul requisito documentabile](EVIDENZE_F06/Acquisto-arredi.png) sostituisce data e importo di acquisto. L’aumento fino al 5% richiede almeno 5.000 € documentabili negli ultimi cinque anni. Il 10% per l’arredamento completo è distinto. Il cumulo resta da verificare. Se nelle vecchie pratiche mancano elementi sufficienti si richiede una verifica.
 - **Clausole**. Zero deposito e due rinunce esplicite a fideiussione e altre garanzie producono un solo 2,5%. Il recesso libero con preavviso di tre mesi può aggiungere un altro 2,5%. Il [totale](EVIDENZE_F06/Clausole-totale.png) riporta i quattro incrementi mensili e annuali per differenza tra massimi con e senza le clausole, compreso l’arrotondamento.
-- **Dati precedenti**. L’archivio e il formato JSON restano compatibili. Le opzioni tecniche dismesse e gli importi storici restano nei dati originari senza comandare il nuovo calcolo. Nella versione precedente la voce «Da acquisire» corrispondeva a un’attestazione ancora mancante. Ora corrisponde alla bilaterale prevista. La rinuncia completa richiede una scelta espressa.
+- **Dati precedenti**. L’archivio e il formato JSON restano compatibili. Le opzioni tecniche dismesse e gli importi storici restano nei dati originari senza comandare il nuovo calcolo. Nelle anteprime precedenti alla 1.2.0 la voce «Da acquisire» corrispondeva a un’attestazione ancora mancante. Ora corrisponde alla bilaterale prevista. La rinuncia completa richiede una scelta espressa.
 
-La struttura dell’app e il motore F01–F05 sono preservati. La guida usa [decisions.js](src/guide/decisions.js) per scegliere tra le combinazioni e [equipment.js](src/guide/equipment.js) per ricavare le domande dai dati. Gli adeguamenti in `model.js` e `finance.js` riguardano il requisito arredi, l’esclusione dello scostamento nella guida, l’ipotesi fiscale e la frequenza dei costi. I 125 identificatori, i documenti normativi, le formule della superficie convenzionale, le aliquote tabellari e il catalogo restano invariati.
+La struttura dell’app e il motore F01–F05 sono preservati. La guida usa [decisions.js](src/guide/decisions.js) per scegliere tra le combinazioni e [equipment.js](src/guide/equipment.js) per ricavare le domande dai dati. Gli adeguamenti già presenti nella 1.2.0 in `model.js` e `finance.js` riguardano il requisito arredi, l’esclusione dello scostamento nella guida, l’ipotesi fiscale e la frequenza dei costi. I 125 identificatori, i documenti normativi, le formule della superficie convenzionale, le aliquote tabellari e il catalogo restano invariati.
 
 ### Regole di scelta e limiti
 
@@ -56,7 +63,7 @@ Per i lavori la base massima al centesimo è strettamente inferiore alla spesa d
 
 Il massimo compatibile è presentato per primo. La guida segnala se il risultato coperto dalle prove indicate è inferiore, se servono due firme o se è ancora da definire il tipo di arredamento. «Come posso aumentare il canone?» confronta cambiamenti con incremento positivo, raggruppa quelli equivalenti e conserva inalterata la pratica. Ipotizza clausole, arredi, lavori, efficientamento e dotazioni. Il costo dei futuri interventi resta da preventivare. Il maggior netto è calcolato a parità di altre spese. Una maggiore entrata lorda da sola non garantisce la convenienza economica.
 
-Il confronto è esclusivamente in cedolare secca, senza adeguamento ISTAT. I concordati sono confrontati sotto l’ipotesi dichiarata di conformità e ottenimento dei benefici. In mancanza di conferma si mostra anche il riferimento a parità di canone con cedolare ordinaria al 21% e IMU senza benefici non dimostrati. È un confronto prudenziale. Il regime effettivo va verificato prima della stipula. Per il 2025 e il 2026 l’IMU ordinaria è 1,02%, la comunale agevolata 0,48% e la riduzione nazionale del 25% porta allo 0,36% nei mesi con entrambi i requisiti. Con la sola riduzione nazionale sull’ordinaria il risultato è 0,765%. Le annualità successive sono proiezioni da verificare. Restano le 25 questioni F01, di cui 22 aperte, due parziali e una risolta. Vedi [questioni e fonti](DOCUMENTAZIONE/QUESTIONI_NORMATIVE_APERTE.md).
+Il confronto è esclusivamente in cedolare secca, senza adeguamento ISTAT. I concordati sono confrontati sotto l’ipotesi dichiarata di conformità e ottenimento dei benefici. Il riferimento prudenziale per valutare la perdita dei benefici usa la cedolare al 21% e l’IMU ordinaria a parità di canone. Il regime effettivo va verificato prima della stipula. Per il 2025 e il 2026 l’IMU ordinaria è 1,02%, la comunale agevolata 0,48% e la riduzione nazionale del 25% porta allo 0,36% nei mesi con entrambi i requisiti. Con la sola riduzione nazionale sull’ordinaria il risultato è 0,765%. Le annualità successive sono proiezioni da verificare. Restano le 25 questioni F01, di cui 22 aperte, due parziali e una risolta. Vedi [questioni e fonti](DOCUMENTAZIONE/QUESTIONI_NORMATIVE_APERTE.md).
 
 ### Attestazione e tasse
 
@@ -103,10 +110,12 @@ F06-03 riproduce il comportamento di calcolo usando dati inversi per la diagnosi
 4. La verifica della proposta confrontava invece il massimo tabellare della fascia comprensivo dei massimali delle voci selezionate. In Area 1, nella ricostruzione a +30%, il tetto di 5,10 €/m² del 4+2 in fascia alta dà 333,54 × 1,30 = 433,602, arrotondato a **433,60 €**. La differenza 800,00 − 433,60 è **366,40 €**. La base a 5,00 e il tetto a 5,10 spiegano i due risultati diversi. Questa corrispondenza aritmetica non conferma durata, caratteristiche o ammissibilità.
 5. La F06 scarta gli insiemi incompatibili prima di scegliere il prezzo. Un vecchio file che somma i due arredi richiede riconferma e mostra [le alternative](EVIDENZE_F06/Migrazione-arredo.png). Una variazione esclusa è indicata nel dettaglio.
 
-### Due verifiche indipendenti delle pertinenze
+### Due verifiche separate delle pertinenze
+
+F06-15 confronta due simulazioni nel test del motore. In Superfici si vedono solo le misure.
 
 - [Soglia di 41 m²](EVIDENZE_F06/Soglia-41.png). Nel profilo separato da 41 m², aggiungere 1 m² di terrazza porta da 53,30 m² maggiorati a 51,56 m². Il massimo del 3+2 in Area 1, fascia base, varia di −6,96 € al mese e −83,52 € all’anno. La discontinuità è rimasta quella dell’accordo.
-- [Veranda e punteggio](EVIDENZE_F06/Veranda-punteggio.png). In un altro profilo da 52 m² il coefficiente prudenziale zero lascia invariata la superficie. Confermare la dotazione qualificante porta il punteggio da 4 a 5 e la fascia da base a media. Effetto di +31,20 € mensili e +374,40 € annui. Per questo motivo i singoli effetti sono calcolati per differenza, ricalcolando le dipendenze, e non sono additivi.
+- [Veranda e punteggio](EVIDENZE_F06/Veranda-punteggio.png). In un altro profilo da 52 m² il [coefficiente prudenziale zero](EVIDENZE_F06/Veranda-metratura.png) lascia invariata la superficie. Confermare la dotazione qualificante porta il punteggio da 4 a 5 e la fascia da base a media. Effetto di +31,20 € mensili e +374,40 € annui. Questa differenza deriva dalla risposta in Dotazioni.
 
 ### Caso del libero da 1.000,00 € al mese
 
@@ -118,30 +127,32 @@ F06-14 e PL verificano separatamente un anno intero, quota del 100%, nessuna spe
 | Cedolare di competenza al 21% | 2.520,00 € |
 | IMU ordinaria su 1.200,00 × 1,05 × 160 | 2.056,32 € |
 | **Netto di competenza** | **7.423,68 €** |
-| Netto mensile equivalente | 618,64 € |
+| Netto mensile | 618,64 € |
 | Flusso di cassa senza saldo precedente né acconti | 9.943,68 € |
 
-La differenza di **2.520,00 €** è la cedolare maturata e ancora da versare nel primo anno simulato. A condizioni identiche, il secondo anno sconta 2.520,00 € di saldo e 2.520,00 € di acconti e la cassa scende a 4.903,68 €. Il reddito di competenza rimane 7.423,68 €. La differenza dipende dalle tempistiche. [Schermata dei movimenti](EVIDENZE_F06/4-4_390_07-cassa.png).
+La differenza di **2.520,00 €** è la cedolare maturata e ancora da versare nel primo anno simulato. A condizioni identiche, il secondo anno sconta 2.520,00 € di saldo e 2.520,00 € di acconti e la cassa scende a 4.903,68 €. Il reddito di competenza rimane 7.423,68 €. La differenza dipende dalle tempistiche. Questa riconciliazione storica resta nel test F06-14. La [scheda dell’app](EVIDENZE_F06/4-4_390_07-scheda.png) mostra soltanto il guadagno netto di competenza.
 
 ## Collaudo eseguito
 
-Il registro degli esiti contiene 295 righe. Sono superate 292 verifiche. La prova AVD-02 è fallita sull’emulatore, EXT-01 è da verificare con il servizio esterno e FIS-01 attende il telefono del proprietario. Le campagne casuali e sulle scadenze sono conteggiate come verifiche aggregate.
+Il registro degli esiti contiene 301 righe. Sono superate 298 verifiche. La prova AVD-02 è fallita sull’emulatore, EXT-01 è da verificare con il servizio esterno e FIS-01 attende il telefono del proprietario. Le campagne casuali e sulle scadenze sono conteggiate come verifiche aggregate.
 
 | Controllo | Esito |
 |---|---|
-| Node.js 24.22.3 | **209/209**. Conservati i 170 test precedenti con i 125 casi F01. Eseguiti 24 casi F06 aggiornati e 15 nuove regressioni MF-01–15. In F06-23 verificati gli estremi dell’ottimizzatore rispetto all’enumerazione esaustiva su 80 profili riproducibili. |
+| Node.js 24.22.3 | **211/211**. Conservati i 170 test precedenti con i 125 casi F01. Eseguiti 24 casi F06 aggiornati e 17 regressioni MF-01–17. In F06-23 verificati gli estremi dell’ottimizzatore rispetto all’enumerazione esaustiva su 80 profili riproducibili. |
 | Combinazioni | 12.288 chiavi distinte, 6.144 compatibili e 6.144 incompatibili, più una riga 4+4. Verifica delle 18.432 coppie ammissibili combinazione–zona. I controlli si svolgono nel motore, senza richiedere interventi al proprietario. |
 | Opus F05 | 22/22 sonde nel codice indipendente, incluse 26.298 scadenze con date iniziali 2025–2032 e durate da uno a dodici anni. Altre 20.000 pratiche casuali con zero differenze. |
-| Chromium e Playwright | **46/46**, 23 su PC e 23 su Android simulato, inclusi i controlli sulla soglia di superficie e sull’ottimizzatore. Adattati i selettori ai nuovi comandi, che includono l’apertura esplicita dell’esempio nelle prove storiche. Verifiche di accessibilità automatiche con axe sulle 13 sezioni. |
-| Build e fonti | Build web e Android riuscite. Rigenerazione del catalogo identica. 19 risorse iniziali per 4.007.305 byte nella PWA di prova. 77 fonti e 9 documenti F01 facoltativi. Download, integrità, rimozione e riapertura senza rete verificati. |
-| Aggiornamento PWA | Passaggio dalla build reale della 1.1.1-f06 (`39d3b8f`) alla F06 alla stessa origine, sostituzione della cache di base, [riapertura fuori rete](EVIDENZE_F06/Aggiornamento-PWA.png) della pratica da 506,52 € e dell’accordo di 289.744 byte. |
+| Chromium e Playwright | **50/50**, 25 su PC e 25 su Android simulato, inclusi i controlli sulla soglia di superficie e sull’ottimizzatore. Adattati i selettori ai nuovi comandi, che includono l’apertura esplicita dell’esempio nelle prove storiche. Verifiche di accessibilità automatiche con axe sulle 13 sezioni. |
+| Build e fonti | Build web e Android riuscite. Rigenerazione del catalogo identica. 19 risorse iniziali per 4.005.437 byte nella PWA di prova. 77 fonti e 9 documenti F01 facoltativi. Download, integrità, rimozione e riapertura senza rete verificati. |
+| Aggiornamento PWA | Passaggio dalla build reale della 1.2.0-f06 (`344bf00`) alla 1.2.1-f06 sulla stessa origine, sostituzione della cache di base, [riapertura fuori rete](EVIDENZE_F06/Aggiornamento-PWA.png) della pratica da 506,52 € e dell’accordo di 289.744 byte. |
 | Contenuto APK | Firma v2 e v3 e allineamento verificati con Android Build Tools 35.0.0. Nelle **9 prove superate** sui file estratti dall’APK, Chromium simula il canale di salvataggio Android e serve le fonti dalle copie locali. Verificati 13 schermi, PDF, Excel, JSON, iCalendar, GPS, zona, archiviazione e controllo delle 86 impronte. |
 
-**Anomalia rilevata e corretta nel collaudo**. Cambiando velocemente il Comune nella sezione Uffici, il caricamento tardivo della carta poteva usare la mappa Leaflet già chiusa. Un’esecuzione della suite ha registrato l’errore su PC. F06-U lo ha riprodotto ritardando l’immagine su PC e Android simulato. Ora il cambio filtro annulla la richiesta e scollega il vecchio gestore dell’immagine. Le due ripetizioni mirate e l’intera suite sono superate. Anche i riferimenti dei test ai pulsanti rimossi sono stati aggiornati.
+**Percorso offline 6+2**. Nella prima esecuzione completa, 49 prove superate su 50. Su PC il titolo di Uffici non è apparso nei cinque secondi attesi dopo il passaggio da Documenti. Cinque repliche consecutive del percorso intero e dodici aperture dirette di Uffici in modalità offline sono riuscite. L’ultima esecuzione completa ha incluso di nuovo il percorso su PC e su Android simulato, mantenendo lo stesso limite di attesa. La causa del primo episodio resta da accertare. Le ripetizioni diagnostiche non sono sommate al totale.
 
-**Android virtuale**. AVD-01 ha aggiornato Affitti · F06 su Android 15 x86_64 tramite `adb install --no-streaming -r` dalla 1.1.1-f06 alla 1.2.0-f06. Il gestore dei pacchetti ha restituito Success e `dumpsys package` ha confermato il passaggio dal codice 7 all’8. La firma è la stessa. Vedi i [riscontri di sistema](EVIDENZE_F06/Android15-riscontro.txt).
+**Anomalia corretta nella 1.2.0**. Cambiando velocemente il Comune nella sezione Uffici, il caricamento tardivo della carta poteva usare la mappa Leaflet già chiusa. Un’esecuzione della suite ha registrato l’errore su PC. F06-U lo ha riprodotto ritardando l’immagine su PC e Android simulato. Ora il cambio filtro annulla la richiesta e scollega il vecchio gestore dell’immagine. Le due ripetizioni mirate e l’intera suite sono superate. Anche i riferimenti dei test ai pulsanti rimossi sono stati aggiornati.
 
-**AVD-02 · Avvio non superato nell’emulatore.** La copia installata ha la stessa impronta del file consegnato. Il processo di visualizzazione WebView 124 si è interrotto prima della panoramica con SIGTRAP. L’app ha mostrato il [messaggio di recupero](EVIDENZE_F06/Android15-WebView.png). L’arresto corrisponde allo stesso punto della libreria già registrato con la 1.1.1 e con l’app di controllo di Chromium nell’ambiente virtuale senza accelerazione hardware. È un limite riproducibile anche fuori da Pinerolo Affitti. Non è accertato l’esito su dispositivo fisico con la 1.2.0. Le 59 immagini nel browser sono distinte da questa schermata nativa.
+**Android virtuale**. AVD-01 ha aggiornato Affitti · F06 su Android 15 x86_64 tramite `adb install --no-streaming -r` dalla 1.2.0-f06 alla 1.2.1-f06. Il gestore dei pacchetti ha restituito Success. Il registro di sistema conferma la sostituzione del pacchetto e `dumpsys package` rileva il codice 9. La firma è la stessa. Vedi i [riscontri di sistema](EVIDENZE_F06/Android15-riscontro.txt).
+
+**AVD-02 · Avvio non superato nell’emulatore.** La copia installata ha la stessa impronta del file consegnato. Il processo di visualizzazione WebView 124 si è interrotto prima della panoramica con SIGTRAP. L’app ha mostrato il [messaggio di recupero](EVIDENZE_F06/Android15-WebView.png). L’arresto corrisponde allo stesso punto della libreria già registrato con la 1.1.1, la 1.2.0 e con l’app di controllo di Chromium nell’ambiente virtuale senza accelerazione hardware. È un limite riproducibile anche fuori da Pinerolo Affitti. Non è accertato l’esito su dispositivo fisico con la 1.2.1. Le 63 immagini nel browser sono distinte da questa schermata nativa.
 
 I cinque percorsi principali partono dalla schermata iniziale vuota, senza inserimenti diretti nel modello o nel database. Il test immette i dati attraverso i controlli dell’interfaccia. I cinque profili sintetici hanno dati di prova espliciti, tra cui il civico 12 e una rendita di 1.200,00 €. Sono distinti dal caso F06-C privo di civico e rendita. Il percorso P6 prosegue a rete disattivata dopo l’installazione. Tutti arrivano alla scelta della durata, ai moduli, alla mappa degli uffici, alle spunte, al file calendario e alla riapertura della pratica.
 
@@ -161,7 +172,7 @@ La prova [F06-O](EVIDENZE_F06/Ottimizzatore-netto.png) conserva la regressione s
 
 La scelta rimane soltanto manuale. L’Allegato 0 resta visibile con Centro rosso, Semicentro blu e Periferia grigia. Né GPS, né coordinate, né tocco, né risultati della ricerca inseriscono o suggeriscono una zona. La [carta con punto](EVIDENZE_F06/5-2_390_01-zona.png) mantiene l’avvertenza sugli scarti di 80–120 m misurati da Opus e sul margine prudenziale di 150 m. Un caso al confine richiede conferma del Comune o di un firmatario.
 
-L’indice locale usa 360 vie e 8.293 numeri dell’[estratto ANNCSU del 28/01/2025 distribuito da onData](https://github.com/ondata/archivio_anncsu/tree/main/output). Il file di Pinerolo non offre una posizione verificabile per ogni civico. Per i punti disponibili in rubrica l’app indica se ha localizzato l’edificio o solo la via. Negli altri casi si può toccare la carta o richiedere la ricerca online. Solo la richiesta esplicita invia l’indirizzo a Photon di komoot su dati OpenStreetMap. F06-Z usa risposte controllate sia valide sia di errore. La rete di collaudo non ha consentito di validare la disponibilità del servizio dal vivo. I risultati fuori Comune vengono scartati. Non è stato svolto un nuovo controllo HTTP completo dei siti istituzionali.
+L’indice locale usa 360 vie e 8.293 numeri dell’[estratto ANNCSU del 28/01/2025 distribuito da onData](https://github.com/ondata/archivio_anncsu/tree/main/output). Il file di Pinerolo non offre una posizione verificabile per ogni civico. Per i punti disponibili in rubrica l’app indica se ha localizzato l’edificio o solo la via. Negli altri casi si può toccare la carta o richiedere la ricerca online. Solo la richiesta esplicita invia l’indirizzo a Photon di komoot su dati OpenStreetMap. F06-Z usa risposte controllate sia valide sia di errore. La rete di collaudo ha rifiutato la connessione al servizio dal vivo con un errore 403 del proxy. I risultati fuori Comune vengono scartati. Non è stato svolto un nuovo controllo HTTP completo dei siti istituzionali.
 
 Le pratiche restano nell’archivio IndexedDB locale. L’importazione verifica la struttura, conserva le informazioni e le vecchie spunte, distingue i valori predefiniti ambigui e richiede di ricontrollare le combinazioni incoerenti. Un vecchio deposito a zero senza rinuncia esplicita e un APE predefinito assente sono trattati come da confermare. Si conserva il riepilogo delle percentuali precedenti. L’anteprima aggiorna la precedente F06 e resta separata dalla versione stabile 1.0.0. Per trasferire una pratica dalla stabile o dalla PWA occorre il backup JSON. Nessun dato del dispositivo viene pubblicato.
 
@@ -199,16 +210,16 @@ npm run apk:preview
 node android/test-apk.mjs android/build/Pinerolo-Affitti-F06.apk
 ```
 
-Per ottenere la build precedente compilare in una cartella separata `39d3b8f` con `npm ci` e `npm run build`. Per i riferimenti indipendenti usare [gli script F05 di Opus](https://github.com/giacomo84github/PINEROLO_AFFITTI/tree/a018a29b08487acdeb21e9e847391996983f4bf1/COLLAUDO_F05/prove_f05) con la cartella `src` della F06, mantenendo i percorsi relativi. Eseguire `node COLLAUDO_F05/prove_f05/f05.mjs` e `node COLLAUDO_F05/prove_f05/fuzz_f05.mjs`. Le vecchie prove browser di Opus dipendono dalla precedente interfaccia. Per il nuovo percorso valgono le prove Playwright nel ramo, distinte dal riscontro indipendente del motore.
+Per ottenere la build precedente compilare in una cartella separata `344bf00` con `npm ci` e `npm run build`. Per i riferimenti indipendenti usare [gli script F05 di Opus](https://github.com/giacomo84github/PINEROLO_AFFITTI/tree/a018a29b08487acdeb21e9e847391996983f4bf1/COLLAUDO_F05/prove_f05) con la cartella `src` della F06, mantenendo i percorsi relativi. Eseguire `node COLLAUDO_F05/prove_f05/f05.mjs` e `node COLLAUDO_F05/prove_f05/fuzz_f05.mjs`. Le vecchie prove browser di Opus dipendono dalla precedente interfaccia. Per il nuovo percorso valgono le prove Playwright nel ramo, distinte dal riscontro indipendente del motore.
 
 ## Versione consegnata
 
-**Affitti · F06**, versione `1.2.0-f06`, codice 8, pacchetto `io.github.giacomo84github.pineroloaffitti.anteprima`. Il file firmato è consegnato solo in chat. Per aggiornare, salvare una copia JSON di ogni pratica e aprire l’APK senza disinstallare l’anteprima. Archivio privato e firma restano fuori dal repository.
+**Affitti · F06**, versione `1.2.1-f06`, codice 9, pacchetto `io.github.giacomo84github.pineroloaffitti.anteprima`. Il file firmato è consegnato solo in chat. Per aggiornare, salvare una copia JSON di ogni pratica e aprire l’APK senza disinstallare l’anteprima. Archivio privato e firma restano fuori dal repository.
 
-Impronta SHA-256 di `Pinerolo-Affitti-F06-1.2.0.apk`
+Impronta SHA-256 di `Pinerolo-Affitti-F06-1.2.1.apk`
 
 ```text
-949f34fb7521098dacf275852b1fe8f977123baa21f131973dcc489d4f0797ff
+b2cfe7eb7e9a37a6fb8cd5dbaa7aa1473874e67d20d84e360c4ee70f3f23188a
 ```
 
 La pubblicazione definitiva richiede la prova sul telefono del proprietario e una successiva autorizzazione esplicita.

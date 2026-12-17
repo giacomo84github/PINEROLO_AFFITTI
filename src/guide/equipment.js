@@ -107,20 +107,12 @@ const topics = [
 ];
 export const canonical = (k) => ({ private: "1a", valves: "4b" })[k] || k;
 
-const linked = {
-  B: "parking",
-  Pc: "parking",
-  C: "2",
-  So: "3",
-  Sc: "green",
-  Ve: "18",
-  altro: "parking",
-};
 const positive = (p, k) => +p[k] > 0;
 const specifiedZero = (p, k) => p[k] !== "" && +p[k] === 0;
 const covered = (p) => positive(p, "B") || positive(p, "Pc");
 
-// La superficie descrive lo spazio. Solo i requisiti aggiuntivi danno punti.
+// Le misure già note servono solo a formulare la domanda. Una modifica
+// dei metri non assegna punti e non cancella le risposte sulle dotazioni.
 export function questionsFor(p) {
   const area = surfaces(p).home;
   return topics.map(([title, list]) => [
@@ -128,6 +120,9 @@ export function questionsFor(p) {
     list.flatMap((q) => {
       const [key, , opts] = q;
       if (key === "parking") {
+        const uncovered =
+          p.items.includes("1b") || p.answers.featureparking === "private";
+        if (uncovered || (!covered(p) && p.items.includes("1a"))) return [q];
         if (covered(p)) {
           const part =
             +p.B && +p.Pc
@@ -163,8 +158,15 @@ export function questionsFor(p) {
             ],
           ];
       }
-      if (key === "green" && +p.Sc) return [];
-      if (key === "green" && specifiedZero(p, "Sc"))
+      if (key === "green" && +p.Sc)
+        return [
+          [
+            key,
+            "Quale uso del giardino o cortile è incluso nell’affitto?",
+            opts,
+          ],
+        ];
+      if (key === "green" && specifiedZero(p, "Sc") && !p.items.includes("7b"))
         return [[key, "C’è un’area verde condominiale?", [opts[0]]]];
       if (key === "19" && area <= K.doppioIngresso) return [];
       const detail = {
@@ -175,7 +177,8 @@ export function questionsFor(p) {
           "La veranda indicata è un balcone o un terrazzo senza elementi radianti?",
         ],
       }[key];
-      if (detail && specifiedZero(p, detail[0])) return [];
+      if (detail && specifiedZero(p, detail[0]) && !p.items.includes(key))
+        return [];
       if (detail && +p[detail[0]]) return [[key, detail[1]]];
       return [q];
     }),
@@ -193,38 +196,6 @@ export function featureValue(p, [key, , choices]) {
     return stored;
   if (!choices) return p.items.includes(key) ? "yes" : "";
   return choices.find(([id]) => p.items.includes(canonical(id)))?.[0] || "";
-}
-export function updateArea(p, k, v) {
-  const change = { [k]: v },
-    key = linked[k],
-    slot = "feature" + key;
-  if (!key) return change;
-  // Togliendo la pertinenza si annulla anche la risposta che la riguardava.
-  if ((+p[k] > 0 && !+v) || (p[k] === "" && v !== "" && !+v)) {
-    let ids = [key];
-    if (key === "parking") {
-      if (k === "altro") {
-        ids = ["1b", ...(p.answers[slot] === "private" ? ["1a"] : [])];
-      } else if (covered({ ...p, ...change }) || p.answers[slot] === "private")
-        return change;
-      else ids = ["1a"];
-    }
-    if (key === "green") ids = ["7b"];
-    if (
-      !p.items.some((id) => ids.includes(id)) &&
-      p.answers[slot] &&
-      !["no", ""].includes(p.answers[slot])
-    )
-      return change;
-    change.items = p.items.filter((id) => !ids.includes(id));
-    change.answers = { ...p.answers, [slot]: "" };
-  }
-  return change;
-}
-export function linkedItems(p) {
-  let items = p.items.slice();
-  if (+p.Sc) items = [...items.filter((k) => k !== "7a" && k !== "7b"), "7b"];
-  return items;
 }
 export function furnitureAnswer(p) {
   const a = p.answers;

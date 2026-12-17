@@ -4,6 +4,8 @@ import {
   blank,
   example,
   quote,
+  round,
+  D,
   surfaces,
   score,
   K,
@@ -21,7 +23,6 @@ import {
   alternatives,
   eligibility,
   candidates,
-  impact,
   best,
 } from "../src/guide/decisions.js";
 import { lookup, photonResults } from "../src/guide/address.js";
@@ -304,17 +305,19 @@ test("F06-14 · reddito di competenza e cassa del 4+4 sono riconciliati su due e
   assert.equal(a.netTotal, 37118.4);
   assert.ok(a.years.every((x) => x.gross === 12000));
 });
-test("F06-15 · pertinenze, discontinuità reale presso 41 m² e variazione del punteggio", () => {
+test("F06-15 · soglia dei 41 m² e uso della veranda dichiarato nelle dotazioni", () => {
   const p = form({ A: 41, Te: 1 });
-  const x = impact(p, "3+2", "Te", best(p, "3+2"));
-  assert.ok(x.diff < 0);
-  assert.equal(x.diff, -6.96);
-  assert.equal(x.annual, -83.52);
-  const v = form({ Ve: 10, items: ["1a", "2", "3", "4b", "18"] });
+  const price = (p) => best(p, "3+2").ceiling;
+  const delta = round(D(price(p)).minus(price({ ...p, Te: "" })));
+  assert.equal(delta, -6.96);
+  assert.equal(round(D(delta).times(12)), -83.52);
+  const items = ["1a", "2", "3", "4b"];
+  const v = form({ Ve: 10, items });
+  const withAnswer = form({ Ve: 10, items: [...items, "18"] });
   assert.equal(surfaces(v).parts.Ve, 0);
-  const delta = impact(v, "3+2", "Ve", best(v, "3+2"));
-  assert.equal(delta.points, 1);
-  assert.equal(delta.diff, 31.2);
+  assert.deepEqual(surfaces(v), surfaces(withAnswer));
+  assert.equal(score(withAnswer).P - score(v).P, 1);
+  assert.equal(round(D(price(withAnswer)).minus(price(v))), 31.2);
   const a = form({ Pc: 10 }, {}, true);
   assert.equal(surfaces({ ...a, opts: { parking: true } }).parts.Pc, 8);
 });

@@ -27,7 +27,7 @@ import {
   Sheet,
 } from "lucide-react";
 import { Ctx, Page, Card, notice, useApp } from "./ui.jsx";
-import { example } from "./model.js";
+import { example, surfaces } from "./model.js";
 import { fresh, migrate, normalize, simulate } from "./guide/decisions.js";
 import { Progress, FooterNav } from "./guide/Common.jsx";
 import { exportFile, download } from "./export.js";
@@ -308,7 +308,12 @@ function App() {
     else drawer.current.close();
   }, [open]);
   const safe = useMemo(() => normalize(p), [p]);
-  const r = useMemo(() => simulate(safe), [safe]);
+  // Nei primi due passi bastano le misure per la barra di avanzamento.
+  const onlyAreas = key === "immobile" || key === "superfici";
+  const r = useMemo(
+    () => (onlyAreas ? { a: surfaces(safe) } : simulate(safe)),
+    [safe, onlyAreas],
+  );
   function answer(k, v) {
     patch({ answers: { ...p.answers, [k]: v } });
   }
@@ -417,7 +422,7 @@ function App() {
           </React.Suspense>
           <FooterNav section={key} />
           <footer>
-            F06 · 1.2.0 · {notice} Dati al 15/12/2026 ·{" "}
+            F06 · 1.2.1 · {notice} Dati al 15/12/2026 ·{" "}
             {offline ? "Disponibile offline" : "Versione web"}
           </footer>
         </main>
@@ -454,7 +459,7 @@ function App() {
                   await exportFile(
                     kind,
                     { ...safe, sign: p.sign, start: p.start },
-                    r,
+                    onlyAreas ? simulate(safe) : r,
                   );
                 }
               } catch (e) {

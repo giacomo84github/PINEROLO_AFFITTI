@@ -1,3 +1,37 @@
+Anteprima 1.2.1-f06 su Android 15 virtuale x86_64, senza accelerazione hardware.
+Aggiornamento dell’AVD usato per la 1.2.0-f06 con adb install --no-streaming -r.
+Il registro del gestore dei pacchetti mostra la sostituzione con conservazione dei dati.
+Estratto con percorsi interni abbreviati
+
+12-17 11:40:57.234 I/PackageManager(  555): Update package io.github.giacomo84github.pineroloaffitti.anteprima code path […]; Retain data and using new
+
+Risposta dell’installatore, versione da dumpsys package e avvio
+
+avvio Thu Dec 17 11:39:08 UTC 2026
+Performing Push Install
+Success
+    versionCode=9 minSdk=26 targetSdk=35
+    versionName=1.2.1-f06
+apertura Thu Dec 17 11:41:42 UTC 2026
+Starting: Intent { cmp=io.github.giacomo84github.pineroloaffitti.anteprima/io.github.giacomo84github.pineroloaffitti.MainActivity }
+
+Impronta SHA-256 dell’APK installato, letta sul dispositivo virtuale con pm path e sha256sum
+b2cfe7eb7e9a37a6fb8cd5dbaa7aa1473874e67d20d84e360c4ee70f3f23188a
+Stessa impronta del file di anteprima consegnato. Firma v2 e v3 verificata.
+
+12-17 11:42:10.553 I/WebViewFactory( 1790): Loading com.android.webview version 124.0.6367.219 (code 636771907)
+12-17 11:42:34.236 I/ActivityTaskManager(  555): Displayed io.github.giacomo84github.pineroloaffitti.anteprima/io.github.giacomo84github.pineroloaffitti.MainActivity for user 0: +46s249ms
+12-17 11:44:16.721 F/DEBUG   ( 1934): signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr --------
+12-17 11:44:16.724 F/DEBUG   ( 1934):       #00 pc 00000000017971cc  /product/app/webview/webview.apk!libwebviewchromium.so (offset 0x7428000) (BuildId: 68dabd72c6088238cbfc9a5fbfe211f916771df5)
+12-17 11:44:17.332 I/Zygote  (  878): Process 1934 exited due to signal 5 (Trap)
+12-17 11:44:17.661 E/chromium( 1790): [ERROR:aw_browser_terminator.cc(154)] Renderer process (1934) crash detected (code 5).
+
+AVD-01 superato, AVD-02 non superato. Lo schermo di recupero è riprodotto in Android15-WebView.png.
+Anche il launcher e l’interfaccia di sistema hanno segnalato ritardi di risposta durante la prova.
+L’aggiornamento del pacchetto da solo non prova l’apertura di una pratica su Android fisico.
+
+Riscontri storici
+
 Anteprima 1.2.0-f06 su Android 15 virtuale x86_64, senza accelerazione hardware.
 Aggiornamento con adb install --no-streaming -r. Versioni lette con dumpsys package.
 

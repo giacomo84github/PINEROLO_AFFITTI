@@ -1,7 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { strFromU8, unzipSync } from "fflate";
-import { score, surfaces, round, D, types } from "../src/model.js";
+import {
+  score,
+  surfaces,
+  round,
+  D,
+  types,
+  example,
+  scope,
+} from "../src/model.js";
 import { expenses } from "../src/finance.js";
 import {
   fresh,
@@ -16,7 +24,6 @@ import {
 import {
   pendingEquipment,
   questionsFor,
-  updateArea,
   furnitureAnswer,
 } from "../src/guide/equipment.js";
 import { validate } from "../src/storage.js";
@@ -122,8 +129,9 @@ test("MF-03 · acquisti preesistenti, soglie storiche e risposta aggiornata", ()
   );
   assert.equal(migrate(v).costE, 5000);
 });
-test("MF-04 · superficie e punteggio sono distinti, niente doppi punti o residui", () => {
-  const p = raw({ B: 15, Pc: 12, C: 5, So: 7, Sc: 20, Ve: 4, items: ["7a"] });
+test("MF-04 · misure e risposte restano indipendenti, anche con giardino esclusivo", () => {
+  const areas = { B: 15, Pc: 12, C: 5, So: 7, Sc: 20, Ve: 4 };
+  const p = raw(areas);
   const qs = questionsFor(p)
     .flatMap(([, list]) => list)
     .map((q) => q[1])
@@ -132,18 +140,23 @@ test("MF-04 · superficie e punteggio sono distinti, niente doppi punti o residu
     qs,
     /Quale parcheggio|C’è una cantina|Quale spazio esterno|C’è un sottotetto/,
   );
-  assert.equal(score(normalize(p)).P, 1);
-  const withFacts = { ...p, items: ["1a", "2", "3", "7a", "18"] };
-  const a = normalize(withFacts);
-  assert.equal(score(a).P, 5);
-  assert.equal(surfaces(a).conv, surfaces(normalize(p)).conv);
-  assert.equal(surfaces(a).parts.B, 12);
-  assert(!a.items.includes("7a"));
-  let v = { ...withFacts, ...updateArea(withFacts, "B", "") };
-  assert(v.items.includes("1a"));
-  for (const k of ["Pc", "C", "So", "Ve", "Sc"])
-    v = { ...v, ...updateArea(v, k, "") };
-  assert(!v.items.some((k) => ["1a", "2", "3", "18", "7b"].includes(k)));
+  assert.match(qs, /uso del giardino/);
+  assert.equal(score(normalize(p)).P, 0);
+  const items = ["1a", "2", "3", "7b", "18"];
+  const withFacts = normalize({ ...p, items });
+  assert.equal(score(withFacts).P, 5);
+  assert.deepEqual(surfaces(withFacts), surfaces(normalize(p)));
+  assert.equal(surfaces(withFacts).parts.B, 12);
+  for (const k of Object.keys(areas))
+    for (const value of ["", "0", "12.34"]) {
+      const changed = normalize({ ...p, items, [k]: value });
+      assert.deepEqual(changed.items, items);
+      assert.equal(score(changed).P, 5);
+      assert.equal(score(normalize({ ...p, [k]: value })).P, 0);
+    }
+  const old = normalize(migrate({ ...p, items: ["7a"], cert: "two" }));
+  assert.deepEqual(old.items, ["7a"]);
+  assert.equal(score(old).P, 0.5);
 });
 test("MF-05 · risposte mancanti rilevate senza conferma cumulativa", () => {
   let p = raw(
@@ -428,4 +441,55 @@ test("MF-15 · prospetti senza i parametri avanzati, rendite e importi riconcili
         .find((row) => row.q.type === t)
         .years.every((y) => y.ced.pct === 21),
     );
+});
+
+test("MF-16 · le otto combinazioni delle tre eccezioni conservano il significato nei backup", () => {
+  for (let mask = 0; mask < 8; mask++) {
+    const flags = {
+      company: !!(mask & 1),
+      excluded: !!(mask & 2),
+      tenantCompany: !!(mask & 4),
+    };
+    for (const source of [example, raw()]) {
+      const practice = migrate(
+        JSON.parse(JSON.stringify({ ...source, ...flags })),
+      );
+      for (const flag of Object.keys(flags))
+        assert.equal(practice[flag], flags[flag]);
+      const check = scope(normalize(practice));
+      assert.equal(
+        check.errors.includes("E-FUORI-AMBITO"),
+        flags.company || flags.excluded,
+      );
+      assert.equal(
+        check.warnings.includes("W-CEDOLARE-IMPRESA"),
+        flags.tenantCompany,
+      );
+    }
+  }
+});
+
+test("MF-17 · il confronto esportato affianca netto mensile e 4+4 senza importi di cassa", () => {
+  const p = normalize(migrate(example));
+  const result = simulate(p);
+  assert.deepEqual(
+    result.rows.map((row) => row.parity),
+    [647.23, 658.77, 670.31, 681.85, null],
+  );
+  const files = unzipSync(xlsx(p, result));
+  const all = Object.keys(files)
+    .filter((name) => name.startsWith("xl/worksheets/"))
+    .map((name) => strFromU8(files[name]))
+    .join(" ");
+  assert.doesNotMatch(
+    all,
+    /netto se i benefici|movimenti sul conto|netto di riferimento|cassa|Netto mensile equivalente/i,
+  );
+  assert.match(all, /adeguamenti ISTAT/);
+  const rows = strFromU8(files["xl/worksheets/sheet2.xml"]).split("<row ");
+  const idx = rows.findIndex((r) => r.includes(">Netto mensile<"));
+  assert(idx > 0);
+  assert.match(rows[idx], />425\.63</);
+  assert.match(rows[idx + 1], /Mensile equivalente 4\+4/);
+  assert.match(rows[idx + 1], />647\.23</);
 });

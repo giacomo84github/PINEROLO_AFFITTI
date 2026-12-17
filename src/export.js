@@ -83,8 +83,7 @@ function sheets(p, r) {
       ],
       [
         "Proiezioni",
-        "Aliquote dopo il 2026 da verificare. " +
-          (p.cash ? "Cassa" : "Competenza"),
+        "Con la cedolare secca il canone non prevede adeguamenti ISTAT. Aliquote dopo il 2026 da verificare.",
       ],
       ...(r.simulation
         ? [
@@ -133,7 +132,6 @@ function sheets(p, r) {
     out["Ipotesi fiscali"] = [
       ["Stima annuale", ...types],
       ...[
-        ["Netto di riferimento", (x) => x.currentTax.net],
         ["Cedolare di riferimento", (x) => x.currentTax.ced.tax],
         ["IMU di riferimento", (x) => x.currentTax.property.tax],
         ["Risparmio nella simulazione", (x) => x.saving],
@@ -267,7 +265,7 @@ export function xlsx(p, r) {
   );
   data.forEach(([name, rows], i) => {
     const widths = types.includes(name)
-      ? [10, 10, ...Array(8).fill(19)]
+      ? [10, 10, ...Array(rows[0].length - 2).fill(19)]
       : name === "Confronto"
         ? [32, ...types.map(() => 22)]
         : name === "Scadenze"

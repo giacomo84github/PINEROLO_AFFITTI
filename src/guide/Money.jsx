@@ -50,6 +50,10 @@ export function Overview() {
   const data = missing(p, r);
   const started =
     dirty ||
+    p.company ||
+    p.excluded ||
+    p.tenantCompany ||
+    p.category === "A/10" ||
     p.address ||
     p.zone ||
     r.a.home ||
@@ -133,8 +137,8 @@ export function Overview() {
               {focus.first && (
                 <>
                   <div className="kpi">
-                    <small>Netto mensile equivalente</small>
-                    <strong>{euro(round(focus.first.net / 12))}</strong>
+                    <small>Netto mensile</small>
+                    <strong>{euro(round(D(focus.first.net).div(12)))}</strong>
                   </div>
                   <div className="kpi">
                     <small>Netto {p.year}</small>
@@ -549,7 +553,7 @@ function TaxBreakdown() {
           <Pair label="Guadagno netto finale annuo" bold>
             {euro(a.net)}
           </Pair>
-          <Pair label="Netto mensile equivalente" bold>
+          <Pair label="Netto mensile" bold>
             {euro(round(D(a.net).div(12)))}
           </Pair>
           {a.netYield !== null && (
@@ -609,9 +613,6 @@ function TaxBreakdown() {
           <summary>Se i benefici simulati non vengono riconosciuti</summary>
           <Pair label="Cedolare al 21%">{euro(row.currentTax.ced.tax)}</Pair>
           <Pair label="IMU ordinaria">{euro(row.currentTax.property.tax)}</Pair>
-          <Pair label="Netto annuale di riferimento">
-            {euro(row.currentTax.net)}
-          </Pair>
           <p>
             Verifica requisiti, canone e documenti con entrambe le associazioni.
           </p>
@@ -673,9 +674,12 @@ function NetCard({ row, winning }) {
       {row.beforeImu && <PreTax row={row} />}
       {a && (
         <>
-          <Pair label="Netto mensile equivalente" bold>
-            {euro(round(a.net / 12))}
+          <Pair label="Netto mensile" bold>
+            {euro(round(D(a.net).div(12)))}
           </Pair>
+          {row.parity != null && (
+            <Pair label="Mensile equivalente 4+4">{euro(row.parity)}</Pair>
+          )}
           <Pair label={"Netto nel " + a.y} bold>
             {euro(a.net)}
           </Pair>
@@ -689,38 +693,14 @@ function NetCard({ row, winning }) {
           <Pair label="Risparmio fiscale sul libero a pari canone">
             {euro(row.advantage)}
           </Pair>
-          {row.parity != null && (
-            <Pair label="4+4 per lo stesso netto al mese">
-              {euro(row.parity)}
-            </Pair>
-          )}
           {a.netYield !== null && (
             <Pair label="Rendimento netto">{pct(a.netYield)}</Pair>
-          )}
-          {!lib && !row.taxConfirmed && row.saving > 0 && (
-            <Pair label="Netto se i benefici non spettano">
-              {euro(row.currentTax.net)}
-            </Pair>
           )}
           {row.rejected && (
             <Note alert>
               Proposta fuori intervallo. Confronto al massimo dello scenario.
             </Note>
           )}
-          <details>
-            <summary>Netto e movimenti sul conto</summary>
-            <Pair label="Flusso di cassa temporaneo">{euro(a.cash)}</Pair>
-            <Pair label="Cedolare maturata">{euro(a.ced.tax)}</Pair>
-            <Pair label="Saldo cedolare precedente">{euro(a.balanceCed)}</Pair>
-            <Pair label="Acconti versati">{euro(a.ac.total)}</Pair>
-            {a.loss > 0 && <Pair label="Morosità">{euro(a.loss)}</Pair>}
-            <p>
-              Il netto sottrae le imposte maturate. La cassa segue le somme
-              incassate e i versamenti effettivi simulati. Nel primo anno senza
-              acconti conserva {euro(a.ced.tax)} per il saldo dell’anno
-              successivo. Non è guadagno aggiuntivo.
-            </p>
-          </details>
         </>
       )}
     </Card>
@@ -731,9 +711,6 @@ export function Comparison() {
   const rows = r.rows.filter((x) => x.first);
   const choices = rows.slice().sort((x, y) => y.first.net - x.first.net);
   const best = choices[0];
-  const reference = rows
-    .slice()
-    .sort((x, y) => y.currentTax.net - x.currentTax.net)[0];
   const extent = Math.max(1, ...choices.map((x) => Math.abs(x.first.net)));
   const bestTerm = rows.slice().sort((x, y) => y.netTotal - x.netTotal)[0];
   return (
@@ -744,7 +721,7 @@ export function Comparison() {
         safe.year +
         " · tua quota " +
         p.share +
-        "%. Media mensile calcolata sul netto annuo diviso dodici."
+        "%. Il netto mensile è il netto annuo diviso dodici. Con la cedolare secca il canone non prevede adeguamenti ISTAT."
       }
     >
       {best && (
@@ -792,16 +769,6 @@ export function Comparison() {
             Le barre indicano il netto di competenza, in rosso eventuali
             perdite. {rows.some((x) => x.peak) && r.fiscalNote}
           </p>
-          {rows.length > 1 && rows.some((x) => x.saving > 0) && (
-            <p>
-              Con il carico fiscale di riferimento, prima dei benefici da
-              ottenere, il netto più alto è del{" "}
-              <b>
-                {reference.q.type} · {euro(reference.currentTax.net)}
-              </b>
-              .
-            </p>
-          )}
         </Card>
       )}
       {!r.focus.peak && <MissingRent />}
@@ -826,8 +793,8 @@ export function Comparison() {
           />
           <p>
             Dal {safe.year} al {safe.year + safe.years - 1} per tutte le durate.
-            Il netto cumulato più alto è del {bestTerm.q.type}. Nessun aumento
-            ISTAT. Aliquote successive al 2026 da verificare.
+            Il netto cumulato più alto è del {bestTerm.q.type}. Aliquote
+            successive al 2026 da verificare.
           </p>
           {rows.map((x) => (
             <details key={x.q.type}>

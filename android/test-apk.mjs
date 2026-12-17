@@ -140,6 +140,23 @@ try {
   for (const width of [320, 360, 390, 430]) {
     await page.setViewportSize({ width, height: 820 });
     await button("Nuova pratica").click();
+    const scope = page
+      .locator("details")
+      .filter({ hasText: "Verifica l’ambito della locazione" });
+    await scope.locator("summary").click();
+    const questions = scope
+      .locator("select")
+      .filter({ has: page.locator('option[value="yes"]') });
+    await expect(questions).toHaveCount(3);
+    for (const q of await questions.all()) {
+      await expect(q).toHaveValue("yes");
+      await q.selectOption("no");
+      await expect(scope.getByRole("alert")).toContainText(
+        "cedolare secca al 10%",
+      );
+      await q.selectOption("yes");
+    }
+    await scope.locator("summary").click();
     await field(/Via e numero civico/).fill("Piazza Vittorio Veneto 1");
     await button("Cerca indirizzo").click();
     await expect(page.locator(".leaflet-overlay-pane path")).toBeVisible();
@@ -151,6 +168,9 @@ try {
     await input.tap();
     await page.keyboard.type("76,50", { delay: 40 });
     await expect(input).toHaveValue("76,50");
+    await expect(page.locator("main")).not.toContainText(
+      /Variazione del punteggio|Variazione mensile|Variazione annuale/,
+    );
     await expect(input).toBeInViewport();
     await page.setViewportSize({ width, height: 820 });
     await go("dotazioni");
@@ -201,7 +221,7 @@ try {
     console.log(
       "OK · APK estratto · " +
         width +
-        " px · avvio vuoto, decimali, firme, suggerimenti automatici, 8,04 €/mese e 86,84 €/anno netti, salvataggio",
+        " px · avvio vuoto, tre risposte con avvisi, sole metrature, decimali, firme, suggerimenti automatici, 8,04 €/mese e 86,84 €/anno netti, salvataggio",
     );
     await page.goto(origin + "/index.html");
     await page.reload();
@@ -231,6 +251,17 @@ try {
       page.locator('nav a[aria-current="page"]').first(),
     ).toHaveAttribute("href", "#" + key);
     await expect(page.locator("main > .heading h1")).toBeVisible();
+    if (key === "confronto") {
+      const pairs = page
+        .locator(".contractCards .card")
+        .first()
+        .locator(".pair");
+      await expect(pairs.nth(1)).toContainText("425,63");
+      await expect(pairs.nth(2)).toContainText("647,23");
+      await expect(page.locator("main")).not.toContainText(
+        /Netto e movimenti|Netto se i benefici|Flusso di cassa/,
+      );
+    }
   }
   assert.equal(network.length, 0);
   assert.equal(
@@ -240,7 +271,7 @@ try {
     0,
   );
   console.log(
-    "OK · 13 sezioni e calcolo iniziale senza rete né service worker",
+    "OK · 13 sezioni, netto ed equivalente 4+4 senza rete né service worker",
   );
   for (const [label, name] of [
     ["Riepilogo PDF", "pinerolo-affitti.pdf"],

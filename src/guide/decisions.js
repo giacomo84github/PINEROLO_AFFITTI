@@ -1,4 +1,4 @@
-import { linkedItems, furnitureAnswer } from "./equipment.js";
+import { furnitureAnswer } from "./equipment.js";
 import {
   blank,
   qualifyingPurchase,
@@ -145,7 +145,7 @@ export function normalize(raw) {
     renewYears: 4,
   });
   p.guarantee = ans.bond === "yes" || ans.other === "yes";
-  p.items = linkedItems(p).filter((id) => !["13", "14", "17"].includes(id));
+  p.items = p.items.filter((id) => !["13", "14", "17"].includes(id));
   const n = +ans.services;
   if (Number.isInteger(n) && n > 0 && n <= 100) p.items.push("13");
   if (p.items.includes("13") && n > 1) p.items.push("14");
@@ -510,32 +510,6 @@ export function simulate(p) {
     }[certificateMode(p)] +
     " Per i concordati l’aliquota comunale agevolata richiede due firme, residenza o dimora e dichiarazione IMU.";
   return r;
-}
-export function impact(p, type, k, current) {
-  const dependent = { B: "1a", Pc: "1a", C: "2", So: "3", Sc: "7b", Ve: "18" };
-  let linked = dependent[k];
-  if (p.answers.featureparking === "private" && linked === "1a") linked = null;
-  if (k === "altro")
-    linked = p.answers.featureparking === "private" ? "1a" : "1b";
-  const without = {
-    ...p,
-    [k]: "",
-    items: p.items.filter(
-      (id) =>
-        id !== linked ||
-        (id === "1a" && ((k === "B" && +p.Pc) || (k === "Pc" && +p.B))),
-    ),
-  };
-  const minus = best(without, type);
-  if (!current) return null;
-  if (!minus && surfaces(without).home > 0) return null;
-  const diff = round(D(current.ceiling).minus(minus?.ceiling || 0));
-  return {
-    diff,
-    annual: round(D(diff).times(12)),
-    points: round(D(current.s.P).minus(minus?.s.P || 0)),
-    before: surfaces(without),
-  };
 }
 // Il delta è la differenza tra due canoni arrotondati sulla stessa base.
 // In questo modo si include anche il centesimo dovuto agli altri aumenti.

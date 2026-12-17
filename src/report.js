@@ -1,4 +1,4 @@
-import { bonuses, types, zones } from "./model.js";
+import { bonuses, types, zones, D, round } from "./model.js";
 
 export const vacancyNote =
   "Per lo sfitto il netto include l’IMU. Di norma questa sostituisce l’IRPEF fondiaria e le addizionali. Se l’abitazione sfitta soggetta a IMU è nello stesso comune dell’abitazione principale del proprietario, il 50% del reddito fondiario concorre a IRPEF e addizionali. Queste imposte sono escluse dalla simulazione (D.Lgs. 23/2011, artt. 8 e 9, c. 9).";
@@ -35,11 +35,11 @@ export function comparison(p, r) {
     row("Spese una tantum", (a) => a.once),
     row("Totale spese", (a) => a.costs),
     row("Netto di competenza", (a) => a.net),
-    row("Flusso di cassa", (a) => a.cash),
+    row("Netto mensile", (a) => round(D(a.net).div(12))),
+    row("Mensile equivalente 4+4", (_, a) => a.parity),
     row("Rendimento lordo", (a) => a.grossYield, "percent"),
     row("Rendimento netto", (a) => a.netYield, "percent"),
     row("Cumulato · " + p.years + " anni", (_, a) => a.total),
-    row("4+4 di pareggio", (_, a) => a.parity),
     ["Durata minima", ...types.map((t) => +t[0] + +t[2] + " anni"), "text"],
     row("Aliquota cedolare", (a) => a.ced.pct, "percent"),
   ];
@@ -121,7 +121,6 @@ export function annualRows(rows) {
       "Ricorrenti",
       "Una tantum",
       "Netto",
-      "Cassa",
     ],
     ...rows.map((a) => [
       a.y,
@@ -133,7 +132,6 @@ export function annualRows(rows) {
       a.recurring,
       a.once,
       a.net,
-      a.cash,
     ]),
   ];
 }

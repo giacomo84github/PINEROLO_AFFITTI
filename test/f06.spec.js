@@ -290,11 +290,21 @@ for (const [term, width, profile] of profiles)
         page.locator(".contractCards .card").nth(types.indexOf(term)),
         true,
       );
-      const cash = page.locator(".contractCards .card").last();
-      await cash.locator("summary").click();
-      await expect(cash).toContainText("9.943,68");
-      await expect(cash).toContainText("2.520,00");
-      await take("07-cassa", cash, term === "4+4");
+      const cards = page.locator(".contractCards .card");
+      await expect(cards.last()).toContainText("618,64");
+      await expect(cards.last()).toContainText("2.520,00");
+      await expect(cards.last()).not.toContainText("Mensile equivalente 4+4");
+      await expect(page.locator("main")).not.toContainText(
+        /Netto mensile equivalente|Netto se i benefici non spettano|Netto e movimenti sul conto|Flusso di cassa|9\.943,68/,
+      );
+      await expect(page.locator("main")).toContainText("adeguamenti ISTAT");
+      for (let j = 0; j < 4; j++) {
+        const pairs = cards.nth(j).locator(".pair");
+        await expect(pairs.nth(1).locator("span")).toHaveText("Netto mensile");
+        await expect(pairs.nth(2).locator("span")).toHaveText(
+          "Mensile equivalente 4+4",
+        );
+      }
       await go(page, "documenti");
       await expect(page.locator(".tabs [aria-pressed=true]")).toHaveText(term);
       await take("08-documenti");
@@ -579,12 +589,15 @@ test("F06-S · soglia dei 41 m², veranda con punti e riduzione del minimo", asy
   await field(page, /Abitazione, esclusi/).fill("41");
   await field(page, "Terrazze").fill("1");
   const terrace = page.locator("article").filter({ hasText: "Terrazze" });
-  await expect(terrace).toContainText("-6,96");
-  await expect(terrace).toContainText("-83,52");
+  await expect(terrace).toContainText("0,25");
+  await expect(page.locator("main")).toContainText("51,56");
+  await expect(page.locator("main")).not.toContainText(
+    /€|punteggio|Variazione mensile|Variazione annuale/i,
+  );
   await inspect(
     page,
     "Soglia-41",
-    page.locator(".card").filter({ hasText: "Quanto incide" }),
+    page.locator(".card").filter({ hasText: "Superficie usata" }),
     mobile,
   );
   await field(page, "Terrazze").fill("");
@@ -599,18 +612,19 @@ test("F06-S · soglia dei 41 m², veranda con punti e riduzione del minimo", asy
   await expect(page.locator(".quality")).toContainText("Base");
   await field(page, /La veranda indicata/).selectOption("yes");
   await expect(page.locator(".quality")).toContainText("Media");
+  await inspect(page, "Veranda-punteggio", page.locator(".quality"), mobile);
   await page.locator(".footNav").getByText("Indietro").click();
   const veranda = page.locator("article").filter({ hasText: "Verande" });
   await expect(veranda).toContainText("0,00");
-  await expect(veranda).toContainText("31,20");
-  await expect(veranda).toContainText("374,40");
+  await expect(veranda).not.toContainText(/punteggio|punti|€|canone/i);
   await inspect(
     page,
-    "Veranda-punteggio",
+    "Veranda-metratura",
     page.locator(".card").filter({ hasText: "Quanto incide" }),
     mobile,
   );
   await go(page, "dotazioni");
+  await expect(page.locator(".quality")).toContainText("Media");
   await go(page, "variazioni");
   const card = page
     .locator(".card")
@@ -708,6 +722,8 @@ test("F06-P · pertinenze, acquisto documentabile e clausole senza ripetizioni",
     ),
   ).toHaveCount(0);
   const score = main.locator(".quality");
+  await expect(score).toContainText("0,0");
+  await field(page, /Quale uso del giardino/).selectOption("7b");
   await expect(score).toContainText("1,0");
   await field(page, /Il box indicato/).selectOption("1a");
   await field(page, /La cantina indicata/).selectOption("yes");
@@ -722,7 +738,9 @@ test("F06-P · pertinenze, acquisto documentabile e clausole senza ripetizioni",
   await main.locator(".footNav a").first().click();
   await field(page, /Cantine/).fill("0");
   await go(page, "dotazioni");
-  await expect(field(page, /La cantina indicata/)).toHaveCount(0);
+  await expect(field(page, /cantina a uso/)).toHaveValue("yes");
+  await expect(score).toContainText("4,0");
+  await field(page, /cantina a uso/).selectOption("no");
   await expect(score).toContainText("3,0");
   await field(page, /Come viene affittato/).selectOption("full");
   await field(page, /La cucina comprende/).selectOption("no");
@@ -874,4 +892,99 @@ test.describe("Carta degli uffici", () => {
     await expect(page.locator(".schematic .leaflet-image-layer")).toBeVisible();
     expect(errors).toEqual([]);
   });
+});
+
+test("F06-A · tre domande positive, avvisi immediati e riapertura delle eccezioni", async ({
+  page,
+}, info) => {
+  const mobile = info.project.name.startsWith("Android");
+  if (mobile) await page.setViewportSize({ width: 360, height: 820 });
+  await start(page);
+  const scope = page
+    .locator("details")
+    .filter({ hasText: "Verifica l’ambito della locazione" });
+  await scope.locator("summary").click();
+  const questions = [
+    /Affitti come proprietario privato/,
+    /Affitti l’intera abitazione a Pinerolo/,
+    /L’inquilino affitta la casa come privato/,
+  ].map((label) => field(scope, label));
+  const alert = scope.getByRole("alert");
+  await expect(scope.locator("input[type=checkbox]")).toHaveCount(0);
+  await expect(alert).toHaveCount(0);
+  for (const q of questions) {
+    await expect(q).toHaveValue("yes");
+    await expect(q.locator("option")).toHaveText(["Sì", "No"]);
+  }
+  await inspect(page, "Ambito-locazione", scope, mobile);
+  for (const q of questions) {
+    await q.selectOption("no");
+    await expect(alert).toBeVisible();
+    await expect(alert).toContainText("cedolare secca al 10%");
+    await expect(alert).toContainText("agevolazioni IMU");
+    if (q === questions[0]) await inspect(page, "Ambito-avviso", scope, mobile);
+    await q.selectOption("yes");
+    await expect(alert).toHaveCount(0);
+  }
+  await questions[2].selectOption("no");
+  await button(page, "Salva").click();
+  await expect(page.locator(".toast")).toContainText("salvata");
+  await page.reload();
+  await page.locator("header .switch").click();
+  await page.getByRole("button", { name: /Nuova pratica ·/ }).click();
+  await page.locator("main a[href='#immobile']").click();
+  await expect(questions[2]).toHaveValue("no");
+  await expect(alert).toContainText("controverso");
+  await expect(questions[0]).toHaveValue("yes");
+  await expect(questions[1]).toHaveValue("yes");
+});
+
+test("F06-N · confronto del netto con il libero ed esportazione dalle superfici", async ({
+  page,
+}, info) => {
+  const mobile = info.project.name.startsWith("Android");
+  if (mobile) await page.setViewportSize({ width: 320, height: 820 });
+  await blankHome(page, info, 320);
+  await button(page, "Esporta").click();
+  const [file] = await Promise.all([
+    page.waitForEvent("download"),
+    button(page, "Confronto Excel").click(),
+  ]);
+  expect(file.suggestedFilename()).toBe("confronto.xlsx");
+  expect(await file.failure()).toBeNull();
+  await go(page, "dotazioni");
+  await field(page, /Quale classe indica/).selectOption("C");
+  await go(page, "variazioni");
+  await field(page, "Data di stipula").fill("2026-01-01");
+  await field(page, "Decorrenza").fill("2026-01-01");
+  await go(page, "canoni");
+  await field(page, /Importo mensile scelto/).fill("250");
+  await field(page, /importo mensile ipotizzato/).fill("1000");
+  await go(page, "imposte");
+  await field(page, /Rendita catastale dell’abitazione/).fill("1200");
+  await field(page, /rinunciato agli aumenti/).selectOption("yes");
+  await field(page, /presentato al Comune/).selectOption("yes");
+  await field(page, /residenza o dimora/).selectOption("yes");
+  await go(page, "confronto");
+  const card = page.locator(".contractCards .card").first();
+  const rows = card.locator(".pair");
+  await expect(rows.nth(1)).toContainText("Netto mensile");
+  await expect(rows.nth(1)).toContainText("164,52");
+  await expect(rows.nth(2)).toContainText("Mensile equivalente 4+4");
+  await expect(rows.nth(2)).toContainText("425,16");
+  await expect(card).toContainText("1.974,24");
+  await expect(card.locator("details")).toHaveCount(0);
+  const heading = page.locator("main > .heading");
+  await expect(heading).toContainText("non prevede adeguamenti ISTAT");
+  await inspect(page, "Confronto-ISTAT", heading, mobile);
+  await inspect(page, "Netto-mensile-4-4", card, mobile);
+  await page.locator(".footNav a").first().click();
+  await field(page, /Attestazione di congruità/).selectOption("none");
+  await expect(page.locator(".certEffect")).toContainText("1.660,56");
+  await go(page, "confronto");
+  await expect(rows.nth(1)).toContainText("26,14");
+  await expect(rows.nth(2)).toContainText("250,00");
+  await expect(card).not.toContainText(
+    /Netto se i benefici|movimenti sul conto/,
+  );
 });

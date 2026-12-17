@@ -19,15 +19,39 @@ import {
   questionsFor,
   featureValue,
   canonical,
-  updateArea,
   furnitureAnswer,
   pendingEquipment,
 } from "./equipment.js";
-import { impact } from "./decisions.js";
-import { Ask, Pair, Note, State, signed, sqm } from "./Common.jsx";
+import { Ask, Pair, Note, State, yn, sqm } from "./Common.jsx";
+
+// Le pratiche esistenti memorizzano le eccezioni. Manteniamo il loro
+// significato invertendo solo la risposta presentata nella domanda positiva.
+function ScopeQuestion({ flag, label, help, warning }) {
+  const { p, patch } = useApp();
+  return (
+    <>
+      <Input
+        k={flag}
+        label={label}
+        help={help}
+        options={yn}
+        obj={{ [flag]: p[flag] ? "no" : "yes" }}
+        on={(value) => patch({ [flag]: value === "no" })}
+      />
+      {p[flag] && (
+        <div className="note caution" role="alert">
+          {warning}
+        </div>
+      )}
+    </>
+  );
+}
 
 export function Address() {
   const { p, patch } = useApp();
+  const [scopeOpen] = useState(
+    p.company || p.excluded || p.tenantCompany || p.category === "A/10",
+  );
   const [results, set] = useState([]),
     [message, say] = useState("");
   const query = useRef();
@@ -154,38 +178,39 @@ export function Address() {
           </button>
         ))}
         <Input k="name" type="text" label="Nome pratica" />
-        <details>
+        <details open={scopeOpen || undefined}>
           <summary>Verifica l’ambito della locazione</summary>
-          <Check
-            k="company"
-            label="Affitto come impresa, ente, grande proprietà o nell’esercizio di una professione"
+          <ScopeQuestion
+            flag="company"
+            label="Affitti come proprietario privato?"
+            help="Scegli No per imprese, enti, grandi proprietà o se affitti nell’esercizio della tua professione."
+            warning="La simulazione è riservata ai proprietari privati. Potresti perdere la cedolare secca al 10% e le agevolazioni IMU. Verifica il tuo caso con un’associazione."
           />
-          <Check
-            k="excluded"
-            label="Immobile fuori Pinerolo, affitto parziale, breve, transitorio, studenti, turismo, sublocazione o uso diverso"
+          <ScopeQuestion
+            flag="excluded"
+            label="Affitti l’intera abitazione a Pinerolo con un contratto concordato o un 4+4?"
+            help="Scegli No per affitti parziali, brevi, transitori, per studenti, turistici, sublocazioni o altri usi."
+            warning="Questo contratto è fuori dall’ambito della simulazione. La cedolare secca al 10% e le agevolazioni IMU potrebbero non spettarti. Fai verificare il tipo di locazione."
           />
-          <Check
-            k="tenantCompany"
-            label="L’inquilino affitta per la propria attività professionale o impresa"
+          <ScopeQuestion
+            flag="tenantCompany"
+            label="L’inquilino affitta la casa come privato per uso abitativo?"
+            help="Scegli No se l’inquilino stipula il contratto per la sua attività professionale o d’impresa."
+            warning="Con un inquilino che agisce per la propria attività, l’accesso alla cedolare secca è controverso. Potresti perdere la cedolare secca al 10% e le agevolazioni IMU. Gli importi sono ipotetici, verifica i requisiti prima di firmare."
           />
           <Input
             k="category"
             label="Categoria catastale"
             options={Array.from({ length: 11 }, (_, i) => "A/" + (i + 1))}
           />
+          {p.category === "A/10" && (
+            <div className="note caution" role="alert">
+              La categoria A/10 riguarda uffici e studi. Questa simulazione
+              abitativa non si applica. Verifica la categoria e le agevolazioni
+              fiscali.
+            </div>
+          )}
         </details>
-        {(p.company || p.excluded || p.category === "A/10") && (
-          <Note alert>
-            La simulazione non copre questa locazione. Verifica con
-            un’associazione prima di procedere.
-          </Note>
-        )}
-        {p.tenantCompany && (
-          <Note alert>
-            L’accesso alla cedolare è controverso per questo inquilino. Gli
-            importi sono ipotetici.
-          </Note>
-        )}
       </Card>
       <Zone />
     </Page>
@@ -193,10 +218,9 @@ export function Address() {
 }
 
 const zeroNotes = {
-  Pc: "L’accordo assegna l’80% al box. Un posto coperto non chiuso resta escluso nella lettura prudente. Se esclusivo può dare punti per il parcheggio.",
-  Ve: "La veranda non ha un coefficiente autonomo. Un balcone o terrazzo verandato senza riscaldamento può dare un punto.",
-  altro:
-    "Manca un coefficiente specifico. Il parcheggio scoperto nel cortile condominiale può concorrere al punteggio.",
+  Pc: "L’accordo assegna l’80% al box. Un posto coperto non chiuso resta escluso nella lettura prudente.",
+  Ve: "La veranda non ha un coefficiente autonomo nell’accordo.",
+  altro: "L’accordo non prevede un coefficiente specifico per questi spazi.",
 };
 const names = {
   ...labels,
@@ -205,7 +229,7 @@ const names = {
   Ml: "Mansarda sotto 1,60 m",
 };
 export function Areas() {
-  const { p, r, safe, patch } = useApp(),
+  const { p, r } = useApp(),
     a = r.a;
   const side = Object.keys(labels).filter((k) => k !== "A");
   const input = (k) => (
@@ -213,7 +237,6 @@ export function Areas() {
       key={k}
       k={k}
       label={names[k]}
-      on={(value) => patch(updateArea(p, k, value))}
       unit="m²"
       help={
         k === "A"
@@ -278,51 +301,18 @@ export function Areas() {
       </Card>
       {side.some((k) => +p[k]) && (
         <Card title="Quanto incide ogni spazio?">
-          <p>
-            Ricalcolo del massimo potenziale per {r.focus.q.type} con e senza
-            ciascuno spazio. Se togli una pertinenza si esclude anche la sua
-            dotazione collegata. Le differenze non si sommano.
-          </p>
           {side
             .filter((k) => +p[k])
-            .map((k) => {
-              const delta = impact(safe, r.focus.q.type, k, r.focus.peak);
-              return (
-                <article key={k}>
-                  <h3>{names[k]}</h3>
-                  <Pair label="Reale × coefficiente">
-                    {sqm(p[k])} × {fmt(a.k[k], 2)}
-                  </Pair>
-                  <Pair label="Contributo convenzionale">
-                    {sqm(a.parts[k])}
-                  </Pair>
-                  {!a.k[k] && <p>{zeroNotes[k]}</p>}
-                  {delta ? (
-                    <>
-                      <Pair label="Variazione del punteggio">
-                        {fmt(delta.points, 1)}
-                      </Pair>
-                      <Pair label="Variazione mensile" bold>
-                        {signed(delta.diff)}
-                      </Pair>
-                      <Pair label="Variazione annuale">
-                        {signed(delta.annual)}
-                      </Pair>
-                      {a.lift !== delta.before.lift && (
-                        <small>
-                          La maggiorazione cambia dal {pct(delta.before.lift)}{" "}
-                          al {pct(a.lift)}.
-                        </small>
-                      )}
-                    </>
-                  ) : (
-                    <small>
-                      Completa zona e abitazione per vedere gli importi.
-                    </small>
-                  )}
-                </article>
-              );
-            })}
+            .map((k) => (
+              <article key={k}>
+                <h3>{names[k]}</h3>
+                <Pair label="Reale × coefficiente">
+                  {sqm(p[k])} × {fmt(a.k[k], 2)}
+                </Pair>
+                <Pair label="Contributo convenzionale">{sqm(a.parts[k])}</Pair>
+                {!a.k[k] && <p>{zeroNotes[k]}</p>}
+              </article>
+            ))}
         </Card>
       )}
     </Page>
@@ -539,12 +529,6 @@ export function Equipment() {
       </Card>
       {topics.map(([title, questions], i) => (
         <Card key={title} title={title}>
-          {i === 0 && +p.Sc > 0 && (
-            <State ok>
-              Il giardino o cortile a uso esclusivo indicato nelle superfici
-              vale anche 1 punto.
-            </State>
-          )}
           {i === 4 && a.reviewBathrooms && !a.services && (
             <Note alert>
               Il vecchio conteggio dei bagni era incoerente. Indica il numero di
