@@ -1,33 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Card, fmt } from "./ui.jsx";
 
+import { openArchive, key, downloadFile } from "./documents.js";
+import { android } from "./android.js";
+
 const size = (n) =>
   n >= 1e6 ? fmt(n / 1e6, 1) + " MB" : Math.ceil(n / 1000) + " kB";
-const scope = new URL("./", document.baseURI).href;
-const open = () => caches.open("pinerolo-fonti:" + scope);
-const key = (path, entry) =>
-  new URL(path, scope).href + "?sha256=" + entry.sha256;
-
-async function downloadFile(cache, path, entry, signal) {
-  const res = await fetch("./" + path, { signal, cache: "no-store" });
-  if (!res.ok) throw Error("Fonte non raggiungibile. Verifica la connessione.");
-  const bytes = await res.arrayBuffer();
-  const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
-  const hex = Array.from(hash, (b) => b.toString(16).padStart(2, "0")).join("");
-  if (hex !== entry.sha256 || bytes.byteLength !== entry.size)
-    throw Error("File diverso dall’inventario. Aggiorna l’app e riprova.");
-  signal.throwIfAborted();
-  await cache.put(
-    key(path, entry),
-    new Response(bytes, {
-      headers: {
-        "Content-Type":
-          res.headers.get("Content-Type") || "application/octet-stream",
-      },
-    }),
-  );
-}
-
 // L'indice è incluso nell'app. I documenti vengono richiesti solo dal pulsante.
 export function useArchive(offline) {
   const [index, setIndex] = useState(null);
@@ -39,8 +17,16 @@ export function useArchive(offline) {
     if (!offline) return;
     (async () => {
       const entries = await (await fetch("./archivio.json")).json();
-      const cache = await open();
-      const keys = new Set((await cache.keys()).map((req) => req.url));
+      const cache = await openArchive();
+      const stored = await cache.keys();
+      if (android) {
+        const current = new Set(
+          Object.entries(entries).map(([path, data]) => key(path, data)),
+        );
+        for (const req of stored)
+          if (!current.has(req.url)) await cache.delete(req);
+      }
+      const keys = new Set(stored.map((req) => req.url));
       setSaved(
         new Set(
           Object.keys(entries).filter((path) =>
@@ -61,7 +47,7 @@ export function useArchive(offline) {
     setMessage("");
     setProgress({ current: 0, total: paths.length });
     try {
-      const cache = await open();
+      const cache = await openArchive();
       for (const [i, path] of paths.entries()) {
         controller.signal.throwIfAborted();
         if (remove) await cache.delete(key(path, index[path]));
@@ -114,6 +100,14 @@ export function OfflineCard({ archive }) {
         un singolo file nell’archivio. I siti degli enti richiedono la
         connessione.
       </p>
+      {android && (
+        <p>
+          Il nome del documento apre il selettore di Android per salvarne una
+          copia. Con «Scarica offline» lo conservi anche nell’app. Le fonti
+          mancanti vengono richieste a GitHub, senza inviare i dati della
+          pratica.
+        </p>
+      )}
       {!index && !message && (
         <p>
           Per scaricare le fonti attendi l’attivazione della versione offline.

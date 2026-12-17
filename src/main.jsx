@@ -27,41 +27,44 @@ import {
   Sheet,
 } from "lucide-react";
 import { Ctx, Page, Card, notice, useApp } from "./ui.jsx";
-import { blank, example } from "./model.js";
-import { compare } from "./finance.js";
+import { example, surfaces } from "./model.js";
+import { fresh, migrate, normalize, simulate } from "./guide/decisions.js";
+import { Progress, FooterNav } from "./guide/Common.jsx";
 import { exportFile, download } from "./export.js";
 import { list, remove, save, validate } from "./storage.js";
-import { Home, Rent, Taxes, Compare } from "./Results.jsx";
+import {
+  Overview as Home,
+  TaxPage as Taxes,
+  Comparison as Compare,
+} from "./guide/Money.jsx";
+import { Rents as Rent, Terms as Changes } from "./guide/Rents.jsx";
+import { Address as Property, Areas, Equipment } from "./guide/House.jsx";
+import {
+  Procedure as Documents,
+  Agenda as Schedule,
+} from "./guide/Procedure.jsx";
+import { android, androidLinks } from "./android.js";
 import "./style.css";
+import "./guide/guide.css";
 
 const section = (load, name) =>
   React.lazy(async () => ({ default: (await load())[name] }));
-const property = () => import("./Property.jsx");
 const resources = () => import("./Resources.jsx");
-const [Property, Areas, Equipment, Changes] = [
-  "Property",
-  "Areas",
-  "Equipment",
-  "Changes",
-].map((name) => section(property, name));
-const [Offices, Documents, Schedule, Sources] = [
-  "Offices",
-  "Documents",
-  "Schedule",
-  "Sources",
-].map((name) => section(resources, name));
+const [Offices, Sources] = ["Offices", "Sources"].map((name) =>
+  section(resources, name),
+);
 const sections = [
   ["panoramica", "Panoramica", LayoutDashboard, Home],
   ["immobile", "Immobile e zona", House, Property, "Immobile"],
   ["superfici", "Superfici", Scan, Areas],
   ["dotazioni", "Dotazioni", ClipboardCheck, Equipment],
-  ["variazioni", "Maggiorazioni", SlidersHorizontal, Changes],
+  ["variazioni", "Condizioni contrattuali", SlidersHorizontal, Changes],
   ["canoni", "Canoni", Calculator, Rent, "Simulazione"],
-  ["imposte", "Imposte e residenza", Landmark, Taxes],
+  ["imposte", "Imposte e netto", Landmark, Taxes],
   ["confronto", "Confronto", ChartColumn, Compare],
-  ["scadenze", "Scadenzario", CalendarDays, Schedule],
   ["documenti", "Documenti", Files, Documents, "Risorse"],
   ["uffici", "Uffici e associazioni", MapPin, Offices],
+  ["scadenze", "Scadenzario", CalendarDays, Schedule],
   ["fonti", "Regole e fonti", BookOpen, Sources],
   ["pratiche", "Le mie pratiche", FolderOpen, Practices],
 ];
@@ -80,12 +83,17 @@ function Practices() {
   return (
     <Page
       title="Le mie pratiche"
-      sub="Dati locali nel browser di questo dispositivo."
+      sub={
+        android
+          ? "Le pratiche sono salvate in questa app sul dispositivo."
+          : "Dati locali nel browser di questo dispositivo."
+      }
     >
       <Card title="Archivio locale">
         <p>
-          I dati non sono cifrati. Usa un dispositivo personale. Se cancelli i
-          dati del sito perderai le pratiche. Conserva una copia JSON al sicuro.
+          L’app non cifra le pratiche. Usa un dispositivo personale. Se cancelli
+          i dati {android ? "dell’app o la disinstalli" : "del sito"} perderai
+          le pratiche. Conserva una copia JSON al sicuro.
         </p>
         <div className="row">
           <button onClick={() => reset()}>
@@ -112,17 +120,6 @@ function Practices() {
               }}
             />
           </label>
-          <button
-            onClick={() =>
-              download(
-                "pratica.json",
-                JSON.stringify(p, null, 2),
-                "application/json",
-              )
-            }
-          >
-            Esporta JSON
-          </button>
         </div>
         {!items.length && (
           <p>Nessuna pratica salvata. Usa “Salva” per conservare i dati.</p>
@@ -155,51 +152,64 @@ function Practices() {
           </div>
         ))}
       </Card>
-      <Card title="App e dati offline">
-        <p>
-          {offline
-            ? "Calcoli, mappa e strumenti di esportazione disponibili offline."
-            : "Per la prima installazione è necessaria la connessione e la versione pubblicata in HTTPS."}{" "}
-          In Chrome su Android apri il menu e scegli “Aggiungi a schermata
-          Home”. Su PC usa l’icona di installazione nella barra degli indirizzi.
-        </p>
-        <a href="#fonti">Scegli le fonti da conservare offline</a>
-        <div className="row">
-          {install && (
+      {android ? (
+        <Card title="Android · App e dati offline">
+          <p>
+            Calcoli, carta delle zone ed esportazioni sono inclusi nell’app. Per
+            aggiornare, installa il nuovo APK senza disinstallare quello
+            attuale. Prima di cambiare telefono esporta ogni pratica in JSON.
+          </p>
+          <a href="#fonti">Scegli le fonti da conservare offline</a>
+        </Card>
+      ) : (
+        <Card title="App e dati offline">
+          <p>
+            {offline
+              ? "Calcoli, mappa e strumenti di esportazione disponibili offline."
+              : "Per la prima installazione è necessaria la connessione e la versione pubblicata in HTTPS."}{" "}
+            In Chrome su Android apri il menu e scegli “Aggiungi a schermata
+            Home”. Su PC usa l’icona di installazione nella barra degli
+            indirizzi.
+          </p>
+          <a href="#fonti">Scegli le fonti da conservare offline</a>
+          <div className="row">
+            {install && (
+              <button
+                onClick={() => {
+                  install.prompt();
+                  setInstall(null);
+                }}
+              >
+                Installa applicazione
+              </button>
+            )}
             <button
-              onClick={() => {
-                install.prompt();
-                setInstall(null);
+              onClick={async () => {
+                try {
+                  const reg = await navigator.serviceWorker.getRegistration();
+                  if (!reg) throw Error();
+                  await reg.update();
+                  notify(
+                    "Controllo eseguito. Dopo il download ricarica la pagina per usare eventuali aggiornamenti.",
+                  );
+                } catch {
+                  notify(
+                    "Aggiornamento non disponibile. Verifica la connessione.",
+                  );
+                }
               }}
             >
-              Installa applicazione
+              Controlla aggiornamenti
             </button>
-          )}
-          <button
-            onClick={async () => {
-              try {
-                const reg = await navigator.serviceWorker.getRegistration();
-                if (!reg) throw Error();
-                await reg.update();
-                notify(
-                  "Controllo eseguito. Dopo il download ricarica la pagina per usare eventuali aggiornamenti.",
-                );
-              } catch {
-                notify(
-                  "Aggiornamento non disponibile. Verifica la connessione.",
-                );
-              }
-            }}
-          >
-            Controlla aggiornamenti
-          </button>
-        </div>
-      </Card>
+          </div>
+        </Card>
+      )}
     </Page>
   );
 }
 function App() {
-  const [p, set] = useState(example),
+  const [revision, bump] = useState(0);
+  const [p, set] = useState(fresh),
     [id, setId] = useState(null),
     [dirty, mark] = useState(false),
     [geo, maps] = useState(null);
@@ -207,7 +217,7 @@ function App() {
     [open, menu] = useState(false),
     [exporting, show] = useState(false),
     [msg, notify] = useState("");
-  const [offline, ready] = useState(false),
+  const [offline, ready] = useState(android),
     [install, setInstall] = useState(null);
   const dialog = useRef(),
     drawer = useRef();
@@ -220,7 +230,8 @@ function App() {
   function reset(next, uuid = null) {
     if (dirty && !confirm("Lasciare la pratica senza salvare le modifiche?"))
       return;
-    set(next || { ...blank });
+    set(next ? migrate(next) : fresh());
+    bump((v) => v + 1);
     setId(uuid);
     mark(false);
     window.location.hash = next ? "panoramica" : "immobile";
@@ -246,13 +257,32 @@ function App() {
       .catch(() =>
         notify("Cartografia non disponibile. Seleziona la zona manualmente."),
       );
-    if (import.meta.env.PROD && "serviceWorker" in navigator)
+    const cleanup = android && androidLinks(notify);
+    const previous = navigator.serviceWorker?.controller;
+    const update = () => {
+      if (previous && navigator.serviceWorker.controller !== previous)
+        notify(
+          "Versione aggiornata. Salva la pratica e riapri l’app per usarla.",
+        );
+    };
+    if (!android)
+      navigator.serviceWorker?.addEventListener("controllerchange", update);
+    if (!android && import.meta.env.PROD && "serviceWorker" in navigator)
       navigator.serviceWorker
-        .register("./sw.js")
+        .register("./sw.js", { updateViaCache: "none" })
         .then(() => navigator.serviceWorker.ready)
         .then(() => ready(true))
         .catch(() => notify("Cache offline non disponibile"));
-    return () => window.removeEventListener("hashchange", change);
+    return () => {
+      window.removeEventListener("hashchange", change);
+      window.removeEventListener("beforeinstallprompt", prompt);
+      if (cleanup) cleanup();
+      if (!android)
+        navigator.serviceWorker?.removeEventListener(
+          "controllerchange",
+          update,
+        );
+    };
   }, []);
   useEffect(() => {
     if (!dirty) return;
@@ -277,26 +307,16 @@ function App() {
     if (open) drawer.current.showModal();
     else drawer.current.close();
   }, [open]);
-  // Impedisce cicli di calcolo durante la modifica parziale di date e orizzonti.
-  const safe = useMemo(() => {
-    let invalidInput = false;
-    try {
-      validate(p);
-    } catch {
-      invalidInput = true;
-    }
-    const validDate = (v) => /^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/.test(v);
-    return {
-      ...p,
-      invalidInput,
-      year: Math.min(2099, Math.max(2025, Math.trunc(+p.year))),
-      years: Math.max(1, Math.min(40, Math.trunc(+p.years))),
-      renewYears: Math.min(20, Math.max(1, Math.trunc(+p.renewYears))),
-      start: validDate(p.start) ? p.start : blank.start,
-      sign: validDate(p.sign) ? p.sign : blank.sign,
-    };
-  }, [p]);
-  const r = useMemo(() => compare(safe), [safe]);
+  const safe = useMemo(() => normalize(p), [p]);
+  // Nei primi due passi bastano le misure per la barra di avanzamento.
+  const onlyAreas = key === "immobile" || key === "superfici";
+  const r = useMemo(
+    () => (onlyAreas ? { a: surfaces(safe) } : simulate(safe)),
+    [safe, onlyAreas],
+  );
+  function answer(k, v) {
+    patch({ answers: { ...p.answers, [k]: v } });
+  }
   async function persist() {
     try {
       validate(p);
@@ -311,10 +331,10 @@ function App() {
   }
   const nav = (
     <>
-      <a href="#panoramica" className="brand" onClick={() => menu(false)}>
+      <div className="brand">
         <img src="./icona-192.png" alt="" />
         Pinerolo <span>Affitti</span>
-      </a>
+      </div>
       <nav aria-label="Principale">
         {sections.map(([k, label, Icon, , group]) => (
           <React.Fragment key={k}>
@@ -332,20 +352,22 @@ function App() {
       </nav>
       <div className="local">
         <ShieldCheck size={18} />
-        Dati solo sul dispositivo
+        Pratiche sul dispositivo
       </div>
     </>
   );
   return (
     <Ctx.Provider
       value={{
+        section: key,
         p,
         patch,
         r,
         geo,
         reset,
         notify,
-        isExample: p === example,
+        answer,
+        dirty,
         offline,
         install,
         setInstall,
@@ -375,7 +397,9 @@ function App() {
           <a href="#pratiche" className="switch">
             <FolderOpen size={18} />
             <span>
-              {p.name || "Pratica senza nome"}
+              {p.name === "Nuova pratica"
+                ? "Le mie pratiche"
+                : p.name || "Pratica senza nome"}
               {dirty ? " •" : ""}
             </span>
             <ChevronDown size={16} />
@@ -391,12 +415,14 @@ function App() {
             </button>
           </div>
         </header>
-        <main tabIndex={-1}>
+        <main tabIndex={-1} key={revision} className="guided">
+          <Progress section={key} />
           <React.Suspense fallback={<p role="status">Apertura sezione…</p>}>
             <View key={key + (key === "pratiche" ? String(dirty) : "")} />
           </React.Suspense>
+          <FooterNav section={key} />
           <footer>
-            {notice} <a href="#fonti">Dati al 15/12/2026</a> ·{" "}
+            F06 · 1.2.2 · {notice} Dati al 15/12/2026 ·{" "}
             {offline ? "Disponibile offline" : "Versione web"}
           </footer>
         </main>
@@ -430,7 +456,11 @@ function App() {
                   );
                 else {
                   validate(p);
-                  await exportFile(kind, safe, r);
+                  await exportFile(
+                    kind,
+                    { ...safe, sign: p.sign, start: p.start },
+                    onlyAreas ? simulate(safe) : r,
+                  );
                 }
               } catch (e) {
                 notify("Esportazione non riuscita. " + e.message);

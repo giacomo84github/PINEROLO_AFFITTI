@@ -2,3 +2,9 @@ node_modules/
 dist/
 *.local
 test-results/
+android/build/
+*.apk
+*.idsig
+*.jks
+*.keystore
+*.p12

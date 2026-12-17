@@ -1,3 +1,4 @@
+import { android, saveAndroid } from "./android.js";
 import { zipSync, strToU8 } from "fflate";
 import {
   comparison,
@@ -8,12 +9,13 @@ import {
   euro,
   pct,
   vacancyNote,
-  youthNote,
 } from "./report.js";
 import { calendar, days } from "./dates.js";
 import { D, types, K } from "./model.js";
 export function download(name, content, type) {
-  const url = URL.createObjectURL(new Blob([content], { type }));
+  const blob = new Blob([content], { type });
+  if (android) return saveAndroid(name, blob);
+  const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
   a.download = name;
@@ -81,37 +83,30 @@ function sheets(p, r) {
       ],
       [
         "Proiezioni",
-        "Aliquote dopo il 2026 da verificare. " +
-          (p.cash ? "Cassa" : "Competenza"),
+        "Con la cedolare secca il canone non prevede adeguamenti ISTAT. Aliquote dopo il 2026 da verificare.",
       ],
-      [
-        "Alternative Q",
-        Object.entries({
-          single: "Q-02",
-          home: "Q-06 base",
-          join: "Q-06 raccordo",
-          floor: "Q-06 minimo",
-          lift: "Q-07",
-          kitchen: "Q-08 cucina",
-          noEH: "Q-08 arredo",
-          either: "Q-09",
-          partial: "Q-10",
-          parking: "Q-12 parcheggio",
-          veranda: "Q-12 verande",
-          cap: "Q-12 limite",
-          noResidence: "Q-15",
-          extra: "Q-16 ulteriori",
-          noAnnex: "Q-16 prima",
-          limitExtension: "Q-17",
-          noMinus: "Q-18",
-          noStack: "Q-24",
-        })
-          .filter(([k]) => p.opts[k])
-          .map(([, v]) => v)
-          .join(", ") || "Predefinite",
-      ],
+      ...(r.simulation
+        ? [
+            ["Ipotesi fiscali", r.fiscalNote],
+            ["Classe energetica", p.ape || "Da verificare, stima neutra"],
+            [
+              "Date",
+              p.sign && p.start
+                ? "Come indicate"
+                : "Date mancanti. Simulazione preliminare",
+            ],
+            ...r.rows
+              .filter((x) => x.plan)
+              .map((x) => [
+                x.q.type + " · fascia " + x.plan.s.band,
+                x.plan.s.P +
+                  " punti, variazione " +
+                  pct(x.q.delta) +
+                  (x.rejected ? " · proposta esclusa, usato il massimo" : ""),
+              ]),
+          ]
+        : []),
       ["Sfitto", vacancyNote],
-      ["Detrazione giovani", youthNote],
       ["Controlli", [...r.errors, ...q.errors, ...q.warnings].join(", ")],
       [
         "Fonti",
@@ -126,9 +121,33 @@ function sheets(p, r) {
     ],
     Scadenze: [
       ["Data", "Adempimento", "Termine iniziale"],
-      ...calendar(p, p.type).map((e) => [it(e.date), e.title, it(e.raw)]),
+      ...(p.sign && p.start ? calendar(p, p.type) : []).map((e) => [
+        it(e.date),
+        e.title,
+        it(e.raw),
+      ]),
     ],
   };
+  if (r.simulation)
+    out["Ipotesi fiscali"] = [
+      ["Stima annuale", ...types],
+      ...[
+        ["Cedolare di riferimento", (x) => x.currentTax.ced.tax],
+        ["IMU di riferimento", (x) => x.currentTax.property.tax],
+        ["Risparmio nella simulazione", (x) => x.saving],
+        ["Maggior cedolare rispetto a due firme", (x) => x.loss?.ced],
+        ["Maggiore IMU rispetto a due firme", (x) => x.loss?.imu],
+        ["Differenza mensile rispetto a due firme", (x) => x.loss?.month],
+        ["Differenza annua rispetto a due firme", (x) => x.loss?.year],
+        [
+          "Ulteriore risparmio con tutti i requisiti",
+          (x) => x.additional?.year,
+        ],
+      ].map(([label, fn]) => [
+        label,
+        ...r.rows.map((x) => (x.first ? cell(fn(x) ?? "") : "")),
+      ]),
+    ];
   const d = draft(p, r, cell);
   if (d.length) out["Bozza All. 8"] = [["Campo", "Bozza per verifica"], ...d];
   for (const row of r.rows)
@@ -246,7 +265,7 @@ export function xlsx(p, r) {
   );
   data.forEach(([name, rows], i) => {
     const widths = types.includes(name)
-      ? [10, 10, ...Array(8).fill(19)]
+      ? [10, 10, ...Array(rows[0].length - 2).fill(19)]
       : name === "Confronto"
         ? [32, ...types.map(() => 22)]
         : name === "Scadenze"
@@ -311,5 +330,9 @@ export async function exportFile(kind, p, r) {
       styles: { fontSize: 9, cellPadding: name === "Confronto" ? 1.8 : 2.2 },
     });
   });
-  doc.save("pinerolo-affitti.pdf");
+  return download(
+    "pinerolo-affitti.pdf",
+    doc.output("arraybuffer"),
+    "application/pdf",
+  );
 }

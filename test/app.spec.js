@@ -7,14 +7,14 @@ test("Pratica, navigazione, salvataggio, esportazioni e avvio offline", async ({
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("./");
-  await expect(
-    page.getByText("506,52 €", { exact: true }).first(),
-  ).toBeVisible();
+  await page.getByRole("button", { name: "Apri esempio" }).click();
+  await expect(page.locator(".kpi strong").first()).toBeVisible();
   await expect(page.locator("footer")).toContainText("Disponibile offline", {
     timeout: 20000,
   });
   await context.setOffline(true);
   await page.reload();
+  await page.getByRole("button", { name: "Apri esempio" }).click();
   await expect(page.locator("main")).toContainText("506,52");
   const btn = (name) => page.getByRole("button", { name, exact: true });
   const jump = async (key, heading) => {
@@ -30,7 +30,7 @@ test("Pratica, navigazione, salvataggio, esportazioni e avvio offline", async ({
   if (info.project.name.includes("Android")) {
     await btn("Apri menu").click();
     await page.getByRole("link", { name: "Immobile e zona" }).click();
-  } else await page.getByText("Modifica immobile").click();
+  } else await page.locator("nav a[href='#immobile']").first().click();
   await jump("immobile", "Immobile e zona");
   await expect(page.locator(".leaflet-image-layer")).toBeVisible();
   for (const [zone, rent] of [
@@ -61,11 +61,11 @@ test("Pratica, navigazione, salvataggio, esportazioni e avvio offline", async ({
   for (const [key, title] of Object.entries({
     superfici: "Superfici",
     dotazioni: "Dotazioni",
-    variazioni: "Maggiorazioni e riduzioni",
+    variazioni: "Condizioni contrattuali",
     canoni: "Canoni",
-    imposte: "Imposte e residenza",
+    imposte: "Imposte e guadagno netto",
     confronto: "Confronto economico",
-    documenti: "Documenti",
+    documenti: "Documenti e stipula",
     uffici: "Uffici e associazioni",
     fonti: "Regole e fonti",
     scadenze: "Scadenzario",
@@ -110,6 +110,8 @@ test("Pratica, navigazione, salvataggio, esportazioni e avvio offline", async ({
     if (ext === "json") expect(JSON.parse(content).name).toBe("Prova locale");
   }
   await jump("panoramica", "Panoramica");
+  await btn("Salva").click();
+  await expect(page.locator(".toast")).toContainText("salvata");
   await btn("Nuova pratica").click();
   await expect(page.getByLabel("Nome pratica")).toHaveValue("Nuova pratica");
   expect(errors).toEqual([]);
@@ -119,15 +121,16 @@ test("Da pratica vuota a calcolo e ripristino JSON", async ({ page }) => {
   await page.getByText("Nuova pratica", { exact: true }).click();
   await page.getByLabel("Nome pratica").fill("Via di prova");
   await page.locator(".z2").click();
-  await page.getByLabel("Rendita abitazione").fill("500");
-  await page.getByText("Continua con le superfici").click();
-  await page.getByLabel("Alloggio netto").fill("90");
-  await page.getByText("Scegli le dotazioni").click();
-  await page.getByText("Verifica maggiorazioni e riduzioni").click();
-  await page.getByText("Calcola i canoni").click();
-  await expect(
-    page.locator("tbody").first().getByRole("row").first(),
-  ).toContainText("256,50");
+
+  await page.locator(".footNav .primary").click();
+  await page.getByLabel(/Abitazione, esclusi/).fill("90");
+  await page.locator(".footNav .primary").click();
+  await page.getByLabel(/Quale classe/).selectOption("Assente");
+  await page.locator(".footNav .primary").click();
+  await page.locator(".footNav .primary").click();
+  await expect(page.locator(".contractCards .card").first()).toContainText(
+    "256,50",
+  );
   await page.getByRole("button", { name: "Esporta", exact: true }).click();
   const [dl] = await Promise.all([
     page.waitForEvent("download"),

@@ -54,6 +54,18 @@ export function validate(data) {
   check([null, "", 0, "0", 1, "1", 2, "2", 3, "3"].includes(p.zone));
   p.zone = Number(p.zone) || null;
   for (const [k, v] of Object.entries(p)) {
+    if (k === "answers") {
+      check(v && Object.getPrototypeOf(v) === Object.prototype);
+      for (const [field, answer] of Object.entries(v)) {
+        check(
+          /^[A-Za-z0-9+]{1,36}$/.test(field) &&
+            typeof answer === "string" &&
+            answer.length <= 500,
+        );
+        if (/^pct/.test(field)) num(answer, 0, 100);
+      }
+      continue;
+    }
     check(Object.hasOwn(blank, k));
     if (k === "zone") continue;
     if (typeof blank[k] === "boolean") check(typeof v === "boolean");
@@ -65,7 +77,7 @@ export function validate(data) {
     else if (dates.includes(k))
       check(
         typeof v === "string" &&
-          ((!v && !["sign", "start"].includes(k)) ||
+          ((!v && (p.answers || !["sign", "start"].includes(k))) ||
             (/^20\d\d-\d\d-\d\d$/.test(v) &&
               new Date(v).toISOString().slice(0, 10) === v)),
       );
@@ -78,7 +90,7 @@ export function validate(data) {
     else num(v, ["lat", "lon", "growth", "discount"].includes(k) ? -180 : 0);
   }
   check(
-    Object.hasOwn(K.energia, p.ape) &&
+    ((p.answers && p.ape === "") || Object.hasOwn(K.energia, p.ape)) &&
       (!p.future || Object.hasOwn(K.energia, p.future)) &&
       /^A\/([1-9]|10|11)$/.test(p.category) &&
       ["none", "one", "two"].includes(p.cert),
@@ -114,7 +126,9 @@ export function validate(data) {
     tenants: 100,
   }))
     check(Number.isInteger(+p[k]) && +p[k] >= 1 && +p[k] <= max);
-  check(+p.year >= 2025 && +p.discount > -100 && p.sign && p.start);
+  check(
+    +p.year >= 2025 && +p.discount > -100 && (p.answers || (p.sign && p.start)),
+  );
   for (const k of [
     "baths",
     "tenants",
@@ -134,7 +148,7 @@ export function validate(data) {
       +p.share <= 100 &&
       +p.deposit <= 3,
   );
-  check(p.start >= "2000-01-01" && p.start <= "2099-12-31");
+  if (p.start) check(p.start >= "2000-01-01" && p.start <= "2099-12-31");
   for (const v of Object.values(p.rates))
     check(["con", "lib", "vuoto"].every((k) => v[k] !== ""));
   return p;

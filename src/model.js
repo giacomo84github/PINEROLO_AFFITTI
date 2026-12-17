@@ -118,6 +118,7 @@ export const blank = {
   insurance: "",
   certificate: "",
   service: "",
+  registration: "",
   energy: "",
   years: 8,
   discount: 3,
@@ -191,10 +192,10 @@ export function surfaces(p) {
     .some(([t]) => D(base).minus(t).abs().lte(1))
     ? ["W-SUP-NONMONO"]
     : [];
-  const delta = +p.contractArea
-    ? D(conv).minus(p.contractArea).abs().mul(100).div(p.contractArea)
-    : D(0);
-  const tolerance = K.tolleranze[+(+p.contractArea > K.soglie[2][0])];
+  // Compatibilità con i calcoli storici. Le pratiche guidate non usano
+  // la superficie contrattuale, neppure se provengono da un vecchio backup.
+  const legacy =
+    !p.answers && +p.contractArea ? toleranceCheck(conv, p.contractArea) : {};
   return {
     parts,
     k,
@@ -202,13 +203,16 @@ export function surfaces(p) {
     conv,
     mq,
     warnings,
-    tolerance,
-    delta: round(delta),
-    change: delta.gt(tolerance),
+    ...legacy,
     lift: conv ? round(D(mq).div(conv).minus(1).mul(100)) : 0,
   };
 }
-const recent = (date, ref, n) =>
+function toleranceCheck(conv, area) {
+  const delta = D(conv).minus(area).abs().mul(100).div(area);
+  const tolerance = K.tolleranze[+(+area > K.soglie[2][0])];
+  return { tolerance, delta: round(delta), change: delta.gt(tolerance) };
+}
+export const recent = (date, ref, n) =>
   !!date && !!ref && date <= ref && date >= months(ref, -12 * n);
 export function score(p, area = surfaces(p).home) {
   const errors = [],
@@ -277,7 +281,16 @@ export function score(p, area = surfaces(p).home) {
   };
 }
 export function energy(p) {
+  if (p.ape === "" && !(p.study && p.future)) return 0; // APE ignoto, ipotesi neutra esplicita nella guida
   return K.energia[p.study && p.future ? p.future : p.ape] ?? K.energia.Assente;
+}
+// Il modulo guidato raccoglie direttamente l’esito cumulativo del requisito.
+// Il controllo dei singoli dati rimane disponibile per i casi storici.
+export function qualifyingPurchase(p) {
+  return (
+    p.arrediDocumentabili ??
+    (recent(p.bought, p.sign, K.anni.e) && +p.costE >= K.arredo)
+  );
 }
 export function variation(p, s, base) {
   const errors = [...s.errors],
@@ -306,8 +319,7 @@ export function variation(p, s, base) {
       D(p.costC).lte(D(base).times(K.mesiC)))
   )
     errors.push("E-C-SOGLIA");
-  if (e && (!recent(p.bought, p.sign, K.anni.e) || +p.costE < K.arredo))
-    errors.push("E-E-ARREDO");
+  if (e && !qualifyingPurchase(p)) errors.push("E-E-ARREDO");
   if (
     f &&
     (p.opts.either ? +p.deposit && p.guarantee : +p.deposit || p.guarantee)

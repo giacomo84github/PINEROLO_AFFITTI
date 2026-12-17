@@ -1,7 +1,7 @@
 name: Verifica e pubblica su Pages
 on:
   pull_request:
-    branches: [main]
+    branches: [main, codex/f02-applicazione]
   push:
     branches: [main]
   workflow_dispatch:

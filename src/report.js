@@ -1,4 +1,4 @@
-import { bonuses, types, zones } from "./model.js";
+import { bonuses, types, zones, D, round } from "./model.js";
 
 export const vacancyNote =
   "Per lo sfitto il netto include l’IMU. Di norma questa sostituisce l’IRPEF fondiaria e le addizionali. Se l’abitazione sfitta soggetta a IMU è nello stesso comune dell’abitazione principale del proprietario, il 50% del reddito fondiario concorre a IRPEF e addizionali. Queste imposte sono escluse dalla simulazione (D.Lgs. 23/2011, artt. 8 e 9, c. 9).";
@@ -30,23 +30,18 @@ export function comparison(p, r) {
     row("Lordo per quota", (a) => a.gross),
     row("Cedolare", (a) => a.ced.tax),
     row("IMU", (a) => a.property.tax),
-    row("Spese", (a) => a.costs),
+    row("Netto dopo cedolare e IMU", (a) => a.afterTaxes),
+    row("Spese ricorrenti", (a) => a.recurring),
+    row("Spese una tantum", (a) => a.once),
+    row("Totale spese", (a) => a.costs),
     row("Netto di competenza", (a) => a.net),
-    row("Dopo morosità", (a) => a.received),
-    row("Flusso di cassa", (a) => a.cash),
+    row("Netto mensile", (a) => round(D(a.net).div(12))),
+    row("Mensile equivalente 4+4", (_, a) => a.parity),
     row("Rendimento lordo", (a) => a.grossYield, "percent"),
     row("Rendimento netto", (a) => a.netYield, "percent"),
     row("Cumulato · " + p.years + " anni", (_, a) => a.total),
-    row("VAN", (_, a) => a.van),
-    row("TIR", (_, a) => a.tir, "percent"),
-    row("4+4 di pareggio", (_, a) => a.parity),
-    row("Detrazione inquilino", (a) => a.deduction),
     ["Durata minima", ...types.map((t) => +t[0] + +t[2] + " anni"), "text"],
-    [
-      "Attestazione e IMU",
-      ...types.map((t) => (t === "4+4" ? "Solo variazioni" : "Entrambe")),
-      "text",
-    ],
+    row("Aliquota cedolare", (a) => a.ced.pct, "percent"),
   ];
 }
 export const it = (s) => (s ? s.split("-").reverse().join("/") : "—");
@@ -60,8 +55,9 @@ export const fmt = (n, d = 2) =>
       });
 export const euro = (n) => (n == null ? "—" : fmt(n) + " €");
 export const pct = (n) => (n == null ? "—" : fmt(n) + "%");
-export function draft(p, { s, a, current: { q } }, money = euro) {
+export function draft(p, { s, a, current: { q, plan } }, money = euro) {
   if (
+    (p.answers && (!p.start || !p.sign || !p.ape)) ||
     q.type === "4+4" ||
     q.errors.length ||
     q.verdict !== "CONFORME" ||
@@ -100,7 +96,12 @@ export function draft(p, { s, a, current: { q } }, money = euro) {
           .map((k) => k + ") " + bonuses[k] + " " + q.vals[k] + "%")
           .join(", "),
     ],
-    ["Minimo ridotto", p.reason ? p.reason + " · " + p.reduction + "%" : "No"],
+    [
+      "Minimo ridotto",
+      (plan ? plan.params.reason : p.reason)
+        ? p.reason + " · " + p.reduction + "%"
+        : "No",
+    ],
     ["Canone mensile", money(q.rent)],
     [
       "Verificare",
@@ -116,11 +117,10 @@ export function annualRows(rows) {
       "Lordo",
       "Cedolare",
       "IMU",
-      "Spese",
+      "Netto dopo imposte",
+      "Ricorrenti",
+      "Una tantum",
       "Netto",
-      "Morosità",
-      "Cassa",
-      "Flusso VAN",
     ],
     ...rows.map((a) => [
       a.y,
@@ -128,11 +128,10 @@ export function annualRows(rows) {
       a.gross,
       a.ced.tax,
       a.property.tax,
-      a.costs,
+      a.afterTaxes,
+      a.recurring,
+      a.once,
       a.net,
-      a.loss,
-      a.cash,
-      a.flow,
     ]),
   ];
 }
