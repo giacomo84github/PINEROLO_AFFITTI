@@ -236,7 +236,7 @@ for (const [term, width, profile] of profiles)
           "5+2": "459,11",
           "6+2": "450,61",
         };
-        await expect(row.locator(".emphasis").first()).toContainText(
+        await expect(row.locator(":scope > .pair").nth(2)).toContainText(
           expected[term],
         );
         if (term === "5+2")
@@ -263,7 +263,7 @@ for (const [term, width, profile] of profiles)
       await choose(/rinunciato agli aumenti/, "yes");
       if (term !== "4+4") {
         await choose(/presentato al Comune/, "no");
-        await choose(/residenza o dimora/, "no");
+        await choose(/residenza e la dimora/, "no");
         await expect(page.locator("main")).toContainText(
           "Risparmio ancora conseguibile",
         );
@@ -300,10 +300,17 @@ for (const [term, width, profile] of profiles)
       await expect(page.locator("main")).toContainText("adeguamenti ISTAT");
       for (let j = 0; j < 4; j++) {
         const pairs = cards.nth(j).locator(".pair");
-        await expect(pairs.nth(1).locator("span")).toHaveText("Netto mensile");
-        await expect(pairs.nth(2).locator("span")).toHaveText(
+        for (const [index, label] of [
+          "Canone lordo mensile",
           "Mensile equivalente 4+4",
-        );
+          "Netto mensile",
+          "Netto annuale",
+        ].entries()) {
+          await expect(pairs.nth(index).locator("span")).toHaveText(label);
+          await expect(pairs.nth(index)).toHaveClass(
+            index < 2 ? "pair" : "pair emphasis",
+          );
+        }
       }
       await go(page, "documenti");
       await expect(page.locator(".tabs [aria-pressed=true]")).toHaveText(term);
@@ -423,9 +430,10 @@ test("F06-C · Via Enrico Cravero senza civico né informazioni aggiunte", async
   await expect(options).toContainText("Arredo completo");
   await inspect(page, "Cravero-4-alternative", options, mobile);
   await field(page, "Importo mensile scelto").fill("201,65");
-  await expect(
-    page.locator(".card").filter({ hasText: "Scegli il canone 6+2" }),
-  ).toContainText("201,65");
+  await expect(field(page, "Importo mensile scelto")).toHaveValue("201,65");
+  await expect(page.locator("main")).toContainText(
+    "La proposta rientra nell’intervallo",
+  );
   await button(page, "Usa il massimo calcolato").click();
   await expect(field(page, "Importo mensile scelto")).toHaveValue("");
   await go(page, "imposte");
@@ -802,7 +810,7 @@ test("F06-Q · firme e spese dal canone scelto al netto su cinque anni", async (
   await field(page, /Rendita catastale dell’abitazione/).fill("1200");
   await field(page, /rinunciato agli aumenti/).selectOption("yes");
   await field(page, /presentato al Comune/).selectOption("yes");
-  await field(page, /residenza o dimora/).selectOption("yes");
+  await field(page, /residenza e la dimora/).selectOption("yes");
   const cert = field(page, /Attestazione di congruità/);
   const effect = page.locator(".certEffect");
   const taxes = page.locator(".card").filter({ hasText: "Imposte del 3+2" });
@@ -964,14 +972,14 @@ test("F06-N · confronto del netto con il libero ed esportazione dalle superfici
   await field(page, /Rendita catastale dell’abitazione/).fill("1200");
   await field(page, /rinunciato agli aumenti/).selectOption("yes");
   await field(page, /presentato al Comune/).selectOption("yes");
-  await field(page, /residenza o dimora/).selectOption("yes");
+  await field(page, /residenza e la dimora/).selectOption("yes");
   await go(page, "confronto");
   const card = page.locator(".contractCards .card").first();
   const rows = card.locator(".pair");
-  await expect(rows.nth(1)).toContainText("Netto mensile");
-  await expect(rows.nth(1)).toContainText("164,52");
-  await expect(rows.nth(2)).toContainText("Mensile equivalente 4+4");
-  await expect(rows.nth(2)).toContainText("425,16");
+  await expect(rows.nth(1)).toContainText("Mensile equivalente 4+4");
+  await expect(rows.nth(1)).toContainText("425,16");
+  await expect(rows.nth(2)).toContainText("Netto mensile");
+  await expect(rows.nth(2)).toContainText("164,52");
   await expect(card).toContainText("1.974,24");
   await expect(card.locator("details")).toHaveCount(0);
   const heading = page.locator("main > .heading");
@@ -982,9 +990,171 @@ test("F06-N · confronto del netto con il libero ed esportazione dalle superfici
   await field(page, /Attestazione di congruità/).selectOption("none");
   await expect(page.locator(".certEffect")).toContainText("1.660,56");
   await go(page, "confronto");
-  await expect(rows.nth(1)).toContainText("26,14");
-  await expect(rows.nth(2)).toContainText("250,00");
+  await expect(rows.nth(2)).toContainText("26,14");
+  await expect(rows.nth(1)).toContainText("250,00");
   await expect(card).not.toContainText(
     /Netto se i benefici|movimenti sul conto/,
   );
+});
+
+test("F06-R · tre importi per concordato, prove distinte dal potenziale e 4+4 invariato", async ({
+  page,
+}, info) => {
+  const mobile = await blankHome(page, info, 360);
+  await go(page, "dotazioni");
+  await field(page, /Quale classe indica/).selectOption("C");
+  await field(page, /Come viene affittato/).selectOption("full");
+  await field(page, /La cucina comprende/).selectOption("no");
+  await field(page, /Hai acquistato arredi per almeno/).selectOption("yes");
+  await go(page, "variazioni");
+  await field(page, "Data di stipula").fill("2026-01-01");
+  await field(page, "Decorrenza").fill("2026-01-01");
+  await go(page, "canoni");
+  await field(page, /Importo mensile scelto/).fill("250");
+  await field(page, /importo mensile ipotizzato/).fill("1000");
+  const cards = page.locator(".contractCards .card");
+  await expect(cards).toHaveCount(4);
+  const maximum = ["300,84", "308,36", "315,88", "323,40"];
+  const potential = ["313,92", "321,77", "329,62", "337,46"];
+  for (let i = 0; i < 4; i++) {
+    const rows = cards.nth(i).locator(":scope > .pair");
+    await expect(rows.locator("span")).toHaveText([
+      "Canone minimo",
+      "Canone massimo",
+      "Canone potenziale",
+    ]);
+    await expect(rows.nth(1)).toHaveClass("pair emphasis");
+    await expect(rows.nth(0)).toContainText("98,10");
+    await expect(rows.nth(1)).toContainText(maximum[i]);
+    await expect(rows.nth(2)).toContainText(potential[i]);
+  }
+  await expect(page.locator("main")).not.toContainText(
+    /Con le prove indicate|Canone scelto|Massimo potenziale/,
+  );
+  await inspect(
+    page,
+    "Canoni-tre-importi",
+    page.locator(".contractCards"),
+    mobile,
+  );
+  await page.locator(".tabs").getByText("4+4", { exact: true }).click();
+  await expect(field(page, /importo mensile ipotizzato/)).toHaveValue(
+    /1[.]?000,00/,
+  );
+  await expect(field(page, /Importo mensile scelto/)).toHaveCount(0);
+  await go(page, "imposte");
+  await expect(page.locator(".taxRequirements")).toHaveCount(1);
+  await expect(page.locator(".taxRequirements")).toContainText("21%");
+  await expect(field(page, /rinunciato agli aumenti/)).toHaveValue("yes");
+  await field(page, /Rendita catastale dell’abitazione/).fill("1200");
+  await go(page, "confronto");
+  const free = page.locator(".contractCards .card").last();
+  await expect(free).toContainText("7.423,68");
+  await expect(free).toContainText("Netto nel 2026");
+  await expect(free).not.toContainText("Mensile equivalente 4+4");
+});
+
+test("F06-F · requisiti fiscali iniziali, perdite distinte e riapertura delle risposte", async ({
+  page,
+}, info) => {
+  const mobile = await blankHome(page, info, 320);
+  await go(page, "dotazioni");
+  await field(page, /Quale classe indica/).selectOption("C");
+  await go(page, "variazioni");
+  await field(page, "Data di stipula").fill("2026-01-01");
+  await field(page, "Decorrenza").fill("2026-01-01");
+  await go(page, "canoni");
+  await field(page, /Importo mensile scelto/).fill("250");
+  await go(page, "imposte");
+  await field(page, /Rendita catastale dell’abitazione/).fill("1200");
+  const sections = page.locator(".taxRequirements");
+  await expect(sections.locator("h2")).toHaveText([
+    "Cedolare secca agevolata — 10%",
+    "Agevolazione IMU nazionale — riduzione del 25%",
+    "Ulteriore agevolazione IMU comunale",
+  ]);
+  const waiver = field(page, /rinunciato agli aumenti/);
+  const mode = field(page, /Attestazione di congruità/);
+  const residence = field(page, /residenza e la dimora/);
+  const declaration = field(page, /presentato al Comune/);
+  const result = page.locator(".card").filter({ hasText: "Imposte del 3+2" });
+  await expect(sections.locator("select")).toHaveCount(4);
+  for (const q of [waiver, residence, declaration])
+    await expect(q).toHaveValue("yes");
+  await expect(mode).toHaveValue("planned");
+  await expect(sections.nth(0)).toContainText("ipotesi");
+  await expect(sections.nth(1)).toContainText("0,765%");
+  await expect(sections.nth(2)).toContainText("0,36%");
+  await expect(sections.getByRole("alert")).toHaveCount(0);
+  const check = async (ced, imu, net) => {
+    for (const [label, amount] of [
+      ["Cedolare secca ·", ced],
+      ["IMU annuale", imu],
+      ["Guadagno netto finale annuo", net],
+    ]) {
+      await expect(
+        result.locator(".pair").filter({ hasText: label }),
+      ).toContainText(amount);
+    }
+  };
+  await check("300,00", "725,76", "1.974,24");
+  for (const [i, id] of ["Cedolare", "Nazionale", "Comunale"].entries())
+    await inspect(page, "Requisiti-" + id, sections.nth(i), mobile);
+  const warning = sections.nth(2).getByRole("alert");
+  for (const q of [residence, declaration]) {
+    await q.selectOption("no");
+    await expect(warning).toContainText("Agevolazione IMU comunale esclusa");
+    await expect(warning).toContainText("0,765%");
+    await expect(warning).toContainText("1.157,76");
+    await expect(sections.nth(2).locator(".pair.emphasis")).toHaveCount(0);
+    await check("300,00", "1.542,24", "1.157,76");
+    if (q === residence)
+      await inspect(
+        page,
+        "Requisiti-comunale-esclusa",
+        sections.nth(2),
+        mobile,
+      );
+    await q.selectOption("yes");
+    await check("300,00", "725,76", "1.974,24");
+  }
+  const from = field(page, /Dal giorno/);
+  await from.fill("2026-07-01");
+  await expect(warning).toContainText("esclusa per 6 mesi");
+  await check("300,00", "1.134,00", "1.566,00");
+  await from.fill("");
+  await expect(warning).toHaveCount(0);
+  await mode.selectOption("one");
+  await expect(sections.nth(1)).toContainText("da confermare");
+  await check("300,00", "1.542,24", "1.157,76");
+  await mode.selectOption("none");
+  await expect(sections.nth(1)).toContainText("Riduzione nazionale esclusa");
+  await check("630,00", "2.056,32", "313,68");
+  await mode.selectOption("planned");
+  await waiver.selectOption("no");
+  await expect(sections.nth(0).getByRole("alert")).toContainText(
+    "né al 10% né al 21%",
+  );
+  await expect(result).toContainText("solo nell’ipotesi di rinuncia");
+  await check("300,00", "725,76", "1.974,24");
+  await inspect(page, "Requisiti-rinuncia", sections.nth(0), mobile);
+  await go(page, "confronto");
+  await expect(page.locator("main")).toContainText(
+    "Confronto condizionato alla rinuncia",
+  );
+  await page.locator(".footNav a").first().click();
+  await declaration.selectOption("no");
+  await residence.selectOption("");
+  await button(page, "Salva").click();
+  await expect(page.locator(".toast")).toContainText("salvata");
+  await page.reload();
+  await page.locator("header .switch").click();
+  await page.getByRole("button", { name: /Nuova pratica ·/ }).click();
+  if (!(await page.locator('nav a[href="#imposte"]:visible').count()))
+    await button(page, "Apri menu").click();
+  await page.locator('nav a[href="#imposte"]:visible').first().click();
+  await expect(waiver).toHaveValue("no");
+  await expect(residence).toHaveValue("");
+  await expect(declaration).toHaveValue("no");
+  await expect(warning).toContainText("0,765%");
 });

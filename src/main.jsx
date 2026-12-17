@@ -422,7 +422,7 @@ function App() {
           </React.Suspense>
           <FooterNav section={key} />
           <footer>
-            F06 · 1.2.1 · {notice} Dati al 15/12/2026 ·{" "}
+            F06 · 1.2.2 · {notice} Dati al 15/12/2026 ·{" "}
             {offline ? "Disponibile offline" : "Versione web"}
           </footer>
         </main>

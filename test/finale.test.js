@@ -41,7 +41,15 @@ const raw = (fields = {}, answers = {}) => ({
   rent: 1200,
   free: 1000,
   ...fields,
-  answers: { ...fresh().answers, ...answers },
+  answers: {
+    ...fresh().answers,
+    ...Object.fromEntries(
+      ["resident", "substitute", "waiver"]
+        .filter((k) => k in fields)
+        .map((k) => [k, fields[k] ? "yes" : "no"]),
+    ),
+    ...answers,
+  },
 });
 const run = (fields, answers) => simulate(normalize(raw(fields, answers)));
 const rent = (fields, answers) => run(fields, answers).current;
@@ -59,6 +67,8 @@ const stated = (mode, fields = {}, answers = {}) =>
 test("MF-01 · i dati superati restano nel backup senza condizionare il massimo e le imposte", () => {
   const old = raw(
     {
+      resident: false,
+      substitute: false,
       rates: { 2026: { lib: 3, con: 3, vuoto: 3 } },
       values: { "3+2": 2 },
       opts: { veranda: true, partial: true },
@@ -72,6 +82,8 @@ test("MF-01 · i dati superati restano nel backup senza condizionare il massimo 
       cash: true,
     },
     {
+      resident: "",
+      substitute: "",
       reviewed: "yes",
       lockHouse: "yes",
       pctd: "1",
@@ -341,7 +353,10 @@ test("MF-11 · vecchie spese annuali conservate e pratica riapribile", () => {
 });
 test("MF-12 · bilaterale prevista distinta dall’acquisita, beneficio comunale subordinato", () => {
   assert.equal(certificateMode(fresh()), "planned");
-  const a = rent(),
+  const a = rent(
+      { resident: false, substitute: false },
+      { resident: "no", substitute: "no" },
+    ),
     b = stated("planned"),
     c = stated("two");
   assert.equal(a.first.ced.pct, 10);
@@ -492,4 +507,93 @@ test("MF-17 · il confronto esportato affianca netto mensile e 4+4 senza importi
   assert.match(rows[idx], />425\.63</);
   assert.match(rows[idx + 1], /Mensile equivalente 4\+4/);
   assert.match(rows[idx + 1], />647\.23</);
+});
+
+test("MF-18 · requisiti ipotizzati solo nelle nuove pratiche e scelte fiscali conservate nei backup", () => {
+  const keys = ["waiver", "resident", "substitute"];
+  const initial = fresh();
+  assert.equal(certificateMode(initial), "planned");
+  assert.equal(initial.cert, "none");
+  for (const k of keys) {
+    assert.equal(initial[k], false);
+    assert.equal(initial.answers[k], "assumed");
+    assert.equal(normalize(initial)[k], true);
+    assert.equal(initial[k], false);
+  }
+  for (const waiver of ["yes", "no", "", undefined])
+    for (const resident of ["yes", "no", "", undefined])
+      for (const substitute of ["yes", "no", "", undefined]) {
+        const answers = { waiver, resident, substitute };
+        const old = raw(
+          Object.fromEntries(keys.map((k) => [k, answers[k] === "yes"])),
+          answers,
+        );
+        const saved = JSON.parse(JSON.stringify(old));
+        const restored = migrate(saved);
+        assert.deepEqual(restored, saved);
+        const result = simulate(normalize(restored));
+        for (const type of contracts) {
+          const row = result.rows.find((x) => x.q.type === type);
+          assert.equal(
+            row.first.property.tax,
+            resident === "yes" && substitute === "yes" ? 725.76 : 1542.24,
+          );
+          assert.equal(row.taxConfirmed, false);
+        }
+        assert.equal(
+          result.fiscalNote.includes("solo in caso di rinuncia"),
+          waiver !== "yes",
+        );
+        assert.equal(result.rows.at(-1).first.net, 7423.68);
+      }
+});
+test("MF-19 · stessi canoni e benefici separati nelle quattro durate", () => {
+  const answers = { furnishing: "full", kitchen: "no", furnitureProof: "yes" };
+  const offers = Object.fromEntries(contracts.map((t) => [t, "250"]));
+  const result = run({ offers }, answers);
+  assert.deepEqual(
+    result.rows
+      .slice(0, 4)
+      .map((x) => [x.q.type, x.min, x.actual.ceiling, x.max]),
+    [
+      ["3+2", 98.1, 300.84, 313.92],
+      ["4+2", 98.1, 308.36, 321.77],
+      ["5+2", 98.1, 315.88, 329.62],
+      ["6+2", 98.1, 323.4, 337.46],
+    ],
+  );
+  for (const [fields, mode, expected] of [
+    [{}, "planned", [300, 725.76, 1974.24, 425.16]],
+    [{ resident: false }, "planned", [300, 1542.24, 1157.76, 339.04]],
+    [{ substitute: false }, "two", [300, 1542.24, 1157.76, 339.04]],
+    [{}, "one", [300, 1542.24, 1157.76, 339.04]],
+    [{}, "none", [630, 2056.32, 313.68, 250]],
+  ]) {
+    const r = run(
+      {
+        ...fields,
+        offers,
+        cert: ["one", "two"].includes(mode) ? mode : "none",
+      },
+      { ...answers, attestation: mode },
+    );
+    for (const row of r.rows.slice(0, 4)) {
+      const first = row.first;
+      assert.deepEqual(
+        [first.ced.tax, first.property.tax, first.net, row.parity],
+        expected,
+      );
+      assert.equal(row.q.rent, 250);
+    }
+    const free = r.rows.at(-1);
+    assert.deepEqual(
+      [
+        free.first.ced.tax,
+        free.first.property.tax,
+        free.first.net,
+        free.parity,
+      ],
+      [2520, 2056.32, 7423.68, null],
+    );
+  }
 });

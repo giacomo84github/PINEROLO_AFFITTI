@@ -26,7 +26,14 @@ const zero = Object.fromEntries(Object.keys(bonuses).map((k) => [k, 0]));
 export function fresh() {
   return {
     ...blank,
-    answers: { periodcondo: "month" },
+    // Ipotesi della simulazione solo per una nuova pratica. migrate() conserva
+    // le risposte storiche, comprese quelle ancora da definire.
+    answers: {
+      periodcondo: "month",
+      waiver: "assumed",
+      resident: "assumed",
+      substitute: "assumed",
+    },
     condo: 0,
     maintenance: 0,
     insurance: 0,
@@ -164,6 +171,10 @@ export function normalize(raw) {
   }
   if (!p.study) p.future = "";
   if (!p.future) p.study = false;
+  // Le preselezioni agiscono solo sulla copia di calcolo. Nel backup restano
+  // distinte dalle dichiarazioni effettive e dalle risposte mancanti.
+  for (const key of ["waiver", "resident", "substitute"])
+    if (ans[key] === "assumed") p[key] = true;
   if (!p.resident) {
     p.resFrom = "";
     p.resTo = "";
@@ -447,7 +458,7 @@ export function simulate(p) {
     const actual = t === free || allowed ? row.first : reference;
     const tax = (a) => sum([a.ced.tax, a.property.tax]);
     row.currentTax = actual;
-    row.taxConfirmed = t === free || allowed;
+    row.taxConfirmed = p.waiver && (t === free || allowed);
     row.saving = round(tax(actual).minus(tax(row.first)));
     row.advantage = round(tax(reference).minus(tax(row.first)));
     if (t !== free) {
@@ -501,6 +512,9 @@ export function simulate(p) {
   r.focus = focus;
   r.simulation = true;
   r.fiscalNote =
+    (p.waiver
+      ? ""
+      : "Cedolare e netto stimati solo in caso di rinuncia agli aggiornamenti del canone. ") +
     {
       planned:
         "Attestazione bilaterale prevista alla stipula, non ancora acquisita. Benefici nazionali ipotizzati.",
@@ -508,7 +522,7 @@ export function simulate(p) {
       one: "Firma singola. Benefici nazionali ipotizzati solo se riconosciuti, senza aliquota comunale agevolata.",
       none: "Senza attestazione. Cedolare al 21% e IMU senza riduzioni come riferimento prudenziale.",
     }[certificateMode(p)] +
-    " Per i concordati l’aliquota comunale agevolata richiede due firme, residenza o dimora e dichiarazione IMU.";
+    " Per i concordati l’aliquota comunale agevolata è simulata con due firme, residenza e dimora abituale dell’inquilino e dichiarazione IMU.";
   return r;
 }
 // Il delta è la differenza tra due canoni arrotondati sulla stessa base.

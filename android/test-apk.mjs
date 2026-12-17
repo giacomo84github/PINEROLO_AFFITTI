@@ -183,6 +183,21 @@ try {
     await field(/Concedi il recesso/).selectOption("no");
     await go("imposte");
     await field(/Rendita catastale dell’abitazione/).fill("670,50");
+    const requirements = page.locator(".taxRequirements");
+    await expect(requirements).toHaveCount(3);
+    await expect(requirements.nth(1)).toContainText("0,765%");
+    await expect(requirements.nth(2)).toContainText("0,36%");
+    for (const text of [
+      /rinunciato agli aumenti/,
+      /residenza e la dimora/,
+      /presentato al Comune/,
+    ])
+      await expect(field(text)).toHaveValue("yes");
+    await field(/residenza e la dimora/).selectOption("no");
+    await expect(requirements.nth(2).getByRole("alert")).toContainText(
+      "0,765%",
+    );
+    await field(/residenza e la dimora/).selectOption("yes");
     const mode = field(/Attestazione di congruità/);
     await expect(mode).toHaveValue("planned");
     await mode.selectOption("one");
@@ -195,6 +210,12 @@ try {
     await expect(page.locator(".costs input").first()).toBeHidden();
     await expect(page.locator(".footNav a")).toHaveCount(2);
     await go("canoni");
+    await expect(
+      page
+        .locator(".contractCards .card")
+        .first()
+        .locator(":scope > .pair span"),
+    ).toHaveText(["Canone minimo", "Canone massimo", "Canone potenziale"]);
     await button("Come posso aumentare il canone?").click();
     await expect(page.locator(".optimizer input")).toHaveCount(0);
     const delta = page
@@ -221,7 +242,7 @@ try {
     console.log(
       "OK · APK estratto · " +
         width +
-        " px · avvio vuoto, tre risposte con avvisi, sole metrature, decimali, firme, suggerimenti automatici, 8,04 €/mese e 86,84 €/anno netti, salvataggio",
+        " px · avvio vuoto, tre risposte con avvisi, sole metrature, tre canoni, ipotesi IMU, decimali, firme, suggerimenti automatici, 8,04 €/mese e 86,84 €/anno netti, salvataggio",
     );
     await page.goto(origin + "/index.html");
     await page.reload();
@@ -256,8 +277,9 @@ try {
         .locator(".contractCards .card")
         .first()
         .locator(".pair");
-      await expect(pairs.nth(1)).toContainText("425,63");
-      await expect(pairs.nth(2)).toContainText("647,23");
+      await expect(pairs.nth(1)).toContainText("647,23");
+      await expect(pairs.nth(2)).toContainText("425,63");
+      await expect(pairs.nth(3)).toContainText("Netto annuale");
       await expect(page.locator("main")).not.toContainText(
         /Netto e movimenti|Netto se i benefici|Flusso di cassa/,
       );

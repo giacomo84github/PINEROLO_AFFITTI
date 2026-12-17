@@ -354,7 +354,7 @@ function Conditions({ row }) {
       : [];
   return (
     <Card title="Combinazioni possibili">
-      <h3>Massimo compatibile · {euro(row.max)}</h3>
+      <h3>Canone potenziale · {euro(row.max)}</h3>
       <p>{labelsOf(row.peak.q)}.</p>
       {(different || needsBoth) && (
         <Note>
@@ -362,7 +362,8 @@ function Conditions({ row }) {
             <>
               Con i dati già documentati la stima arriva a{" "}
               <b>{euro(alt.ceiling)}</b>. {labelsOf(alt.q)}. Per raggiungere il
-              massimo verifica le prove e le firme indicate nel calcolo.
+              canone potenziale verifica le prove e le firme indicate nel
+              calcolo.
             </>
           )}
           {needsBoth && (
@@ -408,7 +409,7 @@ function Proposal({ row }) {
         unit="€"
         placeholder={fmt(row.max)}
         on={set}
-        help="Lascia vuoto per usare il massimo. Ogni importo inserito viene verificato subito."
+        help="Lascia vuoto per usare il canone potenziale. Ogni importo viene verificato subito."
       />
       <div aria-live="polite">
         {error ? (
@@ -417,14 +418,17 @@ function Proposal({ row }) {
               <>
                 <b>Eccedenza di {euro(row.excess)} al mese</b> ·{" "}
                 {euro(round(D(row.excess).times(12)))} all’anno rispetto al
-                massimo condizionato di {euro(row.max)}.
+                canone potenziale di {euro(row.max)}.
               </>
             ) : +row.offer < row.min ? (
               "La proposta è inferiore al minimo."
             ) : (
               "L’importo non corrisponde a una combinazione compatibile."
             )}
-            <p>La proposta è esclusa. Per il confronto usiamo il massimo.</p>
+            <p>
+              La proposta è esclusa. Per il confronto usiamo il canone
+              potenziale.
+            </p>
           </Note>
         ) : (
           row.checking && (
@@ -434,10 +438,7 @@ function Proposal({ row }) {
             </p>
           )
         )}
-        <Pair label="Canone scelto" bold>
-          {euro(row.q.rent)}
-        </Pair>
-        <Pair label="Margine fino al massimo">
+        <Pair label="Margine fino al canone potenziale">
           {euro(round(D(row.max).minus(row.q.rent)))}
         </Pair>
       </div>
@@ -458,7 +459,7 @@ export function Rents() {
   return (
     <Page
       title="Canoni"
-      sub="Importi mensili. Il massimo è uno scenario da verificare prima della firma."
+      sub="Importi mensili da verificare con le associazioni prima della firma."
     >
       {!r.focus.peak ? (
         <MissingRent />
@@ -474,23 +475,18 @@ export function Rents() {
                   title={x.q.type + " anni"}
                   className={p.type === x.q.type ? "chosen" : ""}
                 >
-                  <Pair label="Minimo">{euro(x.min)}</Pair>
-                  <Pair label="Massimo potenziale" bold>
-                    {euro(x.max)}
+                  <Pair label="Canone minimo">{euro(x.min)}</Pair>
+                  <Pair label="Canone massimo" bold>
+                    {x.actual ? euro(x.actual.ceiling) : "Da verificare"}
                   </Pair>
-                  <Pair label="Canone scelto">{euro(x.q.rent)}</Pair>
-                  {x.actual && x.actual.ceiling < x.max && (
-                    <Pair label="Con le prove indicate">
-                      {euro(x.actual.ceiling)}
-                    </Pair>
-                  )}
-                  {x.bilateral?.ceiling > x.max && (
-                    <Pair label="Con due firme, da verificare">
-                      {euro(x.bilateral.ceiling)}
-                    </Pair>
-                  )}
+                  <Pair label="Canone potenziale">{euro(x.max)}</Pair>
                   <details>
                     <summary>Come si calcola il {x.q.type}?</summary>
+                    {x.bilateral?.ceiling > x.max && (
+                      <Pair label="Con due firme, da verificare">
+                        {euro(x.bilateral.ceiling)}
+                      </Pair>
+                    )}
                     <p>
                       {fmt(x.plan.s.P, 1)} punti · fascia{" "}
                       {["", "alta", "media", "base"][x.plan.s.band]}. Da{" "}
@@ -503,14 +499,11 @@ export function Rents() {
               ))}
           </div>
           <Disclaimer />
-          {r.rows.some((x) => x.actual && x.actual.ceiling < x.max) && (
-            <small>
-              «Con le prove indicate» esclude i punti e gli aumenti per cui
-              mancano le attestazioni richieste. È comunque un calcolo
-              preliminare. Il minimo e il massimo possono corrispondere a
-              combinazioni diverse.
-            </small>
-          )}
+          <small>
+            Il canone massimo si basa sulle prove indicate. Il canone potenziale
+            include anche gli aumenti subordinati a documenti o firme ancora da
+            ottenere. I due importi possono coincidere.
+          </small>
           {pendingEquipment(p).length > 0 && (
             <details className="card">
               <summary>Quanto cambia se la fascia è diversa?</summary>

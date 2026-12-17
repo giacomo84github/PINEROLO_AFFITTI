@@ -2,9 +2,9 @@
 
 L’APK usa la stessa interfaccia e lo stesso motore di calcolo della versione web. Il sistema richiesto è Android 8 o successivo con Android System WebView aggiornato. L’app usa un’origine HTTPS locale servita dai file dell’APK. Non richiede GitHub Pages o un account. Al primo avvio, anche senza rete, sono inclusi calcoli, carta dell’Accordo, rubrica e strumenti di esportazione.
 
-## Anteprima F06 · 1.2.1-f06 (codice 9)
+## Anteprima F06 · 1.2.2-f06 (codice 10)
 
-Usa `npm run apk:preview` per generare **Pinerolo-Affitti-F06.apk** e `node android/test-apk.mjs android/build/Pinerolo-Affitti-F06.apk` per verificarlo. Il nome visualizzato è **Affitti · F06**, l’identificativo è `io.github.giacomo84github.pineroloaffitti.anteprima`. La 1.2.1 aggiorna l’anteprima 1.2.0 con la stessa firma. L’anteprima ha un archivio separato e coesiste con la versione 1.0.0. Per spostare i dati usa il backup JSON. Vedi la [guida rapida](../GUIDA_RAPIDA_UTENTE.md).
+Usa `npm run apk:preview` per generare **Pinerolo-Affitti-F06.apk** e `node android/test-apk.mjs android/build/Pinerolo-Affitti-F06.apk` per verificarlo. Il nome visualizzato è **Affitti · F06**, l’identificativo è `io.github.giacomo84github.pineroloaffitti.anteprima`. La 1.2.2 aggiorna l’anteprima 1.2.1 con la stessa firma. L’anteprima ha un archivio separato e coesiste con la versione 1.0.0. Per spostare i dati usa il backup JSON. Vedi la [guida rapida](../GUIDA_RAPIDA_UTENTE.md).
 
 ## Uso e aggiornamenti
 

@@ -267,7 +267,7 @@ test("F06-12 · verifica, ripartizione su combinazione compatibile e sostituzion
   );
 });
 test("F06-13 · nessuna agevolazione acquisita in mancanza di attestazione, residenza o dichiarazione", () => {
-  const d = { rent: 1200 };
+  const d = { rent: 1200, resident: false, substitute: false };
   const a = row(d),
     b = row({ ...d, cert: "two" }),
     c = row({ ...d, cert: "two", resident: true, substitute: true });

@@ -46,7 +46,7 @@ import {
 import { PropertyDetails } from "../Property.jsx";
 
 export function Overview() {
-  const { p, r, reset, dirty } = useApp();
+  const { p, safe, r, reset, dirty } = useApp();
   const data = missing(p, r);
   const started =
     dirty ||
@@ -150,7 +150,9 @@ export function Overview() {
             {!data.length && <NeedMoney row={focus} />}
             <small>
               {focus.q.type === free
-                ? "Ipotesi di cedolare secca al 21%."
+                ? safe.waiver
+                  ? "Ipotesi di cedolare secca al 21%."
+                  : "Netto al 21% solo se rinunci agli aggiornamenti del canone."
                 : r.fiscalNote}
             </small>
           </Card>
@@ -263,8 +265,7 @@ function Attestation() {
         {mode === "planned" && (
           <p>
             Prevedi la firma di un’associazione dei proprietari e una degli
-            inquilini. Simuliamo la cedolare al 10% per il contratto conforme.
-            L’attestazione resta da ottenere.
+            inquilini. L’attestazione resta da ottenere.
           </p>
         )}
         {mode === "two" && (
@@ -283,9 +284,10 @@ function Attestation() {
         )}
         {no && (
           <Note alert>
-            Senza attestazione su un contratto non assistito usiamo il 21% come
-            riferimento e l’IMU ordinaria. Sono escluse le voci del canone che
-            richiedono due firme.
+            Senza attestazione per un concordato non assistito escludiamo il
+            10%, la riduzione IMU nazionale e l’agevolazione comunale. Simuliamo
+            la cedolare al 21% e l’IMU ordinaria. Restano escluse le voci del
+            canone che richiedono due firme.
           </Note>
         )}
         {(single || no) && row.peak && (
@@ -341,66 +343,181 @@ function Attestation() {
   );
 }
 function Requirements() {
-  const { p, patch } = useApp();
+  const { p, patch, safe, r } = useApp();
+  const freeContract = p.type === free;
+  const mode = certificateMode(p);
+  const two = mode === "planned" || mode === "two";
+  const table = rates(safe, safe.year);
+  const national = fmt(table.lib * K.fattore, 3) + "%";
+  const local = pct(table.con * K.fattore);
+  const a = r.current.first;
+  const localRequirements = two && safe.resident && safe.substitute;
+  const nationalOnly =
+    a?.property.months.filter((m) => m.reduced && !m.local).length || 0;
+  const limited = localRequirements && nationalOnly > 0;
+  const appliesLocal =
+    localRequirements && (!a || a.property.months.some((m) => m.local));
   const choice = (k, label) => (
     <Ask
       k={k}
       label={label}
+      value={safe[k] ? "yes" : p.answers[k] === "no" ? "no" : ""}
       on={(v) => patch({ [k]: v === "yes", answers: { ...p.answers, [k]: v } })}
     />
   );
   return (
-    <Card title="Requisiti fiscali">
-      {choice(
-        "waiver",
-        "Hai rinunciato agli aumenti nel contratto o tramite raccomandata preventiva?",
-      )}
-      {p.answers.waiver === "no" ? (
-        <Note alert>
-          Per applicare la cedolare secca devi rinunciare agli aggiornamenti,
-          incluso l’ISTAT. Regolarizza la rinuncia prima dell’opzione. Gli
-          importi mostrati presuppongono che tu lo faccia.
-        </Note>
-      ) : (
-        <small>
-          La simulazione presuppone la cedolare secca e la rinuncia agli
-          aggiornamenti, incluso l’ISTAT.
-        </small>
-      )}
-      {p.type !== free && (
+    <>
+      <Card
+        title={
+          freeContract
+            ? "Cedolare secca — 21%"
+            : "Cedolare secca agevolata — 10%"
+        }
+        className="taxRequirements"
+      >
+        <p>
+          Le risposte sono ipotesi di simulazione. Modificale se i requisiti non
+          saranno rispettati.
+        </p>
+        {!freeContract && (
+          <p>
+            Il proprietario privato deve scegliere la cedolare per un contratto
+            abitativo registrato, conforme all’accordo di Pinerolo. Per il
+            contratto non assistito serve l’attestazione di congruità.
+          </p>
+        )}
+        {choice(
+          "waiver",
+          "Hai rinunciato agli aumenti nel contratto o tramite raccomandata preventiva?",
+        )}
+        {!safe.waiver && (
+          <div className="note caution" role="alert">
+            {p.answers.waiver === "no"
+              ? "Senza rinuncia agli aggiornamenti la cedolare secca non ha effetto, né al 10% né al 21%."
+              : "La rinuncia agli aggiornamenti del canone è da verificare."}{" "}
+            Cedolare e netto sono stimati solo se regolarizzi la rinuncia. L’IMU
+            resta indipendente.
+          </div>
+        )}
+        {!freeContract && (
+          <>
+            <Attestation />
+            <Link to="documenti">Come ottenere l’attestazione</Link>
+          </>
+        )}
+      </Card>
+      {!freeContract && (
         <>
-          <Attestation />
-          {choice(
-            "substitute",
-            "Hai presentato al Comune la dichiarazione sostitutiva IMU con attestazione e contratto?",
-          )}
-          {choice(
-            "resident",
-            "La casa è la residenza o dimora abituale dell’inquilino?",
-          )}
-          {p.resident && (
-            <Grid>
-              <Input
-                k="resFrom"
-                label="Dal giorno (vuoto per inizio contratto)"
-                type="date"
-              />
-              <Input
-                k="resTo"
-                label="Fino al giorno (vuoto per tutta la durata)"
-                type="date"
-              />
-            </Grid>
-          )}
-          <small>
-            Per l’aliquota comunale contano la situazione dell’inquilino e la
-            dichiarazione. La residenza del proprietario non modifica la
-            cedolare.
-          </small>
-          <Link to="documenti">Come ottenere l’attestazione</Link>
+          <Card
+            title="Agevolazione IMU nazionale — riduzione del 25%"
+            className="taxRequirements"
+          >
+            <p>
+              Occorre un contratto a canone concordato registrato e conforme.
+              Per l’attestazione vale la risposta già data. La residenza
+              dell’inquilino non è richiesta per questa riduzione.
+            </p>
+            <Pair
+              label={
+                "Aliquota ordinaria del " + pct(table.lib) + " ridotta del 25%"
+              }
+              bold={mode !== "none" && !appliesLocal}
+            >
+              {national}
+            </Pair>
+            {mode === "none" && (
+              <Note alert>
+                Riduzione nazionale esclusa dalla stima per mancanza di
+                attestazione. Aliquota ordinaria {pct(table.lib)}.
+              </Note>
+            )}
+            {mode === "one" && (
+              <Note alert>
+                Con una sola firma la riduzione nazionale resta da confermare.
+              </Note>
+            )}
+          </Card>
+          <Card
+            title="Ulteriore agevolazione IMU comunale"
+            className="taxRequirements"
+          >
+            <p>
+              A Pinerolo si considera l’intera abitazione locata come abitazione
+              principale. Occorre l’attestazione bilaterale, con le firme delle
+              associazioni dei proprietari e degli inquilini.
+            </p>
+            {choice(
+              "resident",
+              "L’inquilino ha qui la residenza e la dimora abituale?",
+            )}
+            {safe.resident && (
+              <Grid>
+                <Input
+                  k="resFrom"
+                  label="Dal giorno (vuoto per inizio contratto)"
+                  type="date"
+                />
+                <Input
+                  k="resTo"
+                  label="Fino al giorno (vuoto per tutta la durata)"
+                  type="date"
+                />
+              </Grid>
+            )}
+            {choice(
+              "substitute",
+              "Hai presentato al Comune la dichiarazione sostitutiva IMU con attestazione e contratto?",
+            )}
+            <Pair
+              label={
+                appliesLocal
+                  ? "Aliquota comunale del " +
+                    pct(table.con) +
+                    " con riduzione nazionale"
+                  : "Solo con entrambe le agevolazioni"
+              }
+              bold={appliesLocal}
+            >
+              {local}
+            </Pair>
+            {(!localRequirements || limited) && (
+              <div className="note caution" role="alert">
+                <b>
+                  {limited
+                    ? "Agevolazione IMU comunale esclusa per " +
+                      nationalOnly +
+                      (nationalOnly === 1 ? " mese." : " mesi.")
+                    : "Agevolazione IMU comunale esclusa dalla stima."}
+                </b>{" "}
+                {!two && "Serve l’attestazione bilaterale. "}
+                {!safe.resident && "Verifica residenza e dimora abituale. "}
+                {!safe.substitute &&
+                  "Occorre la dichiarazione sostitutiva al Comune. "}
+                {mode === "none"
+                  ? "Senza attestazione si applica l’aliquota ordinaria del " +
+                    pct(table.lib) +
+                    "."
+                  : "Con la sola riduzione nazionale l’aliquota è " +
+                    national +
+                    (two ? "." : ", da confermare.")}
+                {a && (
+                  <p>
+                    IMU annuale <b>{euro(a.property.tax)}</b> · Netto annuale{" "}
+                    {safe.waiver ? "" : "con rinuncia "}
+                    <b>{euro(a.net)}</b>.
+                  </p>
+                )}
+              </div>
+            )}
+            <small>
+              Il beneficio comunale vale nei mesi in cui sussistono i requisiti.
+              In caso di dubbi sulla residenza, chiedi conferma all’Ufficio
+              Tributi.
+            </small>
+          </Card>
         </>
       )}
-    </Card>
+    </>
   );
 }
 function Costs() {
@@ -532,6 +649,12 @@ function TaxBreakdown() {
         </Note>
       )}
       <NeedMoney row={row} />
+      {!safe.waiver && (
+        <Note alert>
+          Cedolare e netto solo nell’ipotesi di rinuncia agli aggiornamenti del
+          canone.
+        </Note>
+      )}
       {row.beforeImu && <PreTax row={row} />}
       {a && (
         <>
@@ -596,12 +719,12 @@ function TaxBreakdown() {
               Ottieni l’attestazione bilaterale e documenta le variazioni.
             </State>
           )}
-          {!p.resident && (
+          {!safe.resident && (
             <State>
-              Verifica la residenza o dimora abituale dell’inquilino.
+              Verifica la residenza e la dimora abituale dell’inquilino.
             </State>
           )}
-          {!p.substitute && (
+          {!safe.substitute && (
             <State>
               Presenta al Comune la dichiarazione sostitutiva con gli allegati.
             </State>
@@ -674,13 +797,15 @@ function NetCard({ row, winning }) {
       {row.beforeImu && <PreTax row={row} />}
       {a && (
         <>
+          {!lib && (
+            <Pair label="Mensile equivalente 4+4">
+              {row.parity == null ? "Solo per anni interi" : euro(row.parity)}
+            </Pair>
+          )}
           <Pair label="Netto mensile" bold>
             {euro(round(D(a.net).div(12)))}
           </Pair>
-          {row.parity != null && (
-            <Pair label="Mensile equivalente 4+4">{euro(row.parity)}</Pair>
-          )}
-          <Pair label={"Netto nel " + a.y} bold>
+          <Pair label={lib ? "Netto nel " + a.y : "Netto annuale"} bold>
             {euro(a.net)}
           </Pair>
           <Pair label="Lordo annuo per la tua quota">{euro(a.gross)}</Pair>
@@ -724,6 +849,13 @@ export function Comparison() {
         "%. Il netto mensile è il netto annuo diviso dodici. Con la cedolare secca il canone non prevede adeguamenti ISTAT."
       }
     >
+      {!safe.waiver && (
+        <Note alert>
+          Confronto condizionato alla rinuncia agli aggiornamenti del canone.
+          Senza rinuncia la cedolare non si applica e il netto effettivo non è
+          determinabile qui.
+        </Note>
+      )}
       {best && (
         <Card
           className="graph"

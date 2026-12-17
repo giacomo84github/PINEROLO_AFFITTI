@@ -1,3 +1,37 @@
+Anteprima 1.2.2-f06 su Android 15 virtuale x86_64, senza accelerazione hardware.
+Aggiornamento dalla 1.2.1-f06 tramite adb install --no-streaming -r, 17/12/2026.
+Il gestore dei pacchetti segnala la conservazione dei dati. Percorsi interni abbreviati.
+
+12-17 15:57:36.438 I/PackageManager(  549): Update package io.github.giacomo84github.pineroloaffitti.anteprima code path […]; Retain data and using new
+
+Risposta dell’installatore, versione prima e dopo l’aggiornamento e avvio
+
+avvio Thu Dec 17 15:55:34 UTC 2026
+    versionCode=9 minSdk=26 targetSdk=35
+    versionName=1.2.1-f06
+Performing Push Install
+Success
+    versionCode=10 minSdk=26 targetSdk=35
+    versionName=1.2.2-f06
+apertura Thu Dec 17 15:58:10 UTC 2026
+Starting: Intent { cmp=io.github.giacomo84github.pineroloaffitti.anteprima/io.github.giacomo84github.pineroloaffitti.MainActivity }
+
+SHA-256 del pacchetto installato
+9af7f0ba8f65cf73c9d15f5874ee019ee85c98883e56f10019fef3fb48c5c98e
+
+Estratto del registro di sistema
+
+12-17 15:58:33.510 I/WebViewFactory( 1616): Loading com.android.webview version 124.0.6367.219 (code 636771907)
+12-17 15:59:07.734 I/ActivityTaskManager(  549): Displayed io.github.giacomo84github.pineroloaffitti.anteprima/io.github.giacomo84github.pineroloaffitti.MainActivity for user 0: +51s297ms
+12-17 16:00:50.059 F/DEBUG   ( 1752): signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr --------
+12-17 16:00:50.073 F/DEBUG   ( 1752):       #00 pc 00000000017971cc  /product/app/webview/webview.apk!libwebviewchromium.so (offset 0x7428000) (BuildId: 68dabd72c6088238cbfc9a5fbfe211f916771df5)
+12-17 16:00:50.714 I/Zygote  (  852): Process 1752 exited due to signal 5 (Trap)
+12-17 16:00:51.364 E/chromium( 1616): [ERROR:aw_browser_terminator.cc(154)] Renderer process (1752) crash detected (code 5).
+
+AVD-01 superata. AVD-02 non superata. Il processo di visualizzazione di WebView 124 si interrompe con SIGTRAP prima della panoramica. Schermata di recupero in Android15-WebView.png.
+
+Riscontri precedenti
+
 Anteprima 1.2.1-f06 su Android 15 virtuale x86_64, senza accelerazione hardware.
 Aggiornamento dell’AVD usato per la 1.2.0-f06 con adb install --no-streaming -r.
 Il registro del gestore dei pacchetti mostra la sostituzione con conservazione dei dati.

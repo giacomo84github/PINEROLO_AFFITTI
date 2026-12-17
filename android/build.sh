@@ -21,8 +21,8 @@ if [[ "${PINEROLO_VARIANT:-}" == preview ]]; then
   sed -e 's/package="io.github.giacomo84github.pineroloaffitti"/package="io.github.giacomo84github.pineroloaffitti.anteprima"/' \
       -e 's/android:name=".MainActivity"/android:name="io.github.giacomo84github.pineroloaffitti.MainActivity"/' \
       -e 's/android:label="Pinerolo Affitti"/android:label="Affitti · F06"/' \
-      -e 's/android:versionCode="1"/android:versionCode="9"/' \
-      -e 's/android:versionName="1.0.0"/android:versionName="1.2.1-f06"/' \
+      -e 's/android:versionCode="1"/android:versionCode="10"/' \
+      -e 's/android:versionName="1.0.0"/android:versionName="1.2.2-f06"/' \
       android/AndroidManifest.xml > "$manifest"
 fi
 npm run build:android

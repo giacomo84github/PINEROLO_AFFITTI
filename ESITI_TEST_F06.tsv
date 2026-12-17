@@ -55,6 +55,8 @@ MF-14	Node 24.22.3	MF-14 · con una sola firma sono escluse le voci riservate al
 MF-15	Node 24.22.3	MF-15 · prospetti senza i parametri avanzati, rendite e importi riconciliati	test/finale.test.js	SUPERATO	Verifica automatica
 MF-16	Node 24.22.3	MF-16 · le otto combinazioni delle tre eccezioni conservano il significato nei backup	test/finale.test.js	SUPERATO	Verifica automatica
 MF-17	Node 24.22.3	MF-17 · il confronto esportato affianca netto mensile e 4+4 senza importi di cassa	test/finale.test.js	SUPERATO	Verifica automatica
+MF-18	Node 24.22.3	MF-18 · requisiti ipotizzati solo nelle nuove pratiche e scelte fiscali conservate nei backup	test/finale.test.js	SUPERATO	Verifica automatica
+MF-19	Node 24.22.3	MF-19 · stessi canoni e benefici separati nelle quattro durate	test/finale.test.js	SUPERATO	Verifica automatica
 TC-SUP-01	Node 24.22.3	TC-SUP-01	test/opus.test.js	SUPERATO	Verifica automatica
 TC-SUP-02	Node 24.22.3	TC-SUP-02	test/opus.test.js	SUPERATO	Verifica automatica
 TC-SUP-03	Node 24.22.3	TC-SUP-03	test/opus.test.js	SUPERATO	Verifica automatica
@@ -234,7 +236,7 @@ P4-PC	PC	Percorso vuoto 4+2 · arredato completo · 360 px	test/f06.spec.js	SUPE
 P4-MOB	Android simulato	Percorso vuoto 4+2 · arredato completo · 360 px	test/f06.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
 P5-PC	PC	Percorso vuoto 5+2 · nuova costruzione · 390 px	test/f06.spec.js	SUPERATO	Chromium 1366 × 900
 P5-MOB	Android simulato	Percorso vuoto 5+2 · nuova costruzione · 390 px	test/f06.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
-P6-PC	PC	Percorso vuoto 6+2 · ristrutturazione · 430 px	test/f06.spec.js	SUPERATO	Chromium 1366 × 900. Primo tentativo scaduto entrando in Uffici. Cinque repliche e ultima suite complete superate.
+P6-PC	PC	Percorso vuoto 6+2 · ristrutturazione · 430 px	test/f06.spec.js	SUPERATO	Chromium 1366 × 900
 P6-MOB	Android simulato	Percorso vuoto 6+2 · ristrutturazione · 430 px	test/f06.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
 PL-PC	PC	Percorso vuoto 4+4 · APE non conosciuto · 390 px	test/f06.spec.js	SUPERATO	Chromium 1366 × 900
 PL-MOB	Android simulato	Percorso vuoto 4+4 · APE non conosciuto · 390 px	test/f06.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
@@ -258,6 +260,10 @@ F06-A-PC	PC	F06-A · tre domande positive, avvisi immediati e riapertura delle e
 F06-A-MOB	Android simulato	F06-A · tre domande positive, avvisi immediati e riapertura delle eccezioni	test/f06.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
 F06-N-PC	PC	F06-N · confronto del netto con il libero ed esportazione dalle superfici	test/f06.spec.js	SUPERATO	Chromium 1366 × 900
 F06-N-MOB	Android simulato	F06-N · confronto del netto con il libero ed esportazione dalle superfici	test/f06.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
+F06-R-PC	PC	F06-R · tre importi per concordato, prove distinte dal potenziale e 4+4 invariato	test/f06.spec.js	SUPERATO	Chromium 1366 × 900
+F06-R-MOB	Android simulato	F06-R · tre importi per concordato, prove distinte dal potenziale e 4+4 invariato	test/f06.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
+F06-F-PC	PC	F06-F · requisiti fiscali iniziali, perdite distinte e riapertura delle risposte	test/f06.spec.js	SUPERATO	Chromium 1366 × 900
+F06-F-MOB	Android simulato	F06-F · requisiti fiscali iniziali, perdite distinte e riapertura delle risposte	test/f06.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
 F06-U-PC	PC	F06-U · cambio di Comune durante il caricamento della carta	test/f06.spec.js	SUPERATO	Chromium 1366 × 900
 F06-U-MOB	Android simulato	F06-U · cambio di Comune durante il caricamento della carta	test/f06.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
 F05-ZON-01	Opus F05	Senza zona: E-ZONA e stato 'Zona da scegliere' per ogni concordato	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	Atteso [true,true,true,true], osservato [true,true,true,true]
@@ -283,20 +289,21 @@ F05-DET-01	Opus F05	Giovani: periodi 2026-2029 con quota giovani, 2030 no	a018a2
 F05-DET-02	Opus F05	Anno precedente la decorrenza: nessuna quota giovani	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	Atteso 495.8, osservato 495.8
 F05-SFI-01	Opus F05	12 mesi sfitti: cedolare 0, IMU > 0	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	Atteso [0,true], osservato [0,true]
 F05-FUZZ	Opus F05	20.000 pratiche con confronto indipendente	a018a29 · COLLAUDO_F05/prove_f05/fuzz_f05.mjs	SUPERATO	0 differenze
-BUILD-01	PWA	Compilazione, archivio e controllo impronte	npm run build	SUPERATO	19 risorse, 4.005.437 byte nella cache iniziale, 86 documenti separati
+BUILD-01	PWA	Compilazione, archivio e controllo impronte	npm run build	SUPERATO	19 risorse, 4.008.675 byte nella cache iniziale, 86 documenti separati
 FONTI-01	Catalogo	Rigenerazione a parità di contenuto	python3 scripts/fonti.py	SUPERATO	Nessuna variazione di src/data/fonti.json
-PWA-01	PWA	Aggiornamento dalla build precedente sulla stessa origine, vecchia pratica e fonte conservate	scripts/test-update.mjs	SUPERATO	OK · cache 47e3d8f18837fc86 → 22390165c6cc9527 · un solo guscio attivo · riapertura IndexedDB 506,52 € e accordo di 289744 byte offline
-APK-00	Android SDK	Compilazione e firma separata	android/build.sh	SUPERATO	Versione 1.2.1-f06, codice 9, stesso certificato della 1.2.0-f06 · firma v2 e v3, zipalign 16 KB e identità .anteprima
+PWA-01	PWA	Aggiornamento dalla build precedente sulla stessa origine, vecchia pratica e fonte conservate	scripts/test-update.mjs	SUPERATO	OK · cache 22390165c6cc9527 → 160841cf47150d6d · un solo guscio attivo · riapertura IndexedDB 506,52 € e accordo di 289744 byte offline
+PWA-02	PWA	Riapertura senza rete di tre pratiche salvate tramite la 1.2.1 e verifica di una nuova pratica	RAPPORTO_F06.md · Prova di aggiornamento	SUPERATO	Tre serie di risposte invariate, con valori positivi, negativi e mancanti. Tre Sì soltanto nella nuova pratica
+APK-00	Android SDK	Compilazione e firma separata	android/build.sh	SUPERATO	Versione 1.2.2-f06, codice 10, stesso certificato della 1.2.1-f06 · firma v2 e v3, zipalign 16 KB e identità .anteprima
 APK-01	APK estratto	13 sezioni, netto ed equivalente 4+4 senza rete né service worker	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
 APK-02	APK estratto	PDF, Excel, JSON e iCalendar trasmessi integralmente	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
 APK-03	APK estratto	punto GPS, Area 3 manuale, salvataggio, riapertura e ripristino JSON	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
 APK-04	APK estratto	rifiuto file alterato, salvataggio e rimozione offline, SHA-256 della mappa da 7,5 MB	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
 APK-05	APK estratto	86 documenti verificati nella cache e apertura offline del 3+2 dopo il riavvio	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
-APK-06	APK estratto	APK estratto · 320 px · avvio vuoto, tre risposte con avvisi, sole metrature, decimali, firme, suggerimenti automatici, 8,04 €/mese e 86,84 €/anno netti, salvataggio	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
-APK-07	APK estratto	APK estratto · 360 px · avvio vuoto, tre risposte con avvisi, sole metrature, decimali, firme, suggerimenti automatici, 8,04 €/mese e 86,84 €/anno netti, salvataggio	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
-APK-08	APK estratto	APK estratto · 390 px · avvio vuoto, tre risposte con avvisi, sole metrature, decimali, firme, suggerimenti automatici, 8,04 €/mese e 86,84 €/anno netti, salvataggio	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
-APK-09	APK estratto	APK estratto · 430 px · avvio vuoto, tre risposte con avvisi, sole metrature, decimali, firme, suggerimenti automatici, 8,04 €/mese e 86,84 €/anno netti, salvataggio	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
-AVD-01	Android 15 x86_64 virtuale	Aggiornamento dell’anteprima installata da codice 8 a codice 9	adb install --no-streaming -r e dumpsys package	SUPERATO	Pacchetto .anteprima aggiornato da 1.2.0-f06 a 1.2.1-f06
+APK-06	APK estratto	APK estratto · 320 px · avvio vuoto, tre risposte con avvisi, sole metrature, tre canoni, ipotesi IMU, decimali, firme, suggerimenti automatici, 8,04 €/mese e 86,84 €/anno netti, salvataggio	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
+APK-07	APK estratto	APK estratto · 360 px · avvio vuoto, tre risposte con avvisi, sole metrature, tre canoni, ipotesi IMU, decimali, firme, suggerimenti automatici, 8,04 €/mese e 86,84 €/anno netti, salvataggio	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
+APK-08	APK estratto	APK estratto · 390 px · avvio vuoto, tre risposte con avvisi, sole metrature, tre canoni, ipotesi IMU, decimali, firme, suggerimenti automatici, 8,04 €/mese e 86,84 €/anno netti, salvataggio	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
+APK-09	APK estratto	APK estratto · 430 px · avvio vuoto, tre risposte con avvisi, sole metrature, tre canoni, ipotesi IMU, decimali, firme, suggerimenti automatici, 8,04 €/mese e 86,84 €/anno netti, salvataggio	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
+AVD-01	Android 15 x86_64 virtuale	Aggiornamento dell’anteprima installata da codice 9 a codice 10	adb install --no-streaming -r e dumpsys package	SUPERATO	Pacchetto .anteprima aggiornato da 1.2.1-f06 a 1.2.2-f06
 AVD-02	Android 15 x86_64 virtuale	Aprire la panoramica nell’APK installato	EVIDENZE_F06/Android15-riscontro.txt	NON SUPERATO	WebView 124 su Android 15 x86_64 virtuale si arresta prima della panoramica. Stesso punto della libreria nell’app di controllo. Vedi EVIDENZE_F06/Android15-WebView.png
-EXT-01	Servizio esterno	Risposta di Photon live per una via con civico	test/f06.spec.js	DA VERIFICARE	F06-Z verifica successo ed errore con servizio simulato. Il proxy di collaudo ha restituito un errore 403.
+EXT-01	Servizio esterno	Risposta di Photon live per una via con civico	test/f06.spec.js	DA VERIFICARE	F06-Z verifica successo ed errore con servizio simulato. La rete di collaudo limita la connessione esterna.
 FIS-01	Accettazione	Installazione e percorso su telefono Android del proprietario, tastiera, GPS, TalkBack e condivisione file	GUIDA_RAPIDA_UTENTE.md	ATTESA PROVA DIRETTA	Nessun rilascio o merge
