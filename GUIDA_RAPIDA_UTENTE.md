@@ -4,7 +4,11 @@
 
 Apri **Pinerolo-Affitti-F06.apk** sul telefono e scegli **Installa**. Se Android lo chiede, autorizza temporaneamente l’app da cui apri il file, solo se ne riconosci la provenienza. Puoi poi revocare il permesso. Servono Android 8 o successivo e Android System WebView aggiornato.
 
+Se usi già **Affitti · F06** versione 1.1.0-f06, salva una copia delle pratiche con **Esporta → Backup JSON**, scarica di nuovo il file e scegli **Aggiorna**. La versione 1.1.1-f06 corregge l’apertura dei suggerimenti per aumentare il canone. Lascia installata la versione precedente durante l’aggiornamento.
+
 Cerca l’icona **Affitti · F06**. Puoi lasciare installata **Pinerolo Affitti**. L’anteprima ha un archivio separato e funziona anche senza rete. Nessun account o abbonamento.
+
+Se compare «Android non riesce a mostrare l’app», tocca **Riprova**. Se il problema si ripete, aggiorna **Android System WebView** e **Chrome** dal Play Store e riapri l’anteprima. Conserva entrambe le app e i backup.
 
 Per riprendere una pratica, nella vecchia app aprila e usa **Esporta → Backup JSON**. Nell’anteprima tocca **Le mie pratiche → Importa JSON**, scegli il file, controlla il riepilogo e premi **Salva**. Conserva l’originale. Le risposte dubbie, ad esempio un attestato energetico segnato come assente dalla vecchia app, sono da ricontrollare. Se erano attivi sia cucina sia arredo completo devi scegliere come descrivere l’alloggio.
 

@@ -647,3 +647,46 @@ test("F06-S · soglia dei 41 m², veranda con punti e riduzione del minimo", asy
   await expect(card).toContainText("0,00%");
   await inspect(page, "Minimo-nessuna-riduzione", card, mobile);
 });
+test("F06-O · ottimizzatore sotto soglia, con e senza rendita e con clausole bloccate", async ({
+  page,
+}, info) => {
+  const mobile = info.project.name.startsWith("Android");
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  if (mobile) await page.setViewportSize({ width: 320, height: 820 });
+  await start(page);
+  await page.locator(".z0").click();
+  await go(page, "superfici");
+  await field(page, /Abitazione, esclusi/).fill("76,50");
+  await go(page, "dotazioni");
+  await field(page, /Quale classe indica/).selectOption("C");
+  await field(page, /Come viene affittato/).selectOption("none");
+  await go(page, "variazioni");
+  await field(page, /mensilità di deposito/).fill("2");
+  await field(page, /È prevista una fideiussione/).selectOption("no");
+  await field(page, /Richiedi altre garanzie/).selectOption("no");
+  await field(page, /Concedi il recesso/).selectOption("no");
+  await go(page, "canoni");
+  const show = button(page, "Come posso aumentare il canone?");
+  await show.click();
+  await field(page, /Mantieni deposito/).check();
+  await field(page, /Non ipotizzare nuovi arredi/).check();
+  const delta = page.locator(".optimizer > article");
+  await expect(delta).toHaveCount(1);
+  await expect(delta).toContainText("Completa i dati per l’incremento netto");
+  await delta.getByRole("link").click();
+  await field(page, /Rendita catastale dell’abitazione/).fill("670,50");
+  await page.locator(".footNav").getByText("Indietro").click();
+  await show.click();
+  await expect(delta).toHaveCount(1);
+  await expect(delta).toContainText("Incremento netto annuo");
+  // Il 10% si arrotonda separatamente per ciascuna delle due cedolari.
+  // (4148,64 - 414,86) - (4052,16 - 405,22) = 86,84.
+  await expect(delta).toContainText("86,84");
+  await expect(delta).toContainText("8,04");
+  await expect(delta).not.toContainText("Assenza di garanzie");
+  await inspect(page, "Ottimizzatore-netto", delta, mobile);
+  await field(page, /Mantieni le condizioni/).check();
+  await expect(delta).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

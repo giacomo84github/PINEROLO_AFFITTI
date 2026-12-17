@@ -129,6 +129,72 @@ try {
   const button = (name) => page.getByRole("button", { name, exact: true });
   await page.goto(origin + "/index.html");
   await connect();
+  // Prova anche il caso con pochi elementi prima di aprire la pratica di esempio.
+  const go = async (k) => {
+    await jump(k);
+    await expect(
+      page.locator("nav a[aria-current=page]").first(),
+    ).toHaveAttribute("href", "#" + k);
+  };
+  const field = (s) => page.getByLabel(s).first();
+  for (const width of [320, 360, 390, 430]) {
+    await page.setViewportSize({ width, height: 820 });
+    await button("Nuova pratica").click();
+    await field(/Via e numero civico/).fill("Piazza Vittorio Veneto 1");
+    await button("Cerca indirizzo").click();
+    await expect(page.locator(".leaflet-overlay-pane path")).toBeVisible();
+    await expect(page.locator(".zone[aria-pressed=true]")).toHaveCount(0);
+    await page.locator(".z0").click();
+    await go("superfici");
+    await page.setViewportSize({ width, height: 340 });
+    const input = field(/Abitazione, esclusi/);
+    await input.tap();
+    await page.keyboard.type("76,50", { delay: 40 });
+    await expect(input).toHaveValue("76,50");
+    await expect(input).toBeInViewport();
+    await page.setViewportSize({ width, height: 820 });
+    await go("dotazioni");
+    await field(/Quale classe indica/).selectOption("C");
+    await field(/Come viene affittato/).selectOption("none");
+    await go("variazioni");
+    await field(/mensilità di deposito/).fill("2");
+    await field(/È prevista una fideiussione/).selectOption("no");
+    await field(/Richiedi altre garanzie/).selectOption("no");
+    await field(/Concedi il recesso/).selectOption("no");
+    await go("imposte");
+    await field(/Rendita catastale dell’abitazione/).fill("670,50");
+    await go("canoni");
+    await button("Come posso aumentare il canone?").click();
+    await field(/Mantieni deposito/).check();
+    await field(/Non ipotizzare nuovi arredi/).check();
+    const delta = page.locator(".optimizer > article");
+    await expect(delta).toHaveCount(1);
+    await expect(delta).toContainText("Incremento netto annuo");
+    await expect(delta).toContainText("86,84");
+    await expect(delta).not.toContainText("Assenza di garanzie");
+    await expect(delta).toContainText("8,04");
+    await delta.evaluate((v) => v.scrollIntoView({ block: "start" }));
+
+    await field(/Mantieni le condizioni/).check();
+    await expect(delta).toHaveCount(0);
+    await button("Salva").click();
+    await expect(page.locator(".toast")).toContainText("salvata");
+    assert.equal(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth > innerWidth,
+      ),
+      false,
+    );
+    console.log(
+      "OK · APK estratto · " +
+        width +
+        " px · avvio vuoto, decimali, ottimizzatore con vincoli, 8,04 €/mese e 86,84 €/anno netti, salvataggio",
+    );
+    await page.goto(origin + "/index.html");
+    await page.reload();
+    await connect();
+  }
+  await page.setViewportSize({ width: 390, height: 824 });
   await button("Apri esempio").click();
   await expect(page.locator("footer")).toContainText("Disponibile offline");
   await expect(page.locator(".kpi").first()).toContainText("506,52");

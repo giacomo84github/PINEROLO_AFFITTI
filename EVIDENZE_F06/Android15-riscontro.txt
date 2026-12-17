@@ -1,0 +1,22 @@
+Confronto fra l’anteprima aggiornata e una prova di controllo precedente su Android virtuale x86_64. Estratti da dumpsys package e logcat, senza dump di memoria.
+
+F06 installata e avviata il 17/12/2026
+versionCode=7 minSdk=26 targetSdk=35
+versionName=1.1.1-f06
+12-17 05:28:26.002  3453  3453 I WebViewFactory: Loading com.android.webview version 124.0.6367.219 (code 636771907)
+12-17 05:28:54.669  2459  2484 I ActivityTaskManager: Displayed io.github.giacomo84github.pineroloaffitti.anteprima/io.github.giacomo84github.pineroloaffitti.MainActivity for user 0: +51s523ms
+12-17 05:30:43.182  3639  3721 F DEBUG   : signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr --------
+12-17 05:30:43.196  3639  3721 F DEBUG   :       #00 pc 00000000017971cc  /product/app/webview/webview.apk!libwebviewchromium.so (offset 0x7428000) (BuildId: 68dabd72c6088238cbfc9a5fbfe211f916771df5)
+12-17 05:30:45.877  3453  3453 E chromium: [ERROR:aw_browser_terminator.cc(154)] Renderer process (3639) crash detected (code 5).
+
+Secondo tentativo dopo il comando Riprova
+12-17 05:33:01.326  4273  4305 F DEBUG   : signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr --------
+12-17 05:33:01.334  4273  4305 F DEBUG   :       #00 pc 00000000017971cc  /product/app/webview/webview.apk!libwebviewchromium.so (offset 0x7428000) (BuildId: 68dabd72c6088238cbfc9a5fbfe211f916771df5)
+12-17 05:33:02.629  3453  3453 E chromium: [ERROR:aw_browser_terminator.cc(154)] Renderer process (4273) crash detected (code 5).
+
+Applicazione di controllo di Chromium, prova del 16/12/2026
+I/WebViewFactory( 4741): Loading com.android.webview version 124.0.6367.219 (code 636771907)
+I/ActivityTaskManager( 1356): Displayed org.chromium.webview_shell/.WebViewBrowserActivity for user 0: +36s33ms
+F/DEBUG   ( 4784): signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr --------
+F/DEBUG   ( 4784):       #00 pc 00000000017971cc  /product/app/webview/webview.apk!libwebviewchromium.so (offset 0x7428000) (BuildId: 68dabd72c6088238cbfc9a5fbfe211f916771df5)
+E/chromium( 4741): [ERROR:aw_browser_terminator.cc(154)] Renderer process (4784) crash detected (code 5).

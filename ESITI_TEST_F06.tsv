@@ -231,6 +231,8 @@ F06-L-PC	PC	F06-L · vecchio file con arredo incompatibile, alternative ed esclu
 F06-L-MOB	Android simulato	F06-L · vecchio file con arredo incompatibile, alternative ed esclusione preventiva	test/f06.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
 F06-S-PC	PC	F06-S · soglia dei 41 m², veranda con punti e riduzione del minimo	test/f06.spec.js	SUPERATO	Chromium 1366 × 900
 F06-S-MOB	Android simulato	F06-S · soglia dei 41 m², veranda con punti e riduzione del minimo	test/f06.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
+F06-O-PC	PC	F06-O · ottimizzatore sotto soglia, con e senza rendita e con clausole bloccate	test/f06.spec.js	SUPERATO	Chromium 1366 × 900
+F06-O-MOB	Android simulato	F06-O · ottimizzatore sotto soglia, con e senza rendita e con clausole bloccate	test/f06.spec.js	SUPERATO	Chromium. Schermo mobile e tastiera simulati mediante viewport
 F05-ZON-01	Opus F05	Senza zona: E-ZONA e stato 'Zona da scegliere' per ogni concordato	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	Atteso [true,true,true,true], osservato [true,true,true,true]
 F05-ZON-02	Opus F05	Senza zona: nessuna proiezione per i concordati, anche con canone offerto, 4+4 disponibile	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	Atteso [false,false,false,false,true], osservato [false,false,false,false,true]
 F05-ZON-03	Opus F05	Senza zona: nessuna bozza All. 8	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	Atteso [], osservato []
@@ -254,14 +256,20 @@ F05-DET-01	Opus F05	Giovani: periodi 2026-2029 con quota giovani, 2030 no	a018a2
 F05-DET-02	Opus F05	Anno precedente la decorrenza: nessuna quota giovani	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	Atteso 495.8, osservato 495.8
 F05-SFI-01	Opus F05	12 mesi sfitti: cedolare 0, IMU > 0	a018a29 · COLLAUDO_F05/prove_f05/f05.mjs	SUPERATO	Atteso [0,true], osservato [0,true]
 F05-FUZZ	Opus F05	20.000 pratiche con confronto indipendente	a018a29 · COLLAUDO_F05/prove_f05/fuzz_f05.mjs	SUPERATO	0 differenze
-BUILD-01	PWA	Compilazione, archivio e controllo impronte	npm run build	SUPERATO	18 risorse, 4.221.396 byte nella cache iniziale, 86 documenti separati
+BUILD-01	PWA	Compilazione, archivio e controllo impronte	npm run build	SUPERATO	18 risorse, 4.221.401 byte nella cache iniziale, 86 documenti separati
 FONTI-01	Catalogo	Rigenerazione a parità di contenuto	python3 scripts/fonti.py	SUPERATO	Nessuna variazione di src/data/fonti.json
-PWA-01	PWA	Aggiornamento dalla build precedente sulla stessa origine, vecchia pratica e fonte conservate	scripts/test-update.mjs	SUPERATO	OK · cache 6e39585924e33620 → 65b23839151d547c · un solo guscio attivo · riapertura IndexedDB 506,52 € e accordo di 289744 byte offline
-APK-00	Android SDK	Compilazione e firma separata	android/build.sh	SUPERATO	Versione 1.1.0-f06 · firma v2 e v3, zipalign 16 KB e identità .anteprima
+PWA-01	PWA	Aggiornamento dalla build precedente sulla stessa origine, vecchia pratica e fonte conservate	scripts/test-update.mjs	SUPERATO	OK · cache 6e39585924e33620 → 57248494836a532a · un solo guscio attivo · riapertura IndexedDB 506,52 € e accordo di 289744 byte offline
+APK-00	Android SDK	Compilazione e firma separata	android/build.sh	SUPERATO	Versione 1.1.1-f06 · firma v2 e v3, zipalign 16 KB e identità .anteprima
 APK-01	APK estratto	13 sezioni e calcolo iniziale senza rete né service worker	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
 APK-02	APK estratto	PDF, Excel, JSON e iCalendar trasmessi integralmente	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
 APK-03	APK estratto	punto GPS, Area 3 manuale, salvataggio, riapertura e ripristino JSON	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
 APK-04	APK estratto	rifiuto file alterato, salvataggio e rimozione offline, SHA-256 della mappa da 7,5 MB	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
 APK-05	APK estratto	86 documenti verificati nella cache e apertura offline del 3+2 dopo il riavvio	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
+APK-06	APK estratto	APK estratto · 320 px · avvio vuoto, decimali, ottimizzatore con vincoli, 8,04 €/mese e 86,84 €/anno netti, salvataggio	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
+APK-07	APK estratto	APK estratto · 360 px · avvio vuoto, decimali, ottimizzatore con vincoli, 8,04 €/mese e 86,84 €/anno netti, salvataggio	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
+APK-08	APK estratto	APK estratto · 390 px · avvio vuoto, decimali, ottimizzatore con vincoli, 8,04 €/mese e 86,84 €/anno netti, salvataggio	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
+APK-09	APK estratto	APK estratto · 430 px · avvio vuoto, decimali, ottimizzatore con vincoli, 8,04 €/mese e 86,84 €/anno netti, salvataggio	android/test-apk.mjs	SUPERATO	Chromium con ponte file simulato
+AVD-01	Android 15 x86_64 virtuale	Aggiornamento dell’anteprima installata da codice 6 a codice 7	adb install --no-streaming -r e dumpsys package	SUPERATO	Pacchetto .anteprima aggiornato con successo a 1.1.1-f06, presente anche al riavvio del sistema
+AVD-02	Android 15 x86_64 virtuale	Aprire la panoramica nell’APK installato	EVIDENZE_F06/Android15-riscontro.txt	NON SUPERATO	WebView 124 si arresta prima della panoramica. Identico segnale nello stesso punto nell’app di controllo di Chromium. Vedi EVIDENZE_F06/Android15-WebView.png
 EXT-01	Servizio esterno	Risposta di Photon live per una via con civico	test/f06.spec.js	DA VERIFICARE	F06-Z verifica successo ed errore con servizio simulato. La rete di collaudo limita la connessione esterna.
 FIS-01	Accettazione	Installazione e percorso su telefono Android del proprietario, tastiera, GPS, TalkBack e condivisione file	GUIDA_RAPIDA_UTENTE.md	ATTESA PROVA DIRETTA	Nessun rilascio o merge

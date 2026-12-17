@@ -1,8 +1,8 @@
 # F06 · Pinerolo Affitti per il proprietario
 
-**Stato al 16 dicembre 2026** · Anteprima per il collaudo del proprietario. La validazione su smartphone fisico e l’autorizzazione al rilascio restano aperte. Nessun merge, pubblicazione su Pages o release dell’APK.
+**Stato al 17 dicembre 2026** · Anteprima per il collaudo del proprietario. La validazione su smartphone fisico e l’autorizzazione al rilascio restano aperte. Nessun merge, pubblicazione su Pages o release dell’APK.
 
-Il ramo `codex/f06-usabilita` parte dalla versione Android `6bde31a`, successiva a `a920db1` della [PR #2](https://github.com/giacomo84github/PINEROLO_AFFITTI/pull/2). La nuova richiesta di integrazione è diretta a `codex/f02-applicazione`, così la revisione riguarda le modifiche successive alla PR #2. Il codice della prima anteprima F06 è in `e6f8b91`. Il workflow ammette la verifica della PR su entrambi i rami di destinazione e riserva il deploy a `main`.
+Il ramo `codex/f06-usabilita` parte dalla versione Android `6bde31a`, successiva a `a920db1` della [PR #2](https://github.com/giacomo84github/PINEROLO_AFFITTI/pull/2). La [PR #3](https://github.com/giacomo84github/PINEROLO_AFFITTI/pull/3) è diretta a `codex/f02-applicazione`, così la revisione riguarda le modifiche successive alla PR #2. Il codice della prima anteprima F06 è in `e6f8b91`. Il workflow ammette la verifica della PR su entrambi i rami di destinazione e riserva il deploy a `main`.
 
 ## Consegne e percorso di prova
 
@@ -13,7 +13,7 @@ Il ramo `codex/f06-usabilita` parte dalla versione Android `6bde31a`, successiva
 
 Il mandato riporta i numeri e i titoli delle sole UX-41–52. Nel ramo applicativo e nel ramo Opus consultato manca un elenco originario numerato delle prime 40. Per UX-01–40 ho ricostruito la numerazione dai requisiti e dalle regressioni descritte, indicandone la provenienza in ogni riga. L’ultima colonna distingue le due fonti. Le anomalie storiche mantengono gli identificatori A e R nella colonna di tracciabilità e nel riscontro in fondo al rapporto.
 
-Per le prove nel browser i codici senza suffisso indicano entrambe le esecuzioni `-PC` e `-MOB`. P3, P4, P5, P6 e PL sono i percorsi da vuoto rispettivamente su 3+2, 4+2, 5+2, 6+2 e 4+4. Le sigle F06-C, Z, M, L e S identificano rispettivamente Cravero, zona, modalità, migrazione e superfici.
+Per le prove nel browser i codici senza suffisso indicano entrambe le esecuzioni `-PC` e `-MOB`. P3, P4, P5, P6 e PL sono i percorsi da vuoto rispettivamente su 3+2, 4+2, 5+2, 6+2 e 4+4. Le sigle F06-C, Z, M, L, S e O identificano rispettivamente Cravero, zona, modalità, migrazione, superfici e ottimizzazione.
 
 ## Che cosa cambia per chi affitta
 
@@ -101,10 +101,14 @@ La differenza di **2.520,00 €** è la cedolare maturata e ancora da versare ne
 | Node.js 24.22.3 | **194/194**. Conservati 170 test precedenti con i 125 casi F01. Aggiunti 24 test F06. In F06-23 verificati gli estremi dell’ottimizzatore rispetto all’enumerazione esaustiva su 80 profili riproducibili. |
 | Combinazioni | 12.288 chiavi distinte, 6.144 compatibili e 6.144 incompatibili, più una riga 4+4. Verifica delle 18.432 coppie ammissibili combinazione–zona. Il file esportato contiene 12.290 righe inclusa l’intestazione. |
 | Opus F05 | 22/22 sonde nel codice indipendente, incluse 26.298 scadenze con date iniziali 2025–2032 e durate da uno a dodici anni. Altre 20.000 pratiche casuali con zero differenze. |
-| Chromium e Playwright | **38/38**, 19 su PC e 19 su Android simulato. Eseguite 36 prove nelle due configurazioni e altre 2 sulla soglia di superficie. Adattati i selettori ai nuovi comandi, che includono l’apertura esplicita dell’esempio nelle prove storiche. Verifiche di accessibilità automatiche con axe sulle 13 sezioni. |
-| Build e fonti | Build web e Android riuscite. Rigenerazione del catalogo identica. 18 risorse iniziali per 4.221.396 byte nella PWA di prova. 77 fonti e 9 documenti F01 facoltativi. Download, integrità, rimozione e riapertura senza rete verificati. |
+| Chromium e Playwright | **40/40**, 20 su PC e 20 su Android simulato, inclusi i controlli sulla soglia di superficie e sull’ottimizzatore. Adattati i selettori ai nuovi comandi, che includono l’apertura esplicita dell’esempio nelle prove storiche. Verifiche di accessibilità automatiche con axe sulle 13 sezioni. |
+| Build e fonti | Build web e Android riuscite. Rigenerazione del catalogo identica. 18 risorse iniziali per 4.221.401 byte nella PWA di prova. 77 fonti e 9 documenti F01 facoltativi. Download, integrità, rimozione e riapertura senza rete verificati. |
 | Aggiornamento PWA | Passaggio dalla build reale di `6bde31a` alla F06 alla stessa origine, sostituzione della cache di base, [riapertura fuori rete](EVIDENZE_F06/Aggiornamento-PWA.png) della pratica da 506,52 € e dell’accordo di 289.744 byte. |
-| Contenuto APK | Firma v2 e v3 e allineamento verificati con Android Build Tools 35.0.0. Nelle prove sui file estratti dall’APK, Chromium simula il canale di salvataggio Android e serve le fonti dalle copie locali. Verificati 13 schermi, PDF, Excel, JSON, iCalendar, GPS, zona, archiviazione e controllo delle 86 impronte. |
+| Contenuto APK | Firma v2 e v3 e allineamento verificati con Android Build Tools 35.0.0. Nelle **9 prove superate** sui file estratti dall’APK, Chromium simula il canale di salvataggio Android e serve le fonti dalle copie locali. Verificati 13 schermi, PDF, Excel, JSON, iCalendar, GPS, zona, archiviazione e controllo delle 86 impronte. |
+
+Nella prova AVD-01 il gestore pacchetti di Android 15 virtuale x86_64 ha aggiornato con successo l’anteprima installata dalla 1.1.0-f06 alla 1.1.1-f06. Dopo un riavvio dei servizi di sistema, `dumpsys package` ha confermato il codice 7 e l’identità separata. Il primo tentativo di apertura è avvenuto durante l’avvio di Android, con profilo ancora bloccato e riavvio dei servizi per un errore dello stack di rete di sistema.
+
+**AVD-02 · Apertura nell’emulatore Android non superata.** Dopo lo sblocco Android ha avviato l’attività, ma il processo che disegna il contenuto si è interrotto prima della panoramica. L’app ha mostrato il [messaggio di recupero](EVIDENZE_F06/Android15-WebView.png). Anche il secondo tentativo con **Riprova** si è interrotto allo stesso punto. I [riscontri di sistema](EVIDENZE_F06/Android15-riscontro.txt) mostrano lo stesso segnale 5 nello stesso punto della stessa libreria WebView 124 anche in una prova precedente con l’app di controllo di Chromium, indipendente da Pinerolo Affitti. Questo indica un problema riproducibile anche fuori dall’app nell’ambiente virtuale senza accelerazione hardware. Non permette di stabilire se l’anteprima si apra sul telefono del proprietario. Restano da verificare lì avvio, tastiera, accessibilità, GPS, importazione ed esportazione. Le 51 schermate dei percorsi nel browser sono distinte dalla schermata di errore nativa.
 
 I cinque percorsi principali partono dalla schermata iniziale vuota, senza inserimenti diretti nel modello o nel database. Il test immette i dati attraverso i controlli dell’interfaccia. I cinque profili sintetici hanno dati di prova espliciti, tra cui il civico 12 e una rendita di 1.200,00 €. Sono distinti dal caso F06-C privo di civico e rendita. Il percorso P6 prosegue a rete disattivata dopo l’installazione. Tutti arrivano alla scelta della durata, ai moduli, alla mappa degli uffici, alle spunte, al file calendario e alla riapertura della pratica.
 
@@ -119,6 +123,12 @@ I cinque percorsi principali partono dalla schermata iniziale vuota, senza inser
 Le schermate con prefisso `5-2_390_` documentano l’intero percorso, dall’[inizio](EVIDENZE_F06/5-2_390_00-inizio.png) al [ripristino](EVIDENZE_F06/5-2_390_11-ripristino.png). I controlli misurano scorrimento orizzontale, sovrapposizioni, tagli di testo e unità. Le immagini con suffisso `tastiera` usano focus sul campo decimale e area visibile ridotta a 365 px di altezza. Simulano lo spazio occupato dalla tastiera. La prova del selettore Android, del pulsante Indietro, di TalkBack, del GPS e della tastiera su uno smartphone fisico resta al proprietario.
 
 Durante lo sviluppo il cambio durata ha rivelato due componenti con la stessa chiave, che potevano duplicare la verifica della proposta. Ora le chiavi sono distinte e F06-C cambia in sequenza tutte le durate concordate. Un altro controllo contava anche i dettagli delle condizioni presenti come possibili interventi futuri. Il selettore della prova distingue ora gli interventi dalle voci informative e controlla che bloccare tutte le modifiche lasci zero proposte future.
+
+### Correzione dell’anteprima 1.1.1
+
+Il collaudo aggiuntivo dell’APK da pratica vuota ha rivelato un blocco di «Come posso aumentare il canone?» sotto la soglia per le dotazioni superiori. Il componente del dettaglio riceveva il calcolo e il piano scelto ma non il campo `peak`. Quando la maggiorazione per dotazioni superiori era disattivata, il controllo dell’opzione `row.peak.s.j` interrompeva la schermata. Ora il componente riceve la riga completa dello scenario valutato. La correzione in `src/guide/Rents.jsx` conserva le formule.
+
+La prova [F06-O](EVIDENZE_F06/Ottimizzatore-netto.png) usa un profilo di prova separato da via Cravero. L’abitazione misura 76,50 m², è in Centro, in classe C e senza arredi. Si mantengono le due mensilità di deposito e si escludono nuovi arredi e lavori. Prima di inserire la rendita, l’app collega al campo mancante. Inserendo 670,50 € e ipotizzando il recesso libero a tre mesi il massimo aumenta di **8,04 € al mese**, pari a **86,84 € netti all’anno** nello scenario simulato. Il confronto sottrae le due cedolari arrotondate separatamente. Bloccando anche il recesso non rimangono modifiche ipotizzate. Le prove APK-06–09 ripetono il percorso sugli asset firmati a 320, 360, 390 e 430 px.
 
 ## Cartografia e riservatezza
 
@@ -166,12 +176,12 @@ Per ottenere la build precedente compilare in una cartella separata `6bde31a` co
 
 ## Versione consegnata
 
-**Affitti · F06**, versione `1.1.0-f06`, codice 6, pacchetto `io.github.giacomo84github.pineroloaffitti.anteprima`. Il file firmato è consegnato in chat. L’APK e i materiali privati di firma sono esclusi dal repository.
+**Affitti · F06**, versione `1.1.1-f06`, codice 7, pacchetto `io.github.giacomo84github.pineroloaffitti.anteprima`. Il file firmato è consegnato in chat. Chi ha già scaricato la 1.1.0-f06 deve riscaricare il file e aggiornare l’anteprima senza disinstallarla. L’APK e i materiali privati di firma sono esclusi dal repository.
 
 Impronta SHA-256 di `Pinerolo-Affitti-F06.apk`
 
 ```text
-20b40f61f54b8ac37dc54db8d1ef07d3c91410480d6049a914f75c9e3e076738
+acb93afe434e06a7e2eb2f435c6ae11664aa95edb0356109405691103be44efe
 ```
 
 La prova del proprietario riguarda l’anteprima. La pubblicazione definitiva richiede una successiva autorizzazione esplicita.

@@ -305,7 +305,7 @@ function Optimizer({ row }) {
           <p>{labelsOf(row.peak.q)}</p>
           <details>
             <summary>Condizioni e documenti per il massimo</summary>
-            <Adjustment row={{ plan: row.peak, q: row.peak.q }} />
+            <Adjustment row={{ ...row, plan: row.peak, q: row.peak.q }} />
           </details>
           {row.first && (
             <Pair label="Netto annuo aggiuntivo al massimo attuale">
