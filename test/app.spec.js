@@ -30,7 +30,7 @@ test("Pratica, navigazione, salvataggio, esportazioni e avvio offline", async ({
   if (info.project.name.includes("Android")) {
     await btn("Apri menu").click();
     await page.getByRole("link", { name: "Immobile e zona" }).click();
-  } else await page.getByText("Modifica immobile").click();
+  } else await page.locator("nav a[href='#immobile']").first().click();
   await jump("immobile", "Immobile e zona");
   await expect(page.locator(".leaflet-image-layer")).toBeVisible();
   for (const [zone, rent] of [

@@ -163,11 +163,23 @@ try {
     await field(/Concedi il recesso/).selectOption("no");
     await go("imposte");
     await field(/Rendita catastale dell’abitazione/).fill("670,50");
+    const mode = field(/Attestazione di congruità/);
+    await expect(mode).toHaveValue("planned");
+    await mode.selectOption("one");
+    await expect(page.locator(".certEffect")).toContainText(
+      "benefici nazionali",
+    );
+    await mode.selectOption("none");
+    await expect(page.locator(".certEffect")).toContainText("21%");
+    await mode.selectOption("planned");
+    await expect(page.locator(".costs input").first()).toBeHidden();
+    await expect(page.locator(".footNav a")).toHaveCount(2);
     await go("canoni");
     await button("Come posso aumentare il canone?").click();
-    await field(/Mantieni deposito/).check();
-    await field(/Non ipotizzare nuovi arredi/).check();
-    const delta = page.locator(".optimizer > article");
+    await expect(page.locator(".optimizer input")).toHaveCount(0);
+    const delta = page
+      .locator(".optimizer > article")
+      .filter({ hasText: "Concedi il recesso libero" });
     await expect(delta).toHaveCount(1);
     await expect(delta).toContainText("Incremento netto annuo");
     await expect(delta).toContainText("86,84");
@@ -175,8 +187,9 @@ try {
     await expect(delta).toContainText("8,04");
     await delta.evaluate((v) => v.scrollIntoView({ block: "start" }));
 
-    await field(/Mantieni le condizioni/).check();
-    await expect(delta).toHaveCount(0);
+    await go("variazioni");
+    await expect(field(/mensilità di deposito/)).toHaveValue("2");
+    await expect(field(/Concedi il recesso/)).toHaveValue("no");
     await button("Salva").click();
     await expect(page.locator(".toast")).toContainText("salvata");
     assert.equal(
@@ -188,7 +201,7 @@ try {
     console.log(
       "OK · APK estratto · " +
         width +
-        " px · avvio vuoto, decimali, ottimizzatore con vincoli, 8,04 €/mese e 86,84 €/anno netti, salvataggio",
+        " px · avvio vuoto, decimali, firme, suggerimenti automatici, 8,04 €/mese e 86,84 €/anno netti, salvataggio",
     );
     await page.goto(origin + "/index.html");
     await page.reload();

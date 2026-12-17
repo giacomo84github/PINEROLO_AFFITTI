@@ -131,7 +131,7 @@ test("F06-04 · riduzione del minimo esclusa senza motivo e conferma separata", 
   assert.equal(
     row({ reason: "Parenti" }, { pctMin: "4", note: "Accordo motivato" }, true)
       .min,
-    89.86,
+    84.24,
   );
 });
 test("F06-05 · APE ignoto, assente, C, costruzione alternativa e penalità inderogabile", () => {
@@ -192,7 +192,7 @@ test("F06-08 · cucina, acquisti e arredamento ricalcolano punti e fascia per og
       bought: "2025-01-01",
       costE: 6000,
     },
-    { ...clauses, furnishing: "full", kitchen: "yes", purchase: "yes" },
+    { ...clauses, furnishing: "full", kitchen: "yes", furnitureProof: "yes" },
   );
   for (const t of contracts) {
     const all = candidates(p, t, { all: true });
@@ -216,7 +216,7 @@ test("F06-08 · cucina, acquisti e arredamento ricalcolano punti e fascia per og
   assert.equal(kitchen.min, 98.28);
 });
 test("F06-09 · nessun aumento per acquisto non documentabile o campo nascosto", () => {
-  const data = { costE: 5000, bought: "2024-01-01" };
+  const data = { costE: 5000, bought: "2024-01-01", documented: true };
   for (const furnishing of ["", "conflict", "none"])
     assert.equal(row(data, { furnishing, purchase: "yes" }).q.vals.e, 0);
   const a = { furnishing: "part", purchase: "yes" };
@@ -241,13 +241,13 @@ test("F06-10 · la soglia stretta dei 24 canoni viene calcolata per ciascuna dur
     0,
   );
 });
-test("F06-11 · percentuali motivate, opzioni e valori per metro solo in avanzata", () => {
+test("F06-11 · vecchie percentuali e valori per metro non condizionano le stime", () => {
   const property = { built: "2021-08-01", values: { "3+2": 3 } };
   const answer = { pctb: "8", note: "Stima concordata" };
   assert.equal(row(property, answer).q.delta, 20);
   assert.equal(row(property, { ...answer, note: "" }, true).q.delta, 20);
-  assert.equal(row(property, answer, true).q.delta, 8);
-  assert.equal(row(property, answer, true).q.base, 187.2);
+  assert.equal(row(property, answer, true).q.delta, 20);
+  assert.equal(row(property, answer, true).q.base, 249.6);
   assert.equal(row(property, answer).q.base, 249.6);
 });
 test("F06-12 · verifica, ripartizione su combinazione compatibile e sostituzione del canone", () => {
@@ -262,7 +262,7 @@ test("F06-12 · verifica, ripartizione su combinazione compatibile e sostituzion
   assert.equal(a("").q.rent, 299.52);
   assert.equal(
     row({ ape: "C", offers: { "3+2": "250" } }, { "plan3+2": "base" }).excess,
-    0.4,
+    0,
   );
 });
 test("F06-13 · nessuna agevolazione acquisita in mancanza di attestazione, residenza o dichiarazione", () => {
@@ -277,12 +277,14 @@ test("F06-13 · nessuna agevolazione acquisita in mancanza di attestazione, resi
       a.first.ced.pct,
       a.first.property.tax,
     ],
-    [21, 2056.32, 10, 725.76],
+    [21, 2056.32, 10, 1542.24],
   );
   assert.equal(b.currentTax.property.tax, 1542.24);
   assert.equal(c.currentTax.property.tax, 725.76);
   assert.equal(c.saving, 0);
-  assert.ok(a.saving > b.saving && b.saving > 0);
+  assert.ok(a.saving > b.saving && b.saving === 0);
+  assert.equal(a.target.property.tax, 725.76);
+  assert.equal(b.additional.year, 816.48);
   assert.equal(
     row({ ...d, items: points, cert: "two", resident: true, substitute: true })
       .taxConfirmed,
@@ -320,12 +322,22 @@ test("F06-16 · ottimizzatore indipendente dalle scelte bloccate e dai dati salv
   const p = form({ deposit: 2, rent: 500 }, { lockF: "yes", lockHouse: "yes" });
   const original = JSON.stringify(p);
   const list = alternatives(p, simulate(p).current);
-  assert.equal(list.length, 1);
-  assert.ok(list[0].net > 0 && list[0].delta > 0 && list[0].candidate.q.vals.g);
-  assert.ok(!list[0].candidate.q.vals.f);
+  assert.ok(
+    list.some(
+      (v) =>
+        v.net > 0 &&
+        v.delta > 0 &&
+        v.candidate.q.vals.g &&
+        !v.candidate.q.vals.f,
+    ),
+  );
+  assert.ok(list.some((v) => v.candidate.q.vals.f));
   assert.equal(original, JSON.stringify(p));
   const locked = { ...p, answers: { ...p.answers, lockG: "yes" } };
-  assert.equal(alternatives(locked, simulate(locked).current).length, 0);
+  assert.deepEqual(
+    alternatives(locked, simulate(locked).current).map((v) => v.name),
+    list.map((v) => v.name),
+  );
 });
 test("F06-17 · migrazione idempotente, risposte ed elementi precedenti preservati", () => {
   const legacy = { ...example, done: { "0-1": true }, offers: { "6+2": 450 } };
@@ -405,7 +417,8 @@ test("F06-22 · scenari di intervento completi, documentati e distinti dalla pra
   assert.ok(list.some((x) => x.cost.includes("superiore a")));
   for (const x of list) {
     assert.ok(x.delta > 0 && x.net > 0 && x.docs && x.cost);
-    assert.ok(!x.candidate.q.vals.f && !x.candidate.q.errors.length);
+    assert.ok(!x.candidate.q.errors.length);
+    assert.ok(!(x.candidate.q.vals.h && x.candidate.q.vals.i));
   }
   assert.equal(p.ape, "G");
   assert.equal(r.current.q.delta, -5);
@@ -435,7 +448,7 @@ test("F06-23 · confronto fra massimo selezionato e ricerca esaustiva delle opzi
         services: String(next(5)),
         furnishing: ["full", "kitchen", "none", "part"][next(4)],
         renovation: "yes",
-        purchase: "yes",
+        furnitureProof: next(2) ? "yes" : "no",
         kitchen: "yes",
       },
     );

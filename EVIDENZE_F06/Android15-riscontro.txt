@@ -1,3 +1,27 @@
+Anteprima 1.2.0-f06 su Android 15 virtuale x86_64, senza accelerazione hardware.
+Aggiornamento con adb install --no-streaming -r. Versioni lette con dumpsys package.
+
+Avvio Android, 17 dicembre 10:27:00 UTC 2026
+    versionCode=7 minSdk=26 targetSdk=35
+    versionName=1.1.1-f06
+Performing Push Install
+Success
+    versionCode=8 minSdk=26 targetSdk=35
+    versionName=1.2.0-f06
+Apertura app, 17 dicembre 10:28:31 UTC 2026
+Starting: Intent { cmp=io.github.giacomo84github.pineroloaffitti.anteprima/io.github.giacomo84github.pineroloaffitti.MainActivity }
+
+L’impronta dell’APK installato coincide con quella del file consegnato.
+SHA-256 949f34fb7521098dacf275852b1fe8f977123baa21f131973dcc489d4f0797ff
+
+12-17 10:28:51.729 I/WebViewFactory( 1728): Loading com.android.webview version 124.0.6367.219 (code 636771907)
+12-17 10:29:28.090 I/ActivityTaskManager(  568): Displayed io.github.giacomo84github.pineroloaffitti.anteprima/io.github.giacomo84github.pineroloaffitti.MainActivity for user 0: +55s109ms
+12-17 10:31:01.197 F/DEBUG   ( 1916): signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr --------
+12-17 10:31:01.205 F/DEBUG   ( 1916):       #00 pc 00000000017971cc  /product/app/webview/webview.apk!libwebviewchromium.so (offset 0x7428000) (BuildId: 68dabd72c6088238cbfc9a5fbfe211f916771df5)
+12-17 10:31:02.507 E/chromium( 1728): [ERROR:aw_browser_terminator.cc(154)] Renderer process (1916) crash detected (code 5).
+
+Riscontri delle versioni precedenti per confronto
+
 Confronto fra l’anteprima aggiornata e una prova di controllo precedente su Android virtuale x86_64. Estratti da dumpsys package e logcat, senza dump di memoria.
 
 F06 installata e avviata il 17/12/2026

@@ -8,18 +8,18 @@ La [guida rapida](GUIDA_RAPIDA_UTENTE.md) illustra i dieci passaggi. Il [rapport
 
 ## Uso
 
-- All’apertura trovi la modalità **Semplice**. Seleziona **Nuova pratica** per inserire i dati oppure **Apri esempio** per esplorare il caso F01.
+- Seleziona **Nuova pratica** per inserire i dati oppure **Apri esempio** per esplorare il caso F01.
 - In **Immobile e zona** cerca la via e il civico e consulta la carta ufficiale. Solo **Cerca online** trasmette l’indirizzo a Photon di komoot. Se sei presso l’immobile, **GPS** mostra la posizione del dispositivo. Puoi anche inserire le coordinate o toccare la carta per spostare il punto. I confini digitalizzati e il punto sono indicativi.
 - Premi uno dei tre pulsanti per scegliere **Area 1 rossa** (Centro), **Area 2 blu** (Semicentro) o **Area 3 grigia** (Periferia). Con **Annulla scelta della zona** puoi rimuovere la selezione. Se hai dubbi, lascia la zona vuota e chiedi conferma al Comune o a un’associazione firmataria.
 - Senza zona, i quattro concordati restano sospesi con un collegamento alla scelta della zona, anche se indichi un canone proposto. Il 4+4 è indipendente dalla zona e può avere stipula precedente al 2025. Le simulazioni fiscali partono dal 2025.
-- Inserisci i metri calpestabili e rispondi alle domande su dotazioni e contratto. In **Canoni** scegli un importo o verifica una proposta per ogni durata. Le personalizzazioni e la matrice completa sono in **Avanzata**.
-- Compila **Imposte e netto** e **Confronto**. Verifica l’anno fiscale, le ipotesi e le voci escluse prima di usare i risultati.
+- Inserisci i metri calpestabili e rispondi alle domande su dotazioni e contratto. In **Canoni** scegli un importo o verifica una proposta per ogni durata. L’app determina le maggiorazioni compatibili e presenta il massimo potenziale e i requisiti da verificare.
+- Compila **Imposte e netto** e **Confronto**. L’ipotesi iniziale è la bilaterale da ottenere alla stipula. Verifica residenza e dichiarazione IMU. Puoi indicare spese periodiche e iniziali e controllare il netto finale.
 - Usa **Salva** per mantenere la pratica sul dispositivo. **Le mie pratiche** permette di riaprirla, cancellarla o importare un JSON. **Esporta** produce PDF, Excel e backup JSON. Il calendario iCalendar è nello scadenzario.
 - Per l’installazione su Android usa Chrome, menu **Aggiungi a schermata Home**, poi **Installa**. Su PC usa l’icona di installazione in Chrome o Edge. Attendi **Disponibile offline** prima di scollegarti. I dati personali risiedono in IndexedDB nel browser, senza cifratura applicativa. I file esportati contengono dati personali.
 
 ## Documenti offline e aggiornamenti
 
-La prima installazione salva circa 4,2 MB per interfaccia, carta indicativa, calcoli ed esportazioni. In **Regole e fonti → Fonti offline** puoi scaricare le 77 fonti (29,8 MB) e, separatamente, i 9 documenti F01 (3,0 MB). Per un singolo file usa **Scarica offline** accanto al nome nell’archivio. I collegamenti ai siti ufficiali richiedono la connessione.
+La prima installazione salva circa 4,0 MB per interfaccia, carta indicativa, calcoli ed esportazioni. In **Regole e fonti → Fonti offline** puoi scaricare le 77 fonti (29,8 MB) e, separatamente, i 9 documenti F01 (3,0 MB). Per un singolo file usa **Scarica offline** accanto al nome nell’archivio. I collegamenti ai siti ufficiali richiedono la connessione.
 
 Resta nella sezione fino a download completato. Se interrompi, riprendi dai file mancanti. Puoi rimuovere le copie in qualsiasi momento senza perdere le pratiche. Gli aggiornamenti conservano le copie facoltative con la stessa impronta. Chi aggiorna da F02 deve scegliere nuovamente i documenti da mantenere.
 

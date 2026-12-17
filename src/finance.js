@@ -176,6 +176,58 @@ export function imu(
     tax: round(sum(months.map((m) => m.total))),
   };
 }
+// Le pratiche delle vecchie versioni indicavano tutti gli importi in euro
+// annui. Le frequenze ricorrenti rimangono annuali se non specificate.
+export const expenses = {
+  condo: [
+    "Condominio a tuo carico",
+    "La parte delle spese condominiali che non rimborsa l’inquilino.",
+  ],
+  insurance: [
+    "Assicurazione",
+    "Il premio della polizza sulla casa a carico del proprietario.",
+  ],
+  maintenance: [
+    "Manutenzione straordinaria",
+    "Lavori a tuo carico previsti all’inizio della locazione.",
+  ],
+  certificate: [
+    "Attestazione",
+    "Costo delle associazioni per il concordato. Escluso dal 4+4 e se non prevedi l’attestazione.",
+  ],
+  energy: [
+    "Attestato energetico (APE)",
+    "Compenso del tecnico se devi ottenere o rinnovare il certificato.",
+  ],
+  service: [
+    "Assistenza",
+    "Compenso per preparare il contratto. Escludi gli importi già indicati nelle altre voci.",
+  ],
+  registration: [
+    "Registrazione",
+    "Solo eventuale compenso per la pratica. Con cedolare secca non si pagano imposta di registro e bollo per la registrazione.",
+  ],
+};
+export function expenseFrequency(p, key) {
+  if (!["condo", "insurance"].includes(key)) return "once";
+  return p.answers?.["period" + key] === "month" ? "month" : "year";
+}
+export function ownerCosts(p, lib, y) {
+  const first = +p.start.slice(0, 4);
+  let fixed = D(0),
+    once = D(0);
+  for (const key of Object.keys(expenses)) {
+    if (key === "certificate" && (lib || p.answers?.attestation === "none"))
+      continue;
+    const how = expenseFrequency(p, key);
+    if (how === "once") {
+      if (y === first) once = once.add(p[key] || 0);
+    } else fixed = fixed.add(D(p[key]).times(how === "month" ? 12 : 1));
+  }
+  const recurring = round(fixed.mul(rate(p.share)));
+  const total = round(fixed.add(once).mul(rate(p.share)));
+  return { recurring, once: round(D(total).minus(recurring)), total };
+}
 export function annual(p, type, rent, y = +p.year, weights) {
   const lib = type === "4+4",
     share = rate(p.share),
@@ -188,20 +240,19 @@ export function annual(p, type, rent, y = +p.year, weights) {
   const missed = Decimal.min(leased, p.arrears || 0);
   const exempt = Decimal.min(missed, p.legal || 0).mul(rent);
   const value = sum([p.rent, ...p.extras.map((e) => e.rent)]);
-  const ced = cedolare(gross, value, leased, lib, p.share, exempt);
+  const ced = cedolare(
+    gross,
+    value,
+    leased,
+    lib || !!p.ordinaryCedolare,
+    p.share,
+    exempt,
+  );
   const property = imu(p, y, lib, period);
   const prior = imu(p, y, lib, period, rates(p, y - 1));
   const advance = round(D(prior.tax).div(2));
-  const costs = round(
-    sum([
-      p.condo,
-      p.maintenance,
-      p.insurance,
-      p.service,
-      p.energy,
-      lib ? 0 : p.certificate,
-    ]).mul(share),
-  );
+  const expensesForYear = ownerCosts(p, lib, y);
+  const costs = expensesForYear.total;
   const ownerGross = round(D(gross).mul(share));
   const loss = round(Decimal.min(gross, missed.mul(rent)).mul(share));
   const net = round(
@@ -221,6 +272,9 @@ export function annual(p, type, rent, y = +p.year, weights) {
     ced,
     property,
     costs,
+    afterTaxes: round(D(ownerGross).minus(ced.tax).minus(property.tax)),
+    recurring: expensesForYear.recurring,
+    once: expensesForYear.once,
     advance,
     balance: round(D(property.tax).minus(advance)),
     deduction:

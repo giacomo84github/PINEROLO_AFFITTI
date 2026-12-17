@@ -1,46 +1,45 @@
-# Affitti a Pinerolo · Guida rapida
+# Affitti a Pinerolo · Guida rapida 1.2.0
 
-## Installa l’anteprima su Android
+## Aggiorna Affitti · F06 su Android
 
-Apri **Pinerolo-Affitti-F06.apk** sul telefono e scegli **Installa**. Se Android lo chiede, autorizza temporaneamente l’app da cui apri il file, solo se ne riconosci la provenienza. Puoi poi revocare il permesso. Servono Android 8 o successivo e Android System WebView aggiornato.
+Se hai già l’anteprima, apri le pratiche importanti e scegli **Esporta → Backup JSON** per ciascuna. Apri **Pinerolo-Affitti-F06-1.2.0.apk** sul telefono e tocca **Aggiorna**. Lascia installata la versione precedente. Disinstallare l’app o cancellare i dati rimuove le pratiche locali.
 
-Se usi già **Affitti · F06** versione 1.1.0-f06, salva una copia delle pratiche con **Esporta → Backup JSON**, scarica di nuovo il file e scegli **Aggiorna**. La versione 1.1.1-f06 corregge l’apertura dei suggerimenti per aumentare il canone. Lascia installata la versione precedente durante l’aggiornamento.
+Alla prima installazione scegli **Installa**. Servono Android 8 o successivo e Android System WebView aggiornato. Se Android lo chiede, autorizza temporaneamente l’app da cui apri il file, solo se ne riconosci la provenienza. Puoi poi revocare il permesso. Se compare «Android non riesce a mostrare l’app», prova **Riprova** e controlla gli aggiornamenti di WebView e Chrome nel Play Store.
 
-Cerca l’icona **Affitti · F06**. Puoi lasciare installata **Pinerolo Affitti**. L’anteprima ha un archivio separato e funziona anche senza rete. Nessun account o abbonamento.
+La versione stabile **Pinerolo Affitti** e l’anteprima **Affitti · F06** hanno archivi separati. Per trasferire una pratica dalla stabile o dalla versione web, esporta il backup JSON, poi in F06 scegli **Le mie pratiche → Importa JSON**, verifica i dati e tocca **Salva**.
 
-Se compare «Android non riesce a mostrare l’app», tocca **Riprova**. Se il problema si ripete, aggiorna **Android System WebView** e **Chrome** dal Play Store e riapri l’anteprima. Conserva entrambe le app e i backup.
+## Quanto posso chiedere?
 
-Per riprendere una pratica, nella vecchia app aprila e usa **Esporta → Backup JSON**. Nell’anteprima tocca **Le mie pratiche → Importa JSON**, scegli il file, controlla il riepilogo e premi **Salva**. Conserva l’originale. Le risposte dubbie, ad esempio un attestato energetico segnato come assente dalla vecchia app, sono da ricontrollare. Se erano attivi sia cucina sia arredo completo devi scegliere come descrivere l’alloggio.
+Apri **Nuova pratica**. Per la prima stima del concordato bastano la zona e i metri calpestabili dell’abitazione. Usa **Indietro** e **Avanti** per spostarti. La barra in alto elenca ciò che resta da verificare. Puoi scegliere una sezione dal menu. **Salva** registra la pratica sul dispositivo. Il pallino accanto al nome indica modifiche da salvare.
 
-## Fai una prima stima
+1. **Indirizzo e zona**. Scrivi via e numero e tocca **Cerca indirizzo**. Puoi indicare il punto sulla carta, usare le coordinate o il GPS sul posto. Solo **Cerca online** trasmette l’indirizzo a Photon di komoot. Il punto e i confini sono indicativi. Consulta la carta originale e scegli il rosso per il Centro, il blu per il Semicentro o il grigio per la Periferia. In caso di dubbio lascia la zona in sospeso e chiedi conferma al Comune o a un’associazione firmataria. Il 4+4 rimane disponibile.
+2. **Superfici**. Inserisci i metri al netto dei muri, usando la virgola per i decimali. Indica ogni pertinenza una volta sola. L’app mostra il contributo di ciascuna e ricalcola il canone anche se cambia la soglia dimensionale. Se in seguito si riscontra una differenza con il contratto, entro il 2% fino a 67 m² e il 4% oltre 67 m² il canone resta invariato.
+3. **Dotazioni**. Completa i requisiti aggiuntivi, come l’uso esclusivo della cantina. I punti si aggiornano da soli. Se non conosci la classe energetica, lasciala da verificare. Indica un APE assente solo se sai che manca. Per gli arredi rispondi alla domanda sui 5.000 € documentabili negli ultimi cinque anni. Il possibile 5% per l’acquisto è distinto dal 10% per l’arredamento completo. Fai verificare il cumulo alle associazioni.
+4. **Condizioni contrattuali**. Indica stipula, decorrenza, deposito, garanzie e recesso. Lascia aperte le scelte ancora da fare. Con zero mensilità, nessuna fideiussione e nessun’altra garanzia puoi ottenere complessivamente il 2,5%. Il recesso libero con tre mesi di preavviso può aggiungere un altro 2,5%. Controlla l’effetto mensile e annuale per ciascuna durata.
+5. **Canoni**. Confronta gli intervalli, scegli la durata e lascia vuoto l’importo per usare il massimo. Per verificare una proposta scrivila nel campo mensile. Se è troppo alta, puoi sostituirla con il massimo in un tocco. Per il 4+4 indica l’importo libero ipotizzato.
 
-Tocca **Nuova pratica**. Nella modalità **Semplice** puoi saltare le risposte che non conosci. Premi **Avanti** per proseguire o tocca la barra dei passaggi per tornare a un dato mancante. **Salva** conserva lo stato corrente sul dispositivo. Il pallino accanto al nome ricorda che ci sono modifiche da salvare.
+**Il massimo è una stima condizionata.** La voce «Con le prove indicate» esclude i vantaggi legati a documenti ancora mancanti. Apri **Come si calcola** per controllare i requisiti. **Come posso aumentare il canone?** mostra i cambiamenti che possono migliorare l’importo. Le ipotesi sono separate, lasciano invariata la pratica ed escludono i preventivi futuri dal netto.
 
-1. **Indirizzo e zona**. Scrivi via e numero e premi **Cerca indirizzo**. L’indice locale riconosce le vie e molti civici. Se compare solo la via, il punto può essere distante dalla casa. Puoi toccare la carta, usare le coordinate o il GPS sul posto. Solo **Cerca online** trasmette l’indirizzo a Photon di komoot per cercare un punto più preciso. Controlla la mappa originale e scegli il pulsante rosso per il Centro, blu per il Semicentro o grigio per la Periferia. In caso di dubbio lascia la zona in sospeso e chiedi conferma al Comune o a un’associazione firmataria. Il 4+4 può già essere simulato.
-2. **Superfici**. Inserisci i metri calpestabili al netto dei muri. Scrivi separatamente terrazze, balconi, box e altri spazi. Usa la virgola per i decimali. L’app applica i coefficienti e mostra quanto cambia il canone togliendo ciascuna pertinenza. Vicino a una soglia il risultato può anche scendere.
-3. **Dotazioni**. Rispondi sulle caratteristiche presenti. La classe energetica si sceglie una volta. Lascia **Non lo so ancora** se ti manca il dato. Scegli **APE effettivamente assente** solo quando sai che manca. Indica il tipo di arredamento, i servizi, le date e le spese note. Il punteggio e la fascia cambiano con le risposte.
-4. **Condizioni contrattuali**. Inserisci le date previste, le mensilità di deposito, le garanzie e l’eventuale recesso libero. Inserire zero equivale a rinunciare al deposito. Lascia vuoto se devi ancora decidere.
-5. **Canoni**. Guarda gli intervalli delle quattro durate. Apri **Come si calcola** per vedere la fascia, la base, gli aumenti e le riduzioni. Scegli una durata e usa il massimo, indica un importo nell’intervallo oppure verifica una proposta. Se supera il tetto puoi sostituirla con un tocco. Per confrontare il libero inserisci l’importo mensile del 4+4.
+## Quanto mi resta?
 
-**Il massimo è una stima condizionata.** La voce “Con le prove indicate” esclude i vantaggi legati a documenti ancora mancanti. L’attestazione finale richiede la verifica del contratto da parte delle associazioni. Nei casi incerti consulta le altre fasce e controlla i dati ancora aperti.
+6. **Imposte e netto**. Trovi la rendita catastale nella visura. Inseriscila senza rivalutarla. Completa eventuali rendite separate e quota di proprietà. L’app usa solo la cedolare secca, che richiede la rinuncia agli aggiornamenti del canone, incluso l’ISTAT.
 
-Con **Come posso aumentare il canone?** puoi tenere fermi deposito, garanzie o recesso ed escludere nuovi acquisti e lavori. Confronta il maggior netto annuo con i costi e i rischi delle modifiche. I preventivi futuri sono esclusi dal netto e le alternative non si sommano.
+   - **Due firme previste** è l’ipotesi iniziale per i concordati. Puoi simulare il 10% con un contratto conforme anche prima di ottenere l’attestazione. Indica le due firme come già ottenute solo dopo il rilascio.
+   - **Una firma** esclude l’aliquota agevolata del Comune e gli aumenti che richiedono due firme. Fai confermare i vantaggi nazionali. L’app quantifica anche quanto rischi di pagare se non vengono riconosciuti.
+   - **Nessuna attestazione** comporta una stima prudenziale al 21% con IMU ordinaria per il contratto non assistito. Verifica prima di firmare.
+   - **Spese del proprietario** è facoltativa. Per condominio e assicurazione scegli mese o anno. I costi iniziali si sottraggono una volta nell’anno di decorrenza. Se avevi indicato importi medi annuali nella vecchia app, verifica il costo iniziale intero. Il valore della casa serve solo per il rendimento.
 
-## Confronta, firma e tieni le scadenze
+7. **Confronto**. Confronta netti mensili e annuali, poi scegli gli stessi anni per tutti. Il netto finale sottrae cedolare, IMU e altre spese. In **Netto e movimenti sul conto** il saldo può essere più alto se devi ancora versare la cedolare. Accantona l’imposta maturata.
 
-6. **Imposte e netto**. Trovi la rendita catastale nella visura. Riporta l’importo originale e le eventuali rendite separate. Controlla quota di proprietà, periodo e spese. Indica attestazione, residenza e dichiarazioni soltanto se effettive. Confronta il riferimento fiscale con l’ipotesi agevolata. Il simulatore considera solo la cedolare secca, con rinuncia agli aumenti.
-7. **Confronto**. Leggi il grafico e le schede. Il netto è quanto rimane sottratte spese e imposte di competenza. Il saldo sul conto può essere più alto perché la cedolare sarà versata in seguito. Controlla **Netto e movimenti sul conto**. Imposta gli stessi anni per tutti e apri il dettaglio di ogni durata. Scegli il contratto per i passaggi successivi.
-8. **Documenti e stipula**. Apri le nove fasi. Per il concordato porta alle associazioni la bozza, i conteggi, i documenti delle parti, la visura, la planimetria, l’APE e le prove delle variazioni. Chiedi le due firme quando richieste. Seleziona i moduli per consultarli.
-9. **Uffici e associazioni**. Filtra i contatti per servizio e Comune. Conferma orari, appuntamento e costi prima di recarti allo sportello.
-10. **Scadenze**. Indica date reali di stipula e decorrenza. Aggiungi registrazione, trasloco ed eventuali variazioni. Controlla le date passate. Spunta le attività svolte e premi **Salva**. Puoi aggiungere un singolo evento al calendario o esportare l’intero file .ics. La spunta non invia pratiche agli enti.
+## Cosa devo fare e quando?
 
-## Conserva i dati
+8. **Documenti e stipula**. Segui le nove fasi. Porta alle associazioni la bozza, i conteggi, i documenti delle parti, la visura, la planimetria, l’APE e le prove delle variazioni. Chiedi conferma del canone e delle firme necessarie.
+9. **Uffici e associazioni**. Filtra i contatti per servizio e Comune. Conferma orari, appuntamento ed eventuali costi.
+10. **Scadenze**. Verifica le date inserite nelle condizioni contrattuali. Aggiungi registrazione, trasloco ed eventuali variazioni. Controlla le scadenze passate, spunta le attività svolte e premi **Salva**. Puoi esportare un evento o il calendario completo. Le spunte servono da promemoria personale.
 
-- **Esporta** produce PDF, Excel e backup JSON. Il JSON è la copia riapribile. I dati sono locali, senza cifratura aggiuntiva. Proteggi anche i file salvati e crea una copia prima di disinstallare o cancellare i dati.
-- In **Regole e fonti** scarica in anticipo i documenti che serviranno senza rete. L’archivio completo è facoltativo. La carta dell’accordo, i calcoli e i contatti sono già inclusi.
-- Se usi la versione web installata, attendi **Disponibile offline**. Per aggiornare, collegati alla rete, salva e riapri la PWA allo stesso indirizzo.
-- Usa **Avanzata** per una personalizzazione motivata, ipotesi normative, rendimenti, acconti, detrazioni dell’inquilino e matrice completa. Tornando a **Semplice** restano memorizzate le impostazioni avanzate e riprende il calcolo prudente.
+## Prova sul telefono e conserva i dati
 
-## Prova sul tuo telefono
-
-Controlla sulla tastiera reale la virgola e la visibilità del campo. Ripeti il caso di via Cravero con 52 m² e 10 m² di terrazza. Con Area 1 scelta a mano la superficie deve passare da 54,50 a 65,40 m². Verifica che il GPS non scelga la zona. Prova a salvare, chiudere, riaprire in modalità aereo ed esportare un PDF. Nel segnalare problemi indica la schermata, la scelta effettuata e cosa è successo. Evita schermate con dati personali.
+- Riapri una pratica precedente e controlla zona, pertinenze, arredi, canone e spese. Un vecchio deposito a zero o un APE predefinito assente possono richiedere verifica. Se comparivano cucina e arredo completo insieme, scegli la situazione reale.
+- Prova la tastiera con un importo come 25,50 €, cambia l’ipotesi sulle firme e controlla il netto. Prova anche **Indietro**, GPS, TalkBack ed **Esporta** per PDF, Excel e backup JSON.
+- In **Regole e fonti** scarica in anticipo i documenti che ti serviranno senza rete. Calcoli, carta e contatti sono inclusi. Nella versione web attendi **Disponibile offline**. Salva e riapri la PWA allo stesso indirizzo per aggiornarla.
+- I dati restano sul dispositivo senza cifratura aggiuntiva. Proteggi anche le copie esportate.

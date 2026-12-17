@@ -13,7 +13,6 @@ import {
   Page,
   Grid,
   Input,
-  Certificate,
   Link,
   Tabs,
   useApp,
@@ -22,10 +21,16 @@ import {
   fmt,
   areaName,
 } from "../ui.jsx";
-import { K, round, example } from "../model.js";
-import { annual, imu, rates } from "../finance.js";
+import { K, D, round, example } from "../model.js";
+import {
+  expenses,
+  expenseFrequency,
+  ownerCosts,
+  imu,
+  rates,
+} from "../finance.js";
 import { vacancyNote } from "../report.js";
-import { free } from "./decisions.js";
+import { free, certificateMode } from "./decisions.js";
 import {
   Ask,
   Pair,
@@ -37,7 +42,7 @@ import {
   steps,
   sqm,
 } from "./Common.jsx";
-import { Taxes as MoreTaxes, Compare as MoreCompare } from "../Results.jsx";
+
 import { PropertyDetails } from "../Property.jsx";
 
 export function Overview() {
@@ -115,7 +120,6 @@ export function Overview() {
           {p.answers.legacyRates && (
             <p>Voci precedenti da confrontare · {p.answers.legacyRates}.</p>
           )}
-          <Link to="dotazioni">Controlla le caratteristiche</Link>
         </Note>
       )}
       {!!focus && (
@@ -139,13 +143,12 @@ export function Overview() {
                 </>
               )}
             </div>
-            <NeedMoney row={focus} />
+            {!data.length && <NeedMoney row={focus} />}
             <small>
               {focus.q.type === free
                 ? "Ipotesi di cedolare secca al 21%."
-                : "Stima condizionata alla conformità e alle agevolazioni. Verifica i requisiti nelle imposte."}
+                : r.fiscalNote}
             </small>
-            <Link to="confronto">Quale durata conviene?</Link>
           </Card>
           <Card title="Canoni mensili">
             {usable.map((x) => (
@@ -153,29 +156,10 @@ export function Overview() {
                 {x.peak ? euro(x.min) + " – " + euro(x.max) : euro(x.q.rent)}
               </Pair>
             ))}
-            <Link to="canoni">Scegli o verifica l’importo</Link>
           </Card>
         </>
       )}
-      {started ? (
-        <Card title="Stato della pratica">
-          <div className="progressLabel">
-            <strong>{12 - data.length} di 12 verifiche di base</strong>
-            <small>Stima preliminare</small>
-          </div>
-          <div className="meter">
-            <i style={{ width: (100 * (12 - data.length)) / 12 + "%" }} />
-          </div>
-          {data.map(([to, title]) => (
-            <Link key={title} to={to}>
-              {title}
-            </Link>
-          ))}
-          <a href="#immobile" className="btn">
-            Modifica immobile
-          </a>
-        </Card>
-      ) : (
+      {!started && (
         <Card title="Bastano pochi dati per iniziare">
           <p>
             Per una prima stima servono la zona e i metri calpestabili. Potrai
@@ -209,22 +193,146 @@ export function Overview() {
             </div>
           ))}
           <div className="row">
-            <Link to="pratiche">Apri una pratica</Link>
             <button onClick={() => reset(example)}>Apri esempio</button>
           </div>
         </Card>
       )}
       {started && (
         <Card title="Il tuo percorso">
-          {steps.map(([k, title], i) => (
-            <a key={k} className="stepLink" href={"#" + k}>
-              <b>{i + 1}</b>
-              {title}
-              <ChevronRight size={16} />
-            </a>
-          ))}
+          <div className="meter">
+            <i style={{ width: (100 * (12 - data.length)) / 12 + "%" }} />
+          </div>
+          {steps.map(([k, title], i) => {
+            const target = k === next[0];
+            const Tag = target ? "div" : "a";
+            return (
+              <Tag
+                key={k}
+                className="stepLink"
+                href={target ? undefined : "#" + k}
+              >
+                <b>{i + 1}</b>
+                <span>
+                  {title}
+                  {data
+                    .filter(([key]) => key === k)
+                    .map(([, label]) => (
+                      <small key={label}>{label}</small>
+                    ))}
+                </span>
+                {!target && <ChevronRight size={16} />}
+              </Tag>
+            );
+          })}
         </Card>
       )}
+    </>
+  );
+}
+const certLabels = {
+  planned: "Bilaterale prevista alla stipula",
+  two: "Bilaterale già ottenuta",
+  one: "Una sola associazione firmataria",
+  none: "Nessuna attestazione prevista",
+};
+function Attestation() {
+  const { p, patch, r } = useApp();
+  const mode = certificateMode(p),
+    row = r.current;
+  const no = mode === "none",
+    single = mode === "one";
+  return (
+    <>
+      <Input
+        k="cert"
+        label="Attestazione di congruità"
+        obj={{ cert: mode }}
+        options={Object.entries(certLabels)}
+        on={(value) =>
+          patch({
+            cert: ["two", "one"].includes(value) ? value : "none",
+            answers: { ...p.answers, attestation: value },
+          })
+        }
+      />
+      <div aria-live="polite" className="certEffect">
+        {mode === "planned" && (
+          <p>
+            Prevedi la firma di un’associazione dei proprietari e una degli
+            inquilini. Simuliamo la cedolare al 10% per il contratto conforme.
+            L’attestazione resta da ottenere.
+          </p>
+        )}
+        {mode === "two" && (
+          <p>
+            Hai indicato entrambe le firme. Verifica che il contratto e le prove
+            delle maggiorazioni corrispondano all’attestazione.
+          </p>
+        )}
+        {single && (
+          <Note alert>
+            Una firma può bastare per la cedolare al 10% e la riduzione IMU
+            nazionale del 25%. Sono benefici da confermare per questo accordo.
+            L’aliquota agevolata del Comune e le voci del canone che richiedono
+            due firme sono escluse.
+          </Note>
+        )}
+        {no && (
+          <Note alert>
+            Senza attestazione su un contratto non assistito usiamo il 21% come
+            riferimento e l’IMU ordinaria. Sono escluse le voci del canone che
+            richiedono due firme.
+          </Note>
+        )}
+        {(single || no) && row.peak && (
+          <>
+            {row.bilateral?.ceiling > row.max && (
+              <p>
+                Il massimo del {p.type} scende da {euro(row.bilateral.ceiling)}{" "}
+                a <b>{euro(row.max)}</b> al mese.{" "}
+                {row.rejected &&
+                  "L’importo proposto non rientra più nell’intervallo. Usiamo il nuovo massimo."}
+              </p>
+            )}
+            {row.loss ? (
+              <>
+                <h3>Imposte in più rispetto a due firme</h3>
+                <small>
+                  A parità di canone ({euro(row.q.rent)} al mese), residenza e
+                  dichiarazione IMU.
+                </small>
+                <Pair label="Cedolare annua">{euro(row.loss.ced)}</Pair>
+                <Pair label="IMU annua">{euro(row.loss.imu)}</Pair>
+                <Pair label="In più al mese / all’anno" bold>
+                  {euro(row.loss.month)} / {euro(row.loss.year)}
+                </Pair>
+                {single && (
+                  <>
+                    {!row.loss.imu && (
+                      <small>
+                        L’aliquota comunale non sarebbe applicabile neanche con
+                        due firme per i dati indicati.
+                      </small>
+                    )}
+                    <p>
+                      Se una firma non fosse riconosciuta per i benefici
+                      nazionali, aggiungi altri{" "}
+                      <b>{euro(row.risk.month)} al mese</b>, pari a{" "}
+                      {euro(row.risk.year)} all’anno ({euro(row.risk.ced)} di
+                      cedolare e {euro(row.risk.imu)} di IMU).
+                    </p>
+                  </>
+                )}
+              </>
+            ) : (
+              <p>
+                Completa rendite e quota per quantificare la differenza di
+                imposte.
+              </p>
+            )}
+          </>
+        )}
+      </div>
     </>
   );
 }
@@ -238,22 +346,26 @@ function Requirements() {
     />
   );
   return (
-    <Card title="A che punto sei?">
+    <Card title="Requisiti fiscali">
       {choice(
         "waiver",
         "Hai rinunciato agli aumenti nel contratto o tramite raccomandata preventiva?",
       )}
-      <small>
-        Serve per l’opzione della cedolare secca. Nessun aggiornamento ISTAT
-        durante l’opzione.
-      </small>
+      {p.answers.waiver === "no" ? (
+        <Note alert>
+          Per applicare la cedolare secca devi rinunciare agli aggiornamenti,
+          incluso l’ISTAT. Regolarizza la rinuncia prima dell’opzione. Gli
+          importi mostrati presuppongono che tu lo faccia.
+        </Note>
+      ) : (
+        <small>
+          La simulazione presuppone la cedolare secca e la rinuncia agli
+          aggiornamenti, incluso l’ISTAT.
+        </small>
+      )}
       {p.type !== free && (
         <>
-          <Certificate />
-          <p>
-            È il controllo delle associazioni sulla corrispondenza tra contratto
-            e accordo locale. Puoi stimare l’affitto anche prima di ottenerlo.
-          </p>
+          <Attestation />
           {choice(
             "substitute",
             "Hai presentato al Comune la dichiarazione sostitutiva IMU con attestazione e contratto?",
@@ -276,188 +388,246 @@ function Requirements() {
               />
             </Grid>
           )}
-          <p>
-            Conta la situazione dell’inquilino. La residenza del proprietario
-            non modifica la cedolare.
-          </p>
-          <Link to="documenti">Come ottenere attestazione e agevolazioni</Link>
+          <small>
+            Per l’aliquota comunale contano la situazione dell’inquilino e la
+            dichiarazione. La residenza del proprietario non modifica la
+            cedolare.
+          </small>
+          <Link to="documenti">Come ottenere l’attestazione</Link>
         </>
       )}
     </Card>
   );
 }
+function Costs() {
+  const { p, safe, answer } = useApp();
+  const amounts = ownerCosts(safe, p.type === free, +safe.year);
+  return (
+    <>
+      <details className="card costs">
+        <summary>Spese del proprietario · facoltative</summary>
+        <p>
+          Indica le spese dell’intero immobile. Il calcolo applica la tua quota
+          del {pct(p.share)}. Le voci lasciate vuote valgono zero.
+        </p>
+        {!p.answers.periodcondo &&
+          ["maintenance", "certificate", "energy", "service"].some(
+            (k) => +p[k] > 0,
+          ) && (
+            <Note>
+              La versione precedente chiedeva importi medi annuali. Verifica che
+              le spese una tantum riportino il costo iniziale per intero.
+            </Note>
+          )}
+        <h3>Spese ricorrenti</h3>
+        {["condo", "insurance"].map((key) => {
+          const period = expenseFrequency(p, key);
+          const month = period === "month";
+          return (
+            <article key={key}>
+              <Grid>
+                <Input
+                  k={key}
+                  label={expenses[key][0]}
+                  unit="€"
+                  help={expenses[key][1]}
+                />
+                <Input
+                  k="period"
+                  obj={{ period }}
+                  label={"Frequenza · " + expenses[key][0].toLowerCase()}
+                  options={[
+                    ["month", "Al mese"],
+                    ["year", "All’anno"],
+                  ]}
+                  on={(v) => answer("period" + key, v)}
+                />
+              </Grid>
+              <small>
+                {euro(
+                  month
+                    ? round(D(p[key] || 0).times(12))
+                    : round(D(p[key] || 0).div(12)),
+                )}{" "}
+                {month ? "all’anno" : "al mese"}
+              </small>
+            </article>
+          );
+        })}
+        <h3>Spese una tantum</h3>
+        <p>
+          Si sottraggono una volta nell’anno di decorrenza (
+          {safe.start.slice(0, 4)}), anche se confronti più anni.
+        </p>
+        <Grid>
+          {Object.keys(expenses)
+            .filter(
+              (k) =>
+                expenseFrequency(p, k) === "once" &&
+                (k !== "certificate" ||
+                  (p.type !== free && certificateMode(p) !== "none")),
+            )
+            .map((k) => (
+              <Input
+                key={k}
+                k={k}
+                unit="€"
+                label={expenses[k][0]}
+                help={expenses[k][1]}
+              />
+            ))}
+        </Grid>
+        <Pair label="Ricorrenti per la tua quota">
+          {euro(amounts.recurring)}
+        </Pair>
+        <Pair label={"Una tantum nel " + safe.year}>{euro(amounts.once)}</Pair>
+        <Pair label={"Totale spese nel " + safe.year} bold>
+          {euro(amounts.total)}
+        </Pair>
+      </details>
+      <details className="card">
+        <summary>Valore della casa · facoltativo</summary>
+        <Input
+          k="price"
+          unit="€"
+          label="Valore dell’intero immobile"
+          help="Serve solo a calcolare il rendimento percentuale. Non è una spesa e non riduce il guadagno."
+        />
+      </details>
+    </>
+  );
+}
 function TaxBreakdown() {
-  const { p, r, safe, advanced } = useApp();
+  const { p, r, safe } = useApp();
   const row = r.current,
     lib = p.type === free,
+    a = row.first,
     table = rates(safe, +safe.year);
-  const actual = row.currentTax,
-    future = row.first;
-  const hypothetical =
-    advanced &&
-    !lib &&
-    future &&
-    (p.opts.single || p.opts.noResidence || p.opts.extra || p.opts.noAnnex)
-      ? annual(safe, p.type, row.q.rent)
-      : null;
+  const ordinary =
+    +p.rent > 0 &&
+    !p.extras.some((e) => !+e.rent) &&
+    !r.errors.includes("E-QUOTE") &&
+    imu({ ...safe, cert: "none" }, safe.year, true);
   const actualRates =
-    actual &&
+    a &&
     Object.entries(
-      actual.property.months.reduce((out, m) => {
-        const part = m.parts[0];
-        const key = fmt(part.pct * part.reduction, 3) + "%";
-        out[key] = (out[key] || 0) + 1;
+      a.property.months.reduce((out, m) => {
+        const part = m.parts[0],
+          k = fmt(part.pct * part.reduction, 3) + "%";
+        out[k] = (out[k] || 0) + 1;
         return out;
       }, {}),
     )
       .map(([rate, n]) => rate + " per " + n + (n === 1 ? " mese" : " mesi"))
       .join(" · ");
-  const validRent =
-    +p.rent > 0 &&
-    !p.extras.some((e) => !+e.rent) &&
-    !r.errors.includes("E-QUOTE");
-  const ordinary = validRent && imu({ ...safe, cert: "none" }, safe.year, true);
   return (
-    <>
-      <Card title={"Imposte del " + p.type + " · " + safe.year}>
-        <p>
-          Solo cedolare secca.{" "}
-          {p.waiver
-            ? "Rinuncia agli aumenti indicata."
-            : "Importi nell’ipotesi di rinuncia agli aumenti e opzione alla registrazione."}
-        </p>
-        {table.warning && (
-          <Note alert>
-            Aliquote da verificare. Usiamo il prospetto del {table.from} o i
-            valori personalizzati.
-          </Note>
-        )}
-        <Pair label="IMU ordinaria">{pct(table.lib)}</Pair>
-        {ordinary && (
-          <Pair label="IMU senza agevolazioni">{euro(ordinary.tax)}</Pair>
-        )}
-        {!lib && (
-          <>
-            <Pair label="IMU comunale agevolata">{pct(table.con)}</Pair>
-            <Pair label="Riduzione nazionale">
-              {pct(100 * (1 - K.fattore))}
-            </Pair>
-            <Pair label="Aliquota effettiva con entrambe">
-              {pct(table.con * K.fattore)}
-            </Pair>
+    <Card title={"Imposte del " + p.type + " · " + safe.year}>
+      {table.warning && (
+        <Note alert>
+          Aliquote da verificare. Usiamo il prospetto del {table.from}.
+        </Note>
+      )}
+      <NeedMoney row={row} />
+      {row.beforeImu && <PreTax row={row} />}
+      {a && (
+        <>
+          {!lib && (
             <small>
-              Per l’abitazione nei mesi agevolati. La prima unità per categoria
-              delle pertinenze è valutata separatamente.
+              {certLabels[certificateMode(p)]} ·{" "}
+              {certificateMode(p) === "none"
+                ? "stima senza benefici"
+                : "benefici subordinati alla conformità del contratto"}
             </small>
-          </>
-        )}
-        <NeedMoney row={row} />
-        {row.beforeImu && <PreTax row={row} />}
-        {actual && (
-          <>
-            <h3>
-              {row.taxConfirmed
-                ? "Con i requisiti indicati"
-                : "Riferimento senza benefici non confermati"}
-            </h3>
-            {!row.taxConfirmed && (
-              <p>
-                La cedolare ordinaria al 21% è un riferimento allo stesso
-                canone. La tassazione del concordato dipende dall’attestazione,
-                non possiamo darla per acquisita.
-              </p>
-            )}
-            <Pair label={"Cedolare secca · " + actual.ced.pct + "%"}>
-              {euro(actual.ced.tax)}
-            </Pair>
-            <Pair label="IMU annuale">{euro(actual.property.tax)}</Pair>
-            <Pair label="Aliquota effettiva sull’abitazione">
-              {actualRates}
-            </Pair>
-            {hypothetical && (
-              <Note>
-                Con l’interpretazione alternativa attiva, sulla base dei dati
-                dichiarati, l’IMU sarebbe {euro(hypothetical.property.tax)}.
-                Verifica prima di applicare questa ipotesi.
-              </Note>
-            )}
-            <Pair label="Netto annuo di riferimento" bold>
-              {euro(actual.net)}
-            </Pair>
-            {!lib && (
-              <>
-                <h3>Se ottieni le agevolazioni</h3>
-                <Pair label="Cedolare secca · 10%">{euro(future.ced.tax)}</Pair>
-                <Pair label="IMU dopo le riduzioni">
-                  {euro(future.property.tax)}
-                </Pair>
-                <Pair label="Risparmio ancora conseguibile" bold>
-                  {euro(row.saving)}
-                </Pair>
-                {!row.taxConfirmed && (
-                  <State>
-                    Fai verificare contratto e documentazione da entrambe le
-                    associazioni.
-                  </State>
-                )}
-                {!p.resident && (
-                  <State>
-                    Verifica la residenza o dimora abituale dell’inquilino per i
-                    mesi richiesti.
-                  </State>
-                )}
-                {!p.substitute && (
-                  <State>
-                    Presenta al Comune la dichiarazione sostitutiva con gli
-                    allegati.
-                  </State>
-                )}
-              </>
-            )}
-            <Pair label="Netto mensile equivalente" bold>
-              {euro(round(future.net / 12))}
-            </Pair>
-            <Pair
-              label={"Netto nel " + safe.year + (lib ? "" : " con benefici")}
-            >
-              {euro(future.net)}
-            </Pair>
-          </>
-        )}
-        <Link to="confronto">Confronta il netto delle cinque durate</Link>
-      </Card>
-    </>
+          )}
+          <Pair label="Lordo annuo per la tua quota">{euro(a.gross)}</Pair>
+          <Pair label={"Cedolare secca · " + a.ced.pct + "%"}>
+            {euro(a.ced.tax)}
+          </Pair>
+          <Pair label="IMU annuale">{euro(a.property.tax)}</Pair>
+          <Pair label="Netto dopo cedolare e IMU">{euro(a.afterTaxes)}</Pair>
+          <Pair label="Altre spese">{euro(a.costs)}</Pair>
+          <Pair label="Guadagno netto finale annuo" bold>
+            {euro(a.net)}
+          </Pair>
+          <Pair label="Netto mensile equivalente" bold>
+            {euro(round(D(a.net).div(12)))}
+          </Pair>
+          {a.netYield !== null && (
+            <Pair label="Rendimento netto">{pct(a.netYield)}</Pair>
+          )}
+        </>
+      )}
+      <h3>Come si applica l’IMU</h3>
+      <Pair label="IMU ordinaria">{pct(table.lib)}</Pair>
+      {ordinary && (
+        <Pair label="IMU senza agevolazioni">{euro(ordinary.tax)}</Pair>
+      )}
+      {!lib && (
+        <>
+          <Pair label="IMU comunale agevolata">{pct(table.con)}</Pair>
+          <Pair label="Riduzione nazionale">{pct(100 * (1 - K.fattore))}</Pair>
+          <Pair label="Aliquota con entrambi i benefici">
+            {pct(table.con * K.fattore)}
+          </Pair>
+        </>
+      )}
+      {a && (
+        <Pair label="Aliquota effettiva sull’abitazione">{actualRates}</Pair>
+      )}
+      {!lib && row.additional?.year > 0 && (
+        <Note>
+          <b>Se ottieni tutti i requisiti</b>
+          <Pair label="Cedolare annuale">{euro(row.target.ced.tax)}</Pair>
+          <Pair label="IMU dopo le riduzioni">
+            {euro(row.target.property.tax)}
+          </Pair>
+          <Pair label="Risparmio ancora conseguibile" bold>
+            {euro(row.additional.year)} all’anno
+          </Pair>
+          <small>
+            {euro(row.additional.month)} al mese, a parità di canone.
+          </small>
+          {p.cert !== "two" && (
+            <State>
+              Ottieni l’attestazione bilaterale e documenta le variazioni.
+            </State>
+          )}
+          {!p.resident && (
+            <State>
+              Verifica la residenza o dimora abituale dell’inquilino.
+            </State>
+          )}
+          {!p.substitute && (
+            <State>
+              Presenta al Comune la dichiarazione sostitutiva con gli allegati.
+            </State>
+          )}
+        </Note>
+      )}
+      {!lib && a && !row.taxConfirmed && row.saving > 0 && (
+        <details>
+          <summary>Se i benefici simulati non vengono riconosciuti</summary>
+          <Pair label="Cedolare al 21%">{euro(row.currentTax.ced.tax)}</Pair>
+          <Pair label="IMU ordinaria">{euro(row.currentTax.property.tax)}</Pair>
+          <Pair label="Netto annuale di riferimento">
+            {euro(row.currentTax.net)}
+          </Pair>
+          <p>
+            Verifica requisiti, canone e documenti con entrambe le associazioni.
+          </p>
+        </details>
+      )}
+    </Card>
   );
 }
 export function TaxPage() {
-  const { p, advanced } = useApp();
   return (
     <Page
       title="Imposte e guadagno netto"
-      sub="Dati del proprietario. Per le spese indica gli importi annuali dell’intero immobile."
+      sub="Solo cedolare secca. Inserisci la rendita e verifica le condizioni del contratto."
     >
       <Tabs />
       <PropertyDetails />
-      <Card title="Spese e valore">
-        <Grid>
-          {Object.entries({
-            condo: "Condominio a tuo carico",
-            maintenance: "Manutenzione straordinaria",
-            insurance: "Assicurazione",
-            certificate: "Attestazione, solo per i concordati",
-            service: "Assistenza o registrazione",
-            energy: "Certificato energetico",
-            price: "Valore della casa per il rendimento",
-          }).map(([k, label]) => (
-            <Input key={k} k={k} label={label} unit="€" />
-          ))}
-        </Grid>
-        <p>
-          Il calcolo include solo le spese inserite. Per quelle una tantum usa
-          il costo medio annuo.
-        </p>
-      </Card>
-      <Requirements />
       <Input
         k="year"
         type="number"
@@ -466,8 +636,9 @@ export function TaxPage() {
         min={2025}
         max={2099}
       />
+      <Costs />
+      <Requirements />
       <TaxBreakdown />
-      {advanced && <MoreTaxes />}
     </Page>
   );
 }
@@ -480,15 +651,14 @@ function PreTax({ row }) {
         {euro(ced.tax)}
       </Pair>
       <small>
-        Stima sul canone, ipotizzando il contratto conforme. Con la rendita
+        Stima sul canone con l’ipotesi fiscale indicata. Con la rendita
         controlleremo anche la base minima catastale e calcoleremo IMU e netto.
       </small>
     </>
   );
 }
 function NetCard({ row, winning }) {
-  const { p } = useApp(),
-    a = row.first,
+  const a = row.first,
     t = row.q.type,
     lib = t === free;
   return (
@@ -514,6 +684,7 @@ function NetCard({ row, winning }) {
             {euro(a.ced.tax)}
           </Pair>
           <Pair label="IMU annuale">{euro(a.property.tax)}</Pair>
+          <Pair label="Netto dopo cedolare e IMU">{euro(a.afterTaxes)}</Pair>
           <Pair label="Altre spese">{euro(a.costs)}</Pair>
           <Pair label="Risparmio fiscale sul libero a pari canone">
             {euro(row.advantage)}
@@ -526,13 +697,8 @@ function NetCard({ row, winning }) {
           {a.netYield !== null && (
             <Pair label="Rendimento netto">{pct(a.netYield)}</Pair>
           )}
-          <small>
-            {lib
-              ? "Con opzione per la cedolare e rinuncia agli aumenti."
-              : "Con contratto conforme, attestazione, residenza e dichiarazioni IMU. Controlla i requisiti nelle imposte."}
-          </small>
-          {!lib && (
-            <Pair label="Netto con tassazione di riferimento">
+          {!lib && !row.taxConfirmed && row.saving > 0 && (
+            <Pair label="Netto se i benefici non spettano">
               {euro(row.currentTax.net)}
             </Pair>
           )}
@@ -561,7 +727,7 @@ function NetCard({ row, winning }) {
   );
 }
 export function Comparison() {
-  const { p, r, safe, advanced } = useApp();
+  const { p, r, safe } = useApp();
   const rows = r.rows.filter((x) => x.first);
   const choices = rows.slice().sort((x, y) => y.first.net - x.first.net);
   const best = choices[0];
@@ -624,8 +790,7 @@ export function Comparison() {
           </div>
           <p>
             Le barre indicano il netto di competenza, in rosso eventuali
-            perdite. Per i concordati il confronto presuppone che si ottengano
-            le agevolazioni.
+            perdite. {rows.some((x) => x.peak) && r.fiscalNote}
           </p>
           {rows.length > 1 && rows.some((x) => x.saving > 0) && (
             <p>
@@ -637,7 +802,6 @@ export function Comparison() {
               .
             </p>
           )}
-          <Link to="imposte">Verifica i requisiti e le spese</Link>
         </Card>
       )}
       {!r.focus.peak && <MissingRent />}
@@ -672,6 +836,7 @@ export function Comparison() {
               </summary>
               <Pair label="Canoni lordi">{euro(x.grossTotal)}</Pair>
               <Pair label="Imposte">{euro(x.taxTotal)}</Pair>
+              <Pair label="Altre spese">{euro(x.costTotal)}</Pair>
               <Pair label="Netto cumulato" bold>
                 {euro(x.netTotal)}
               </Pair>
@@ -700,7 +865,6 @@ export function Comparison() {
           gli anni iniziali, il secondo la proroga o il rinnovo.
         </p>
       </Card>
-      {advanced && <MoreCompare />}
     </Page>
   );
 }

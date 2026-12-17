@@ -74,11 +74,12 @@ test("A-06 · i controlli si abilitano in sequenza e si azzerano a cascata", asy
   await services.selectOption("0");
   // Perso il bagno, il motore preferisce il punto cucina al +5% per conservare i 9 elementi.
   await expect(page.locator(".quality")).toContainText("8,5");
-  await page.getByRole("button", { name: "Avanzata", exact: true }).click();
-  const details = page.locator(".technical");
-  await expect(details).not.toContainText("Doppi servizi");
-  await expect(details).not.toContainText("oltre il secondo");
-  await expect(details).not.toContainText("Servizio igienico completo");
+  await expect(page.getByRole("button", { name: "Avanzata" })).toHaveCount(0);
+  await expect(services).toHaveValue("0");
+  await services.selectOption("2");
+  await expect(page.locator(".quality")).toContainText("9,0");
+  await services.selectOption("1");
+  await expect(page.locator(".quality")).toContainText("8,0");
 });
 
 test("A-08 · collegamenti, comandi e accessibilità nelle 13 sezioni", async ({
@@ -284,16 +285,20 @@ test("A-04, A-11, A-14 · durata esplicita, 4+4 anteriore e limiti della stima",
 }) => {
   await page.goto("./");
   await page.getByRole("button", { name: "Apri esempio" }).click();
-  await page.getByRole("button", { name: "Avanzata" }).click();
+  await expect(page.getByRole("button", { name: "Avanzata" })).toHaveCount(0);
   await view(page, "variazioni", "Condizioni contrattuali");
   await page.getByLabel("Data di stipula").fill("2024-07-01");
   await page.getByLabel("Decorrenza").fill("2024-07-01");
   await view(page, "imposte", "Imposte e guadagno netto");
   await page.locator(".tabs").getByText("4+4", { exact: true }).click();
-  await expect(page.locator("main")).toContainText("2024–2027");
-  await expect(page.locator("main")).toContainText("quattro periodi");
+  await expect(page.locator("main")).not.toContainText(
+    "Detrazioni dell’inquilino",
+  );
   await expect(page.locator("main")).not.toContainText("E-FUORI-AMBITO");
   await expect(page.locator("main")).toContainText("Cedolare secca · 21%");
+  await view(page, "scadenze", "Scadenzario");
+  await page.getByText("Trasloco, diffida e variazioni").click();
+  await page.getByLabel("Risoluzione anticipata").fill("2026-03-31");
   await view(page, "confronto", "Confronto economico");
   await expect(page.locator("main")).toContainText("50% del reddito fondiario");
   await expect(page.locator("main")).toContainText("IRPEF e addizionali");
@@ -303,17 +308,23 @@ test("V-01 · regole e questione Q-05 provengono dai documenti aggiornati", asyn
   page,
 }) => {
   await page.goto("./#fonti");
-  await page.getByRole("button", { name: "Avanzata" }).click();
-  const questions = page
-    .locator("details")
-    .filter({ has: page.locator("summary", { hasText: /^Q-\d\d/ }) });
-  await expect(questions).toHaveCount(25);
-  const question = page.locator("summary").filter({ hasText: /^Q-05/ });
-  await question.click();
-  const body = question.locator("..").locator(".md");
-  await expect(body).toContainText("V-01 del 16/12/2026");
-  await expect(body).toContainText("Nessuna zona predefinita");
-  await expect(body).toContainText("Impostazione originaria F01, superata");
+  await expect(page.getByRole("button", { name: "Avanzata" })).toHaveCount(0);
+  const { readFileSync } = await import("node:fs");
+  const txt = readFileSync(
+    "DOCUMENTAZIONE/QUESTIONI_NORMATIVE_APERTE.md",
+    "utf8",
+  );
+  const questions = txt.split(/^## Q-/m).slice(1);
+  expect(questions).toHaveLength(25);
+  for (const s of [
+    "V-01 del 16/12/2026",
+    "Nessuna zona predefinita",
+    "Impostazione originaria F01, superata",
+  ])
+    expect(questions[4]).toContain(s);
+  await expect(
+    page.locator('article a[href*="QUESTIONI_NORMATIVE_APERTE"]'),
+  ).toHaveCount(1);
   await page.getByLabel(/Cerca fra/).fill("R-ZON-02");
   const rule = page.locator("article").filter({ hasText: "R-ZON-02" });
   await expect(rule).toContainText(
@@ -346,9 +357,10 @@ test("V-01 · riapertura di una pratica senza zona e importazione di un backup F
     await expect(page.getByLabel("Latitudine")).toHaveValue("44,8827029");
     await expect(page.locator(".leaflet-overlay-pane path")).toBeVisible();
     await view(page, "pratiche", "Le mie pratiche");
+    await page.getByRole("button", { name: "Esporta", exact: true }).click();
     const [download] = await Promise.all([
       page.waitForEvent("download"),
-      page.getByRole("button", { name: "Esporta JSON" }).click(),
+      page.getByRole("button", { name: "Backup JSON" }).click(),
     ]);
     const data = JSON.parse(
       Buffer.concat(

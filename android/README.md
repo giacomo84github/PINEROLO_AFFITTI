@@ -2,14 +2,14 @@
 
 L’APK usa la stessa interfaccia e lo stesso motore di calcolo della versione web. Il sistema richiesto è Android 8 o successivo con Android System WebView aggiornato. L’app usa un’origine HTTPS locale servita dai file dell’APK. Non richiede GitHub Pages o un account. Al primo avvio, anche senza rete, sono inclusi calcoli, carta dell’Accordo, rubrica e strumenti di esportazione.
 
-## Anteprima F06
+## Anteprima F06 · 1.2.0-f06 (codice 8)
 
-Usa `npm run apk:preview` per generare **Pinerolo-Affitti-F06.apk** e `node android/test-apk.mjs android/build/Pinerolo-Affitti-F06.apk` per verificarlo. Il nome visualizzato è **Affitti · F06**, l’identificativo è `io.github.giacomo84github.pineroloaffitti.anteprima`. L’anteprima ha un archivio separato e coesiste con la versione 1.0.0. Per spostare i dati usa il backup JSON. Vedi la [guida rapida](../GUIDA_RAPIDA_UTENTE.md).
+Usa `npm run apk:preview` per generare **Pinerolo-Affitti-F06.apk** e `node android/test-apk.mjs android/build/Pinerolo-Affitti-F06.apk` per verificarlo. Il nome visualizzato è **Affitti · F06**, l’identificativo è `io.github.giacomo84github.pineroloaffitti.anteprima`. La 1.2.0 aggiorna la precedente anteprima F06. L’anteprima ha un archivio separato e coesiste con la versione 1.0.0. Per spostare i dati usa il backup JSON. Vedi la [guida rapida](../GUIDA_RAPIDA_UTENTE.md).
 
 ## Uso e aggiornamenti
 
 - Apri il file APK sul dispositivo e scegli **Installa**. Se Android lo richiede e riconosci la provenienza del file, consenti temporaneamente l’installazione dall’app che lo ha aperto. Puoi revocare il permesso dopo l’installazione.
-- L’app si apre sulla panoramica in modalità semplice. Scegli **Nuova pratica** e seleziona la zona con uno dei tre pulsanti. Il GPS è facoltativo e sposta il punto solo su richiesta.
+- L’app si apre sulla panoramica. Scegli **Nuova pratica** e seleziona la zona con uno dei tre pulsanti. Il GPS è facoltativo e sposta il punto solo su richiesta.
 - **Salva** conserva le pratiche nell’app. Per trasferirle dal browser o da un altro telefono, crea un backup JSON per ciascuna e usa **Le mie pratiche → Importa JSON**. Conserva una copia al sicuro. Cancellare i dati dell’app o disinstallarla rimuove le pratiche.
 - Le esportazioni PDF, XLSX, JSON e iCalendar usano il selettore di destinazione Android. Scegli una cartella del dispositivo per mantenere il file in locale. Per leggere un PDF serve un visualizzatore compatibile.
 - In **Regole e fonti** scegli i documenti da conservare offline. Il pulsante di download crea una copia interna all’app. Premendo il nome del file puoi salvarne una copia esterna. Il pacchetto contiene solo l’indice delle 77 fonti e dei 9 documenti F01. L’app verifica ogni documento con SHA-256 prima di usarlo.

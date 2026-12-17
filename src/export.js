@@ -9,7 +9,6 @@ import {
   euro,
   pct,
   vacancyNote,
-  youthNote,
 } from "./report.js";
 import { calendar, days } from "./dates.js";
 import { D, types, K } from "./model.js";
@@ -87,32 +86,6 @@ function sheets(p, r) {
         "Aliquote dopo il 2026 da verificare. " +
           (p.cash ? "Cassa" : "Competenza"),
       ],
-      [
-        "Alternative Q",
-        Object.entries({
-          single: "Q-02",
-          home: "Q-06 base",
-          join: "Q-06 raccordo",
-          floor: "Q-06 minimo",
-          lift: "Q-07",
-          kitchen: "Q-08 cucina",
-          noEH: "Q-08 arredo",
-          either: "Q-09",
-          partial: "Q-10",
-          parking: "Q-12 parcheggio",
-          veranda: "Q-12 verande",
-          cap: "Q-12 limite",
-          noResidence: "Q-15",
-          extra: "Q-16 ulteriori",
-          noAnnex: "Q-16 prima",
-          limitExtension: "Q-17",
-          noMinus: "Q-18",
-          noStack: "Q-24",
-        })
-          .filter(([k]) => p.opts[k])
-          .map(([, v]) => v)
-          .join(", ") || "Predefinite",
-      ],
       ...(r.simulation
         ? [
             ["Ipotesi fiscali", r.fiscalNote],
@@ -135,7 +108,6 @@ function sheets(p, r) {
           ]
         : []),
       ["Sfitto", vacancyNote],
-      ["Detrazione giovani", youthNote],
       ["Controlli", [...r.errors, ...q.errors, ...q.warnings].join(", ")],
       [
         "Fonti",
@@ -164,10 +136,18 @@ function sheets(p, r) {
         ["Netto di riferimento", (x) => x.currentTax.net],
         ["Cedolare di riferimento", (x) => x.currentTax.ced.tax],
         ["IMU di riferimento", (x) => x.currentTax.property.tax],
-        ["Risparmio potenziale", (x) => x.saving],
+        ["Risparmio nella simulazione", (x) => x.saving],
+        ["Maggior cedolare rispetto a due firme", (x) => x.loss?.ced],
+        ["Maggiore IMU rispetto a due firme", (x) => x.loss?.imu],
+        ["Differenza mensile rispetto a due firme", (x) => x.loss?.month],
+        ["Differenza annua rispetto a due firme", (x) => x.loss?.year],
+        [
+          "Ulteriore risparmio con tutti i requisiti",
+          (x) => x.additional?.year,
+        ],
       ].map(([label, fn]) => [
         label,
-        ...r.rows.map((x) => (x.first ? cell(fn(x)) : "")),
+        ...r.rows.map((x) => (x.first ? cell(fn(x) ?? "") : "")),
       ]),
     ];
   const d = draft(p, r, cell);

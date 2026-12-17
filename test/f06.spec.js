@@ -81,10 +81,9 @@ async function inspect(page, id, selector, save) {
 }
 async function start(page) {
   await page.goto("./");
-  await expect(button(page, "Semplice")).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await expect(
+    page.getByRole("button", { name: /^(Semplice|Avanzata)$/ }),
+  ).toHaveCount(0);
   await expect(page.locator(".kpi")).toHaveCount(0);
   await button(page, "Nuova pratica").click();
   await expect(page.locator(".zone[aria-pressed=true]")).toHaveCount(0);
@@ -160,8 +159,9 @@ for (const [term, width, profile] of profiles)
       if (term === "4+2") {
         await choose(/La cucina comprende/, "yes");
         await choose(/Hai acquistato arredi/, "yes");
-        await fill(/Quando hai acquistato/, "2025-01-02");
-        await fill(/Quanto sono costati/, "5200");
+        await expect(
+          field(page, /Quando hai acquistato|Quanto sono costati/),
+        ).toHaveCount(0);
       }
       if (term === "5+2") await fill(/ultimato l’edificio/, "2024-02-12");
       await choose(/Hai ristrutturato/, term === "6+2" ? "yes" : "no");
@@ -181,7 +181,6 @@ for (const [term, width, profile] of profiles)
         [/doppi vetri/, "yes"],
         [/Come si raggiunge/, "6a"],
         [/Lo stabile/, "no"],
-        [/due ingressi/, "no"],
         [/videocitofono/, "yes"],
         [/porta è blindata/, "yes"],
         [/antenna satellitare/, "yes"],
@@ -193,7 +192,7 @@ for (const [term, width, profile] of profiles)
         [/eliminate barriere/, "no"],
       ])
         await choose(key, val);
-      await page.getByLabel(/Ho esaminato/).check();
+      await expect(page.getByLabel(/Ho esaminato/)).toHaveCount(0);
       await expect(page.locator(".quality")).toContainText(
         "Dotazioni superiori raggiunte",
       );
@@ -206,12 +205,12 @@ for (const [term, width, profile] of profiles)
       await choose(/Richiedi altre garanzie/, "no");
       await choose(/Concedi il recesso/, "yes");
       await expect(page.locator("main")).toContainText("0,00%");
-      await take("04-condizioni", page.locator(".card").nth(1));
+      await take("04-condizioni", page.locator(".clauseEffect"));
       await go(page, "canoni");
       await expect(page.locator(".contractCards .card")).toHaveCount(4);
       await expect(page.locator("main")).not.toContainText("E-CERT");
       await expect(page.locator("main")).toContainText(
-        "Attestazione da completare",
+        "Si ipotizza di ottenere entrambe le firme",
       );
       if (term === "4+4")
         await expect(page.locator("main")).toContainText("Stima neutra");
@@ -243,8 +242,7 @@ for (const [term, width, profile] of profiles)
         if (term === "5+2")
           expect(text).toContain("Classe energetica · esclusa");
         await row.locator("summary").click();
-        await button(page, "Verifica un canone proposto").click();
-        await fill("Canone proposto", "800");
+        await fill("Importo mensile scelto", "800");
         await expect(primary).toContainText("Eccedenza di");
         await take("05-eccedenza", primary);
         await primary.getByRole("button", { name: /Sostituisci con/ }).click();
@@ -258,10 +256,7 @@ for (const [term, width, profile] of profiles)
           "05-interventi",
           page.locator(".optimizer > article").first(),
         );
-        await field(page, /Non ipotizzare nuovi arredi/).check();
-        await field(page, /Mantieni deposito/).check();
-        await field(page, /Mantieni le condizioni/).check();
-        await expect(page.locator(".optimizer > article")).toHaveCount(0);
+        await expect(page.locator(".optimizer input")).toHaveCount(0);
       }
       await go(page, "imposte");
       await fill(/Rendita catastale dell’abitazione/, "1200");
@@ -397,8 +392,7 @@ test("F06-C · Via Enrico Cravero senza civico né informazioni aggiunte", async
     await expect(cards.nth(i).locator(".emphasis").first()).toContainText(
       ["274,68", "281,55", "288,41", "295,28"][i],
     );
-    await button(page, "Verifica un canone proposto").click();
-    await field(page, "Canone proposto").fill("800");
+    await field(page, "Importo mensile scelto").fill("800");
     const proposal = page
       .locator(".card")
       .filter({ hasText: "Scegli il canone " + t });
@@ -415,16 +409,15 @@ test("F06-C · Via Enrico Cravero senza civico né informazioni aggiunte", async
   const options = page
     .locator(".card")
     .filter({ hasText: "Combinazioni possibili" });
-  await expect(options).toContainText("Se solo cucina attrezzata");
-  await expect(options).toContainText("Se completamente arredata");
+  await expect(options).toContainText("Solo cucina attrezzata");
+  await expect(options).toContainText("Arredo completo");
   await inspect(page, "Cravero-4-alternative", options, mobile);
-  await button(page, "Scegli un importo nell’intervallo").click();
   await field(page, "Importo mensile scelto").fill("201,65");
   await expect(
     page.locator(".card").filter({ hasText: "Scegli il canone 6+2" }),
   ).toContainText("201,65");
   await button(page, "Usa il massimo calcolato").click();
-  await expect(field(page, "Importo mensile scelto")).toHaveCount(0);
+  await expect(field(page, "Importo mensile scelto")).toHaveValue("");
   await go(page, "imposte");
   await expect(page.locator("main")).toContainText("Completa le rendite");
 });
@@ -491,7 +484,7 @@ test("F06-Z · indirizzo, civico e 4+4 senza zona, risposta online controllata e
   await expect(page.locator(".graph")).toContainText("7.423,68");
   await expect(page.locator(".contractCards .card")).toHaveCount(1);
 });
-test("F06-M · modalità avanzata, motivazione, consultazione ed esportazione delle combinazioni", async ({
+test("F06-M · solo guida, massimo automatico, riduzione obbligatoria e nessuna personalizzazione", async ({
   page,
 }, info) => {
   await start(page);
@@ -512,31 +505,12 @@ test("F06-M · modalità avanzata, motivazione, consultazione ed esportazione de
     page.locator(".card").filter({ hasText: "Ricorre una di queste" }),
   ).toContainText("0,00%");
   await expect(field(page, /Motiva la scelta/)).toHaveCount(0);
-  await button(page, "Avanzata").click();
-  await field(page, /Motiva la scelta/).fill("Ipotesi di negoziazione");
-  await field(page, /Nuova costruzione · da/).fill("8,5");
-  await expect(page.locator(".emphasis")).toContainText("3,50%");
+  await expect(button(page, "Avanzata")).toHaveCount(0);
   await go(page, "canoni");
-  await button(page, "Consulta tutte le combinazioni").click();
-  await expect(page.getByText("12288 risultati · pagina 1")).toBeVisible();
-  const download = page.waitForEvent("download");
-  await button(page, "Esporta matrice completa").click();
-  const file = await download;
-  const text = (await import("node:fs")).readFileSync(
-    await file.path(),
-    "utf8",
-  );
-  expect(text.trim().split("\n")).toHaveLength(12290);
-  await inspect(
-    page,
-    "Avanzata-matrice",
-    page.locator(".card").filter({ hasText: "Matrice delle combinazioni" }),
-    info.project.name.startsWith("Android"),
-  );
-  await button(page, "Semplice").click();
   await expect(page.locator("main")).not.toContainText(
     "Matrice delle combinazioni",
   );
+  await expect(field(page, /Valore scelto/)).toHaveCount(0);
   await page.locator(".contractCards summary").first().click();
   await expect(page.locator(".contractCards .card").first()).toContainText(
     "15,00%",
@@ -550,7 +524,7 @@ test("F06-L · vecchio file con arredo incompatibile, alternative ed esclusione 
 }, info) => {
   const { blank } = await import("../src/model.js");
   await page.goto("./");
-  await page.getByRole("link", { name: "Apri una pratica" }).click();
+  await page.locator("header .switch").click();
   await page.locator("input[type=file]").setInputFiles({
     name: "archivio.json",
     mimeType: "application/json",
@@ -568,7 +542,7 @@ test("F06-L · vecchio file con arredo incompatibile, alternative ed esclusione 
     ),
   });
   await expect(page.locator("main")).toContainText("Pratica importata");
-  await page.getByRole("link", { name: /Scegli o verifica l’importo/ }).click();
+  await page.locator("main a[href='#canoni']").first().click();
   const plans = page
     .locator(".card")
     .filter({ hasText: "Combinazioni possibili" });
@@ -579,7 +553,8 @@ test("F06-L · vecchio file con arredo incompatibile, alternative ed esclusione 
     plans,
     info.project.name.startsWith("Android"),
   );
-  await page.getByRole("link", { name: "Correggi l’arredamento" }).click();
+  await page.locator(".footNav a").first().click();
+  await page.locator(".footNav a").first().click();
   const select = field(page, /Come viene affittato/);
   await select.selectOption("full");
   await expect(select.locator("option[value=conflict]")).toHaveCount(0);
@@ -622,7 +597,7 @@ test("F06-S · soglia dei 41 m², veranda con punti e riduzione del minimo", asy
   await field(page, /C’è un sottotetto/).selectOption("yes");
   await field(page, /Come si riscalda/).selectOption("4b");
   await expect(page.locator(".quality")).toContainText("Base");
-  await field(page, /terrazzo verandato/).selectOption("yes");
+  await field(page, /La veranda indicata/).selectOption("yes");
   await expect(page.locator(".quality")).toContainText("Media");
   await page.locator(".footNav").getByText("Indietro").click();
   const veranda = page.locator("article").filter({ hasText: "Verande" });
@@ -647,7 +622,7 @@ test("F06-S · soglia dei 41 m², veranda con punti e riduzione del minimo", asy
   await expect(card).toContainText("0,00%");
   await inspect(page, "Minimo-nessuna-riduzione", card, mobile);
 });
-test("F06-O · ottimizzatore sotto soglia, con e senza rendita e con clausole bloccate", async ({
+test("F06-O · suggerimenti automatici e incremento netto senza alterare la pratica", async ({
   page,
 }, info) => {
   const mobile = info.project.name.startsWith("Android");
@@ -669,12 +644,15 @@ test("F06-O · ottimizzatore sotto soglia, con e senza rendita e con clausole bl
   await go(page, "canoni");
   const show = button(page, "Come posso aumentare il canone?");
   await show.click();
-  await field(page, /Mantieni deposito/).check();
-  await field(page, /Non ipotizzare nuovi arredi/).check();
-  const delta = page.locator(".optimizer > article");
+  await expect(page.locator(".optimizer input")).toHaveCount(0);
+  const delta = page
+    .locator(".optimizer > article")
+    .filter({ hasText: "Concedi il recesso libero" });
   await expect(delta).toHaveCount(1);
-  await expect(delta).toContainText("Completa i dati per l’incremento netto");
-  await delta.getByRole("link").click();
+  await expect(page.locator(".optimizer")).toContainText(
+    "Completa i dati fiscali",
+  );
+  await go(page, "imposte");
   await field(page, /Rendita catastale dell’abitazione/).fill("670,50");
   await page.locator(".footNav").getByText("Indietro").click();
   await show.click();
@@ -686,7 +664,214 @@ test("F06-O · ottimizzatore sotto soglia, con e senza rendita e con clausole bl
   await expect(delta).toContainText("8,04");
   await expect(delta).not.toContainText("Assenza di garanzie");
   await inspect(page, "Ottimizzatore-netto", delta, mobile);
-  await field(page, /Mantieni le condizioni/).check();
-  await expect(delta).toHaveCount(0);
+  await page.locator(".footNav a").first().click();
+  await expect(field(page, /mensilità di deposito/)).toHaveValue("2");
+  await expect(field(page, /Concedi il recesso/)).toHaveValue("no");
   expect(errors).toEqual([]);
+});
+
+async function blankHome(page, info, width) {
+  const mobile = info.project.name.startsWith("Android");
+  if (mobile) await page.setViewportSize({ width, height: 820 });
+  await start(page);
+  await page.locator(".z0").click();
+  await go(page, "superfici");
+  await field(page, /Abitazione, esclusi/).fill("52");
+  await field(page, /Terrazze/).fill("10");
+  return mobile;
+}
+test("F06-P · pertinenze, acquisto documentabile e clausole senza ripetizioni", async ({
+  page,
+}, info) => {
+  const mobile = await blankHome(page, info, 320);
+  const main = page.locator("main");
+  await expect(main).toContainText("2% fino a 67");
+  await expect(main).toContainText("4% oltre 67");
+  await expect(field(page, /Superficie indicata nel contratto/)).toHaveCount(0);
+  await field(page, /Box o autorimessa/).fill("15");
+  await field(page, /Cantine/).fill("5");
+  await field(page, /Soffitte/).fill("7");
+  await main.getByText(/^Mansarda, giardino/).click();
+  await field(page, /Giardino o cortile esclusivo/).fill("24");
+  await go(page, "dotazioni");
+  await expect(main.locator(".footNav a")).toHaveCount(2);
+  await main.locator(".tracker summary").click();
+  await expect(main.locator(".tracker a")).toHaveCount(0);
+  await expect(main.locator(".tracker")).toContainText(
+    "Dotazioni da verificare",
+  );
+  await main.locator(".tracker summary").click();
+  await expect(
+    field(
+      page,
+      /Quale parcheggio|C’è una cantina|C’è un sottotetto|Quale spazio esterno|Ho esaminato/,
+    ),
+  ).toHaveCount(0);
+  const score = main.locator(".quality");
+  await expect(score).toContainText("1,0");
+  await field(page, /Il box indicato/).selectOption("1a");
+  await field(page, /La cantina indicata/).selectOption("yes");
+  await field(page, /La soffitta indicata/).selectOption("yes");
+  await expect(score).toContainText("4,0");
+  await inspect(
+    page,
+    "Pertinenze-recuperate",
+    main.locator(".card").filter({ hasText: "Parcheggi e pertinenze" }),
+    mobile,
+  );
+  await main.locator(".footNav a").first().click();
+  await field(page, /Cantine/).fill("0");
+  await go(page, "dotazioni");
+  await expect(field(page, /La cantina indicata/)).toHaveCount(0);
+  await expect(score).toContainText("3,0");
+  await field(page, /Come viene affittato/).selectOption("full");
+  await field(page, /La cucina comprende/).selectOption("no");
+  const proof = field(
+    page,
+    /Hai acquistato arredi per almeno 5.000 € negli ultimi 5 anni, con spesa documentabile/,
+  );
+  await expect(proof.locator("option")).toHaveText([
+    "Da verificare",
+    "Sì",
+    "No",
+  ]);
+  await proof.selectOption("yes");
+  await expect(main).toContainText("Possibile aumento fino al 5%");
+  await expect(main).toContainText("a parte il 10%");
+  await expect(
+    field(page, /Quando hai acquistato|Quanto sono costati/),
+  ).toHaveCount(0);
+  await inspect(
+    page,
+    "Acquisto-arredi",
+    field(page, /Come viene affittato/).locator("../.."),
+    mobile,
+  );
+  await go(page, "variazioni");
+  const total = page.locator(".clauseEffect");
+  await field(page, /mensilità di deposito/).fill("0");
+  await field(page, /È prevista una fideiussione/).selectOption("no");
+  await expect(total).toContainText("0,00%");
+  await field(page, /Richiedi altre garanzie/).selectOption("no");
+  await expect(total).toContainText("2,50%");
+  await field(page, /Concedi il recesso/).selectOption("yes");
+  await expect(total).toContainText("5,00%");
+  await expect(total.locator(".pair")).toHaveCount(5);
+  await expect(total.locator(".pair").nth(1)).toContainText(
+    /\+\d+,\d\d € \/ \+\d+,\d\d €/,
+  );
+  await inspect(page, "Clausole-totale", total, mobile);
+  await go(page, "canoni");
+  await expect(main.locator("input,select")).toHaveCount(2);
+  await button(page, "Come posso aumentare il canone?").click();
+  await expect(main.locator(".optimizer input,.optimizer select")).toHaveCount(
+    0,
+  );
+});
+test("F06-Q · firme e spese dal canone scelto al netto su cinque anni", async ({
+  page,
+}, info) => {
+  const mobile = await blankHome(page, info, 360);
+  await go(page, "dotazioni");
+  await field(page, /Quale classe indica/).selectOption("C");
+  await field(page, /Come viene affittato/).selectOption("none");
+  await go(page, "variazioni");
+  await field(page, "Data di stipula").fill("2026-01-01");
+  await field(page, "Decorrenza").fill("2026-01-01");
+  await go(page, "canoni");
+  await field(page, /Importo mensile scelto/).fill("250");
+  await go(page, "imposte");
+  await field(page, /Rendita catastale dell’abitazione/).fill("1200");
+  await field(page, /rinunciato agli aumenti/).selectOption("yes");
+  await field(page, /presentato al Comune/).selectOption("yes");
+  await field(page, /residenza o dimora/).selectOption("yes");
+  const cert = field(page, /Attestazione di congruità/);
+  const effect = page.locator(".certEffect");
+  const taxes = page.locator(".card").filter({ hasText: "Imposte del 3+2" });
+  await expect(cert).toHaveValue("planned");
+  await expect(taxes).toContainText("1.974,24");
+  await cert.selectOption("one");
+  for (const n of ["68,04", "816,48", "844,08"])
+    await expect(effect).toContainText(n);
+  await inspect(page, "Firme-singola", cert.locator("../.."), mobile);
+  await cert.selectOption("none");
+  for (const n of ["21%", "138,38", "1.660,56"])
+    await expect(effect).toContainText(n);
+  await inspect(page, "Firme-nessuna", cert.locator("../.."), mobile);
+  await cert.selectOption("two");
+  await expect(taxes).toContainText("725,76");
+  await cert.selectOption("planned");
+  const costs = page.locator(".costs");
+  await expect(costs.locator("input").first()).toBeHidden();
+  await costs.locator("summary").click();
+  await expect(costs).toContainText("0,00");
+  await field(page, /Condominio a tuo carico/).fill("25,50");
+  await field(page, /Assicurazione/).fill("240");
+  await expect(costs).toContainText("306,00");
+  await expect(costs).toContainText("20,00");
+  await inspect(page, "Spese-ricorrenti", costs, mobile);
+  for (const [label, value] of [
+    [/Manutenzione straordinaria/, "500"],
+    [/^Attestazione/, "110"],
+    [/Attestato energetico/, "180"],
+    [/Assistenza/, "70"],
+    [/Registrazione/, "20"],
+  ])
+    await field(costs, label).fill(value, { timeout: 3500 });
+  await field(costs, /Registrazione/).blur();
+  await expect(costs).toContainText("880,00");
+  await expect(costs).toContainText("1.426,00");
+  await inspect(
+    page,
+    "Spese-iniziali",
+    costs.getByText("Spese una tantum"),
+    mobile,
+  );
+  await costs.locator("summary").click();
+  await expect(taxes).toContainText("548,24");
+  await inspect(page, "Spese-netto", taxes, mobile);
+  await go(page, "confronto");
+  const years = page
+    .locator(".card")
+    .filter({ hasText: "Confronto su più anni" });
+  await years.locator("summary").first().click();
+  await expect(years).toContainText("6.261,20");
+  await inspect(page, "Spese-5-anni", years, mobile);
+  await button(page, "Salva").click();
+  await expect(page.locator(".toast")).toContainText("salvata");
+  await page.reload();
+  await page.locator("header .switch").click();
+  await page.getByRole("button", { name: /Nuova pratica ·/ }).click();
+  await page.locator("main a[href='#imposte']").click();
+  await expect(cert).toHaveValue("planned");
+  await expect(taxes).toContainText("548,24");
+});
+
+test.describe("Carta degli uffici", () => {
+  test.use({ serviceWorkers: "block" });
+  test("F06-U · cambio di Comune durante il caricamento della carta", async ({
+    page,
+  }) => {
+    const errors = [];
+    page.on("pageerror", (err) => errors.push(err.stack));
+    let finish;
+    const gate = new Promise((resolve) => {
+      finish = resolve;
+    });
+    await page.route("**/accordo.webp", async (route) => {
+      await gate;
+      await route.continue();
+    });
+    const image = page.waitForRequest("**/accordo.webp", { timeout: 8000 });
+    await page.goto("./#uffici", { waitUntil: "domcontentloaded" });
+    await image;
+    const town = page.getByRole("combobox", { name: "Comune", exact: true });
+    await town.selectOption("");
+    await expect(page.locator("main")).toContainText("33 risultati");
+    await town.selectOption("Pinerolo");
+    await expect(town).toHaveValue("Pinerolo");
+    finish();
+    await expect(page.locator(".schematic .leaflet-image-layer")).toBeVisible();
+    expect(errors).toEqual([]);
+  });
 });

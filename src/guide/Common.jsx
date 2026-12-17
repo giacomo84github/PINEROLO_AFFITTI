@@ -7,7 +7,8 @@ import {
   ListChecks,
 } from "lucide-react";
 import { Input, Link, euro, fmt, useApp } from "../ui.jsx";
-import { free } from "./decisions.js";
+import { free, certificateMode } from "./decisions.js";
+import { pendingEquipment } from "./equipment.js";
 export const steps = [
   ["immobile", "Indirizzo e zona"],
   ["superfici", "Superfici"],
@@ -30,6 +31,7 @@ export function Ask({
   k,
   label,
   options = yn,
+  value,
   empty = "Da definire",
   on,
   help,
@@ -39,7 +41,7 @@ export function Ask({
     <Input
       label={label}
       k={k}
-      obj={p.answers}
+      obj={value === undefined ? p.answers : { [k]: value }}
       on={(v) => (on ? on(v) : answer(k, v))}
       help={help}
       options={[["", empty], ...options]}
@@ -56,14 +58,6 @@ export function Pair({ label, children, bold = false }) {
 }
 export function Note({ children, alert = false }) {
   return <div className={alert ? "note caution" : "note"}>{children}</div>;
-}
-export function Technical({ children, title = "Dettagli tecnici" }) {
-  return (
-    <details className="technical">
-      <summary>{title}</summary>
-      {children}
-    </details>
-  );
 }
 export function missing(p, r) {
   const out = [];
@@ -84,7 +78,12 @@ export function missing(p, r) {
     "Definisci l’arredamento",
   );
   need(!p.answers.services, "dotazioni", "Indica quanti bagni ci sono");
-  need(!p.answers.reviewed, "dotazioni", "Verifica le altre dotazioni");
+  const pending = pendingEquipment(p);
+  need(
+    pending.length,
+    "dotazioni",
+    "Dotazioni da verificare · " + pending.length,
+  );
   need(
     p.deposit === "" || !p.answers.bond || !p.answers.other,
     "variazioni",
@@ -105,27 +104,16 @@ export function missing(p, r) {
   return out;
 }
 export function Progress({ section }) {
-  const { advanced, setAdvanced, p, r } = useApp();
+  const { p, r } = useApp();
   const i = steps.findIndex(([k]) => k === section);
   const miss = missing(p, r);
   return (
     <>
       <div className="pathTop">
-        <a href="#panoramica" className="homeLink">
+        <span className="homeLink">
           <ListChecks size={18} />
           {i >= 0 ? "Passo " + (i + 1) + " di 10" : "Guida all’affitto"}
-        </a>
-        <div className="modes" role="group" aria-label="Modalità">
-          {["Semplice", "Avanzata"].map((label, n) => (
-            <button
-              key={label}
-              aria-pressed={advanced === !!n}
-              onClick={() => setAdvanced(!!n)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        </span>
       </div>
       {i >= 0 && (
         <details className="tracker">
@@ -139,24 +127,20 @@ export function Progress({ section }) {
               ? miss.length + " da verificare"
               : "Dati di base completi"}
           </summary>
-          {steps.map(([k, title], n) => (
-            <a key={k} className="stepLink" href={"#" + k}>
-              {n + 1}. {title}
-              {miss
-                .filter(([s]) => s === k)
-                .map(([, label]) => (
-                  <small key={label}>{label}</small>
-                ))}
-            </a>
-          ))}
+          {steps.map(([k, title], n) => {
+            const todo = miss.filter(([s]) => s === k);
+            return (
+              todo.length > 0 && (
+                <div key={k} className="stepLink">
+                  {n + 1}. {title}
+                  {todo.map(([, label]) => (
+                    <small key={label}>{label}</small>
+                  ))}
+                </div>
+              )
+            );
+          })}
         </details>
-      )}
-      {advanced && (
-        <Note>
-          Modalità avanzata. Le personalizzazioni restano salvate nella pratica
-          e si applicano solo qui. In modalità semplice ricalcoliamo con le
-          regole prudenti.
-        </Note>
       )}
     </>
   );
@@ -178,36 +162,53 @@ export function FooterNav({ section }) {
     </div>
   );
 }
+// Il percorso ha già i comandi Indietro e Avanti per i passi adiacenti.
+function Hint({ to, children }) {
+  const { section } = useApp();
+  const index = (k) => steps.findIndex(([id]) => id === k);
+  if (Math.abs(index(to) - index(section)) <= 1) return <p>{children}</p>;
+  return <Link to={to}>{children}</Link>;
+}
 export function MissingRent() {
   const { p, r } = useApp();
+  const needs = [
+    [!p.zone, "immobile", "Scegli la zona sulla carta"],
+    [
+      p.company || p.category === "A/10" || p.excluded,
+      "immobile",
+      "Verifica uso e proprietà. Questa locazione è fuori ambito",
+    ],
+    [!r.a.home, "superfici", "Inserisci i metri quadrati dell’alloggio"],
+    [
+      p.sign && p.sign < "2025-01-01",
+      "variazioni",
+      "Accordo applicabile dal 2025. Controlla la data",
+    ],
+    [+p.deposit > 3, "variazioni", "Riduci il deposito a tre mensilità o meno"],
+    [
+      p.end && p.start && p.end < p.start,
+      "scadenze",
+      "La cessazione precede l’inizio. Correggi le date",
+    ],
+    [
+      r.s.errors.length > 0,
+      "dotazioni",
+      "Correggi le caratteristiche incompatibili",
+    ],
+  ];
   return (
     <Note alert>
       <b>Per stimare i concordati</b>
-      {!p.zone && <Link to="immobile">Scegli la zona sulla carta</Link>}
-      {!r.a.home && (
-        <Link to="superfici">Inserisci i metri quadrati dell’alloggio</Link>
-      )}
-      {(p.company || p.category === "A/10" || p.excluded) && (
-        <Link to="immobile">
-          Verifica uso e proprietà. Questa locazione è fuori ambito
-        </Link>
-      )}
-      {p.sign && p.sign < "2025-01-01" && (
-        <Link to="variazioni">
-          Accordo applicabile dal 2025. Controlla la data
-        </Link>
-      )}
-      {p.end && p.start && p.end < p.start && (
-        <Link to="scadenze">
-          La cessazione precede l’inizio. Correggi le date
-        </Link>
-      )}
-      {+p.deposit > 3 && (
-        <Link to="variazioni">Riduci il deposito a tre mensilità o meno</Link>
-      )}
-      {r.s.errors.length > 0 && (
-        <Link to="dotazioni">Correggi le caratteristiche incompatibili</Link>
-      )}
+      {steps.map(([key]) => {
+        const messages = needs.filter(([active, k]) => active && k === key);
+        return (
+          messages.length > 0 && (
+            <Hint key={key} to={key}>
+              {messages.map(([, , msg]) => msg).join(". ")}
+            </Hint>
+          )
+        );
+      })}
     </Note>
   );
 }
@@ -216,36 +217,29 @@ export function NeedMoney({ row }) {
   if (row.first) return null;
   if (row.q.type !== free && !row.peak) return <MissingRent />;
   if (row.q.type === free && !+p.free)
-    return <Link to="canoni">Inserisci il canone libero</Link>;
+    return <Hint to="canoni">Inserisci il canone libero</Hint>;
   if (r.errors.includes("E-RENDITA"))
     return (
-      <Link to="imposte">Completa le rendite per calcolare IMU e netto</Link>
+      <Hint to="imposte">Completa le rendite per calcolare IMU e netto</Hint>
     );
   if (r.errors.includes("E-QUOTE"))
     return (
-      <Link to="imposte">
+      <Hint to="imposte">
         Controlla le quote di proprietà, il totale deve essere 100%
-      </Link>
+      </Hint>
     );
   if (row.q.errors.length) return <MissingRent />;
   if (p.resFrom && p.resTo && p.resFrom > p.resTo)
     return (
-      <Link to="imposte">
+      <Hint to="imposte">
         La residenza termina prima di iniziare. Correggi le date per ottenere
         IMU e netto.
-      </Link>
-    );
-  if (+p.legal > +p.arrears)
-    return (
-      <Link to="confronto">
-        I mesi con intimazione superano la morosità. Correggi i mesi in modalità
-        avanzata per calcolare il netto.
-      </Link>
+      </Hint>
     );
   return (
-    <Link to="imposte">
+    <Hint to="imposte">
       Controlla date di residenza, anno e dati della simulazione
-    </Link>
+    </Hint>
   );
 }
 export function State({ ok, children }) {
@@ -265,13 +259,17 @@ export function Disclaimer() {
       {!p.ape &&
         !(p.study && p.future) &&
         " Classe energetica da verificare. Stima neutra, con possibili variazioni da −5% a +6%."}
-      {!p.answers.reviewed &&
+      {pendingEquipment(p).length > 0 &&
         " Le dotazioni non confermate non aggiungono punti."}
       {!p.sign &&
-        " Per l’età di edificio, lavori e arredi usiamo oggi come ipotesi di stipula."}
-      {p.cert !== "two"
-        ? " Attestazione da completare."
-        : " Verifica la corrispondenza con l’attestazione."}{" "}
+        " Per l’età di edificio e lavori usiamo oggi come ipotesi di stipula."}
+      {certificateMode(p) === "planned"
+        ? " Si ipotizza di ottenere entrambe le firme."
+        : certificateMode(p) === "one"
+          ? " Con una firma sono escluse le voci che richiedono due firme."
+          : certificateMode(p) === "none"
+            ? " Senza attestazione sono escluse le voci che richiedono due firme."
+            : " Verifica la corrispondenza con l’attestazione."}{" "}
       Fai confermare zona, interpretazioni e importo alle associazioni prima
       della firma.
     </Note>

@@ -6,10 +6,8 @@ import {
   Input,
   Check,
   Grid,
-  Rules,
   Stats,
   Source,
-  Link,
   fmt,
   pct,
   useApp,
@@ -17,11 +15,19 @@ import {
 import { K, labels, elements, energy, score, certItems } from "../model.js";
 import { Zone } from "../Property.jsx";
 import { lookup, searchOnline } from "./address.js";
+import {
+  questionsFor,
+  featureValue,
+  canonical,
+  updateArea,
+  furnitureAnswer,
+  pendingEquipment,
+} from "./equipment.js";
 import { impact } from "./decisions.js";
-import { Ask, Pair, Note, State, Technical, signed, sqm } from "./Common.jsx";
+import { Ask, Pair, Note, State, signed, sqm } from "./Common.jsx";
 
 export function Address() {
-  const { p, patch, advanced } = useApp();
+  const { p, patch } = useApp();
   const [results, set] = useState([]),
     [message, say] = useState("");
   const query = useRef();
@@ -167,7 +173,6 @@ export function Address() {
             label="Categoria catastale"
             options={Array.from({ length: 11 }, (_, i) => "A/" + (i + 1))}
           />
-          {advanced && <Rules ids="AMB CED-01 CED-02 CED-03" />}
         </details>
         {(p.company || p.excluded || p.category === "A/10") && (
           <Note alert>
@@ -200,7 +205,7 @@ const names = {
   Ml: "Mansarda sotto 1,60 m",
 };
 export function Areas() {
-  const { p, r, safe, advanced } = useApp(),
+  const { p, r, safe, patch } = useApp(),
     a = r.a;
   const side = Object.keys(labels).filter((k) => k !== "A");
   const input = (k) => (
@@ -208,6 +213,7 @@ export function Areas() {
       key={k}
       k={k}
       label={names[k]}
+      on={(value) => patch(updateArea(p, k, value))}
       unit="m²"
       help={
         k === "A"
@@ -263,23 +269,12 @@ export function Areas() {
           perché cambia la regola per l’intero alloggio. Verifica le misure con
           i firmatari.
         </Note>
-        {advanced && (
-          <>
-            <Input
-              k="contractArea"
-              label="Superficie indicata nel contratto"
-              unit="m²"
-            />
-            {+p.contractArea > 0 && (
-              <p>
-                Scostamento {pct(a.delta)} · soglia {a.tolerance}% ·{" "}
-                {a.change ? "Rivedere il canone" : "Canone invariato"}
-              </p>
-            )}
-            <Rules ids="SUP MAG-A" />
-            <Link to="fonti">Interpretazioni alternative delle superfici</Link>
-          </>
-        )}
+        <p>
+          Se una verifica rileva una differenza rispetto ai metri quadrati
+          indicati nel contratto, il canone resta invariato entro il{" "}
+          <b>2% fino a 67 m²</b> e il <b>4% oltre 67 m²</b>. Questa tolleranza
+          non aggiunge metri al calcolo.
+        </p>
       </Card>
       {side.some((k) => +p[k]) && (
         <Card title="Quanto incide ogni spazio?">
@@ -321,9 +316,9 @@ export function Areas() {
                       )}
                     </>
                   ) : (
-                    <Link to={p.zone ? "superfici" : "immobile"}>
-                      Completa zona e abitazione per vedere gli importi
-                    </Link>
+                    <small>
+                      Completa zona e abitazione per vedere gli importi.
+                    </small>
                   )}
                 </article>
               );
@@ -333,123 +328,21 @@ export function Areas() {
     </Page>
   );
 }
-const topics = [
-  [
-    "Parcheggi e pertinenze",
-    [
-      [
-        "parking",
-        "Quale parcheggio è incluso?",
-        [
-          ["1a", "Box singolo o posto coperto esclusivo"],
-          ["1b", "Posto scoperto condominiale condiviso"],
-          ["private", "Posto scoperto condominiale esclusivo"],
-        ],
-      ],
-      ["2", "C’è una cantina a uso esclusivo?"],
-      ["3", "C’è un sottotetto o una soffitta a uso esclusivo?"],
-      [
-        "green",
-        "Quale spazio esterno è disponibile?",
-        [
-          ["7a", "Verde condominiale"],
-          ["7b", "Verde o cortile esclusivo"],
-        ],
-      ],
-      ["18", "C’è un balcone o terrazzo verandato senza elementi radianti?"],
-    ],
-  ],
-  [
-    "Riscaldamento e climatizzazione",
-    [
-      [
-        "heating",
-        "Come si riscalda la casa?",
-        [
-          ["4b", "Autonomo"],
-          ["valves", "Centralizzato con valvole e contacalorie"],
-          ["4a", "Centralizzato senza valvole"],
-        ],
-      ],
-      [
-        "cooling",
-        "Quale climatizzatore è presente?",
-        [
-          ["5a", "Impianto fisso"],
-          ["5b", "Mobile"],
-        ],
-      ],
-      ["8", "L’alloggio è allacciato alla rete del gas?"],
-      [
-        "12",
-        "Ci sono doppi vetri su tutte le aperture esterne, escluse quelle sulle verande?",
-      ],
-    ],
-  ],
-  [
-    "Ascensore e accessibilità",
-    [
-      [
-        "lift",
-        "Come si raggiunge l’alloggio?",
-        [
-          ["6a", "Con ascensore"],
-          ["6b", "Senza ascensore, piano terra o rialzato"],
-          ["6c", "Senza ascensore, primo piano"],
-          ["6e", "Mansarda con ascensore al piano sotto"],
-        ],
-      ],
-      ["6d", "Lo stabile ha sistemi per superare le barriere architettoniche?"],
-      ["19", "Ci sono due ingressi sullo stesso piano?"],
-    ],
-  ],
-  [
-    "Sicurezza e impianti",
-    [
-      ["10", "Ci sono videocitofono o videosorveglianza?"],
-      ["11", "La porta è blindata con telaio metallico?"],
-      ["9", "L’antenna satellitare centralizzata arriva nell’alloggio?"],
-    ],
-  ],
-  ["Bagni e lavanderia", [["16", "C’è un locale lavanderia con lavabo?"]]],
-  [
-    "Trasporti",
-    [
-      [
-        "20",
-        "C’è una fermata di bus extraurbano o una stazione ferroviaria entro 800 m?",
-      ],
-    ],
-  ],
-  [
-    "Interventi edilizi ed energetici",
-    [
-      [
-        "21",
-        "Sono stati fatti, deliberati o avviati lavori per migliorare l’efficienza energetica?",
-      ],
-      [
-        "22",
-        "Ci sono interventi Sismabonus, anche solo deliberati o in corso?",
-      ],
-      [
-        "23",
-        "Nell’alloggio sono state eliminate barriere secondo la legge sull’accessibilità?",
-      ],
-    ],
-  ],
-];
-const canonical = (k) => ({ private: "1a", valves: "4b" })[k] || k;
 function Feature({ question: [key, label, choices] }) {
   const { p, patch, r } = useApp();
-  const ids = choices ? choices.map(([k]) => canonical(k)) : [key];
+  const ids =
+    key === "parking"
+      ? ["1a", "1b"]
+      : key === "green"
+        ? ["7a", "7b"]
+        : choices
+          ? choices.map(([k]) => canonical(k))
+          : [key];
   const picked = ids.find((k) => p.items.includes(k));
   const slot = "feature" + key;
-  const current = p.answers[slot] ?? (choices ? picked : picked ? "yes" : "");
-  const blocked = key === "19" && r.a.home <= K.doppioIngresso;
-  const help = blocked
-    ? "Conta solo se l’alloggio supera 100 m²."
-    : picked && r.s.points[picked]
+  const current = featureValue(p, [key, label, choices]);
+  const help =
+    picked && r.s.points[picked]
       ? "+" +
         fmt(r.s.points[picked], 1) +
         " punti" +
@@ -470,18 +363,20 @@ function Feature({ question: [key, label, choices] }) {
       options={[
         ["", "Non lo so"],
         ...(choices || [["yes", "Sì"]]),
-        ["no", choices ? "Nessuno di questi" : "No"],
+        ["no", choices?.length > 1 ? "Nessuno di questi" : "No"],
       ]}
       on={(v) => {
         const items = p.items.filter((id) => !ids.includes(id));
         if (v && v !== "no") items.push(choices ? canonical(v) : key);
-        patch({ items, answers: { ...p.answers, [slot]: v, reviewed: "" } });
+        patch({ items, answers: { ...p.answers, [slot]: v } });
       }}
     />
   );
 }
 export function Equipment() {
-  const { p, answer, patch, r, safe, advanced } = useApp();
+  const { p, patch, r, safe } = useApp();
+  const topics = questionsFor(p),
+    pending = pendingEquipment(p);
   const a = p.answers,
     s = r.s;
   const next = s.band === 3 ? 4.5 : s.band === 2 ? 6 : 8;
@@ -596,7 +491,7 @@ export function Equipment() {
         )}
         <Ask
           k="furnishing"
-          on={(v) => patch({ answers: { ...a, furnishing: v, reviewed: "" } })}
+          on={(v) => patch({ answers: { ...a, furnishing: v } })}
           label="Come viene affittato l’alloggio?"
           options={[
             ["none", "Non arredato"],
@@ -616,28 +511,40 @@ export function Equipment() {
         )}
         {["part", "full", "kitchen"].includes(a.furnishing) && (
           <>
-            <Ask k="purchase" label="Hai acquistato arredi per questa casa?" />
-            {a.purchase === "yes" && (
-              <Grid>
-                <Input
-                  type="date"
-                  k="bought"
-                  label="Quando hai acquistato gli arredi?"
-                />
-                <Input k="costE" label="Quanto sono costati?" unit="€" />
-              </Grid>
-            )}
+            <Ask
+              k="furnitureProof"
+              label="Hai acquistato arredi per almeno 5.000 € negli ultimi 5 anni, con spesa documentabile?"
+              empty="Da verificare"
+              value={furnitureAnswer(p)}
+            />
             <p>
-              Arredo completo e cucina sono alternativi. Se si usa un aumento
-              per l’arredo si ricalcola il punteggio della cucina, che può
-              modificare anche la fascia.
+              {furnitureAnswer(p) === "yes"
+                ? "Acquisto documentabile. Possibile aumento fino al 5% con fatture, foto, motivazione e due firme."
+                : "Per l’acquisto documentabile è possibile un aumento fino al 5%. Finché il requisito non è confermato lo escludiamo."}{" "}
+              L’arredo completo vale a parte il 10%. Verifica il cumulo con le
+              associazioni. Arredo completo e sola cucina sono alternativi e
+              possono escludere il punto cucina.
             </p>
+            {a.purchase === "yes" &&
+              a.furnitureProof === undefined &&
+              !furnitureAnswer(p) && (
+                <Note>
+                  La vecchia pratica conserva i dati di acquisto. Verifica che
+                  la spesa sia documentabile.
+                </Note>
+              )}
             <Source file="All11">Controlla l’elenco minimo degli arredi</Source>
           </>
         )}
       </Card>
       {topics.map(([title, questions], i) => (
         <Card key={title} title={title}>
+          {i === 0 && +p.Sc > 0 && (
+            <State ok>
+              Il giardino o cortile a uso esclusivo indicato nelle superfici
+              vale anche 1 punto.
+            </State>
+          )}
           {i === 4 && a.reviewBathrooms && !a.services && (
             <Note alert>
               Il vecchio conteggio dei bagni era incoerente. Indica il numero di
@@ -647,9 +554,7 @@ export function Equipment() {
           {i === 4 && (
             <Ask
               k="services"
-              on={(v) =>
-                patch({ answers: { ...a, services: v, reviewed: "" } })
-              }
+              on={(v) => patch({ answers: { ...a, services: v } })}
               label="Quanti servizi ci sono?"
               options={[
                 ["0", "Nessun bagno completo"],
@@ -713,18 +618,18 @@ export function Equipment() {
           )}
         </Card>
       ))}
-      <Card title="Risultato delle dotazioni">
-        <Pair label="Punti ed elementi" bold>
-          {fmt(s.P, 1)} · {s.N} elementi
-        </Pair>
-        <Pair label="Fascia qualitativa">
-          {["", "Alta", "Media", "Base"][s.band]}
-        </Pair>
-        {s.j && (
-          <State ok>
-            Potenziale aumento del 10% con attestazione bilaterale e motivazione
-            nel contratto.
-          </State>
+      <Card title="Verifiche sulle dotazioni">
+        {pending.length ? (
+          <details>
+            <summary>Da verificare · {pending.length}</summary>
+            <ul>
+              {pending.map((q) => (
+                <li key={q}>{q}</li>
+              ))}
+            </ul>
+          </details>
+        ) : (
+          <State ok>Hai indicato tutte le dotazioni applicabili.</State>
         )}
         {s.excluded["17"] && (
           <State>
@@ -744,34 +649,7 @@ export function Equipment() {
             punto.
           </State>
         )}
-        <p>
-          Il risultato include le dotazioni indicate che possono richiedere
-          documenti. Le risposte mancanti restano aperte.
-        </p>
-        <Check
-          obj={{ reviewed: a.reviewed === "yes" }}
-          k="reviewed"
-          on={(v) => answer("reviewed", v ? "yes" : "")}
-          label="Ho esaminato le dotazioni. Terrò da verificare quelle che non conosco."
-        />
         <Source file="All01">Consulta le condizioni originali</Source>
-        {advanced && (
-          <>
-            <Technical title="Punteggio per elemento">
-              {Object.entries(s.points).map(([id, v]) => (
-                <Pair key={id} label={id + " · " + elements[id][0]}>
-                  {fmt(v, 1)}
-                </Pair>
-              ))}
-              {Object.entries(s.excluded).map(([id, v]) => (
-                <p key={id}>
-                  {id} · {v}
-                </p>
-              ))}
-            </Technical>
-            <Rules ids="PUN ATT-02" />
-          </>
-        )}
       </Card>
     </Page>
   );

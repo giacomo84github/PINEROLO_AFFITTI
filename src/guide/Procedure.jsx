@@ -11,14 +11,11 @@ import {
   Link,
   date,
   useApp,
-  Certificate,
-  Rules,
 } from "../ui.jsx";
 import { calendar, days } from "../dates.js";
 import { download, ics } from "../export.js";
 import { free, today } from "./decisions.js";
 import { Note } from "./Common.jsx";
-import { DocumentArchive } from "../Resources.jsx";
 
 function phases(lib) {
   return [
@@ -127,7 +124,7 @@ function phases(lib) {
   ];
 }
 export function Procedure() {
-  const { p, patch, advanced } = useApp();
+  const { p, patch, r } = useApp();
   const lib = p.type === free;
   return (
     <Page
@@ -150,20 +147,25 @@ export function Procedure() {
             accessibilità nell’alloggio.
           </p>
           <p>
-            Negli altri casi la necessità della seconda firma è da confermare.
-            Per prudenza la simulazione richiede entrambe per considerare i
-            requisiti acquisiti.
+            Con una sola firma fai verificare i benefici nazionali. Per cambiare
+            l’ipotesi vai a Imposte e netto.
           </p>
-          <Certificate />
-          <Check
-            k="documented"
-            label="Ho le motivazioni da indicare in contratto e le prove delle variazioni, incluse fatture e fotografie necessarie"
-          />
-          <Check
-            k="interventions"
-            label="Ho i documenti per gli interventi energetici, antisismici o di accessibilità dichiarati"
-          />
-          <Link to="uffici">Trova le associazioni firmatarie</Link>
+          {(r.current.docNeeded ||
+            r.current.bilateral?.q.vals.c ||
+            r.current.bilateral?.q.vals.e ||
+            r.current.bilateral?.q.vals.j ||
+            p.reason) && (
+            <Check
+              k="documented"
+              label="Ho le motivazioni da indicare in contratto e le prove delle variazioni, incluse fatture e fotografie necessarie"
+            />
+          )}
+          {p.items.some((k) => ["21", "22", "23"].includes(k)) && (
+            <Check
+              k="interventions"
+              label="Ho i documenti per gli interventi energetici, antisismici o di accessibilità dichiarati"
+            />
+          )}
         </Card>
       )}
       <Card title="Dati per la bozza">
@@ -176,7 +178,6 @@ export function Procedure() {
             ownerId: "Codice fiscale e nascita del proprietario",
             tenant: "Inquilino",
             tenantId: "Codice fiscale e nascita dell’inquilino",
-            cadastral: "Foglio, particella e subalterno",
           }).map(([k, label]) => (
             <Input key={k} type="text" k={k} label={label} />
           ))}
@@ -206,7 +207,6 @@ export function Procedure() {
                 </p>
                 <div className="row">
                   <Source file={id}>{label}</Source>
-                  <Link to="uffici">Contatti</Link>
                 </div>
                 <Check
                   k={key}
@@ -220,7 +220,6 @@ export function Procedure() {
         )}
       </Card>
       <Link to="fonti">Archivio completo e download offline</Link>
-      {advanced && <DocumentArchive />}
     </Page>
   );
 }
@@ -243,7 +242,7 @@ const task = (e) =>
           .replace("RLI", "Modello di registrazione")
           .replace("cessione · 67 €", "cessione · 67,00 €");
 export function Agenda() {
-  const { p, patch, safe, advanced } = useApp();
+  const { p, patch, safe } = useApp();
   const [filter, choose] = useState("30");
   const events =
     p.sign && p.start && (!p.end || p.end >= p.start)
@@ -270,7 +269,7 @@ export function Agenda() {
       ics(
         items.map((e) => ({
           ...e,
-          title: owner(e) + " · " + (advanced ? e.title : task(e)),
+          title: owner(e) + " · " + task(e),
         })),
         p.type,
       ),
@@ -283,7 +282,7 @@ export function Agenda() {
       </span>
       <Check
         k={mark(e)}
-        label={advanced ? e.title : task(e)}
+        label={task(e)}
         obj={p.done}
         on={(v) => patch({ done: { ...p.done, [mark(e)]: v } })}
       />
@@ -308,20 +307,15 @@ export function Agenda() {
       <Tabs />
       <Card title="Date del contratto">
         <Grid>
-          <Input k="sign" label="Stipula" type="date" />
-          <Input
-            k="start"
-            label="Decorrenza"
-            type="date"
-            on={(start) =>
-              patch({
-                start,
-                ...(start && +start.slice(0, 4) >= 2025
-                  ? { year: +start.slice(0, 4) }
-                  : {}),
-              })
-            }
-          />
+          <div>
+            <b>Stipula</b>
+            <p>{date(p.sign)}</p>
+          </div>
+          <div>
+            <b>Decorrenza</b>
+            <p>{date(p.start)}</p>
+          </div>
+          <Link to="variazioni">Indica o modifica le date del contratto</Link>
           <Input k="registered" label="Registrazione effettiva" type="date" />
         </Grid>
         <details>
@@ -355,7 +349,6 @@ export function Agenda() {
               € con l’Agenzia.
             </Note>
           )}
-        {advanced && <Rules ids="REG RES DUR IMU-08 CED-11" />}
       </Card>
       {!!events.length && (
         <>

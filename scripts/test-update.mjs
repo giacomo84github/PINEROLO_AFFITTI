@@ -69,6 +69,8 @@ try {
     );
   await page.goto(url);
   await expect(page.locator("footer")).toContainText("Disponibile offline");
+  if (await button("Apri esempio").count())
+    await button("Apri esempio").click();
   await expect(page.locator(".kpi").first()).toContainText("506,52");
   await button("Salva").click();
   await expect(page.locator(".toast")).toContainText("salvata");
@@ -90,7 +92,8 @@ try {
     .toEqual(["pinerolo-affitti:" + url + ":" + newHash]);
   await page.context().setOffline(true);
   await page.reload();
-  await expect(button("Semplice")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("main h1")).toHaveText("Regole e fonti");
+  await expect(button(/^(Semplice|Avanzata)$/)).toHaveCount(0);
   await page.locator("header .switch").click();
   await button(/Esempio · Piazza/).click();
   await expect(page.locator(".kpi").first()).toContainText("506,52");

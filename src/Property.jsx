@@ -4,9 +4,9 @@ import "leaflet/dist/leaflet.css";
 import { LocateFixed, Plus, Trash2 } from "lucide-react";
 import { zones } from "./model.js";
 import { locate, toWorld } from "./geo.js";
-import { Card, Input, Grid, Rules, Link, Source, useApp } from "./ui.jsx";
+import { Card, Input, Grid, Link, Source, useApp } from "./ui.jsx";
 export function Zone() {
-  const { p, patch, geo, advanced } = useApp();
+  const { p, patch, geo } = useApp();
   const point = React.useMemo(
     () =>
       geo && p.lat !== "" && p.lon !== ""
@@ -182,21 +182,15 @@ export function Zone() {
         </a>
       </small>
       <Link to="uffici">Chiedi conferma al Comune o ai firmatari</Link>
-      {advanced && <Rules ids="ZON" />}
     </Card>
   );
 }
 export function PropertyDetails() {
-  const { p, patch, r, advanced } = useApp();
+  const { p, patch, r } = useApp();
   return (
     <Card title="Catasto e proprietà">
       {" "}
       <Grid>
-        <Input
-          k="category"
-          label="Categoria abitazione"
-          options={Array.from({ length: 11 }, (_, i) => "A/" + (i + 1))}
-        />
         <Input
           k="rent"
           label="Rendita catastale dell’abitazione"
@@ -276,7 +270,6 @@ export function PropertyDetails() {
           </button>
         </div>
       ))}
-      {advanced && <Rules ids="IMU-01 IMU-03 CED-13" />}
     </Card>
   );
 }

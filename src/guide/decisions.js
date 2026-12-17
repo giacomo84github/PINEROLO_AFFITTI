@@ -1,5 +1,7 @@
+import { linkedItems, furnitureAnswer } from "./equipment.js";
 import {
   blank,
+  qualifyingPurchase,
   K,
   D,
   score,
@@ -24,7 +26,14 @@ const zero = Object.fromEntries(Object.keys(bonuses).map((k) => [k, 0]));
 export function fresh() {
   return {
     ...blank,
-    answers: {},
+    answers: { periodcondo: "month" },
+    condo: 0,
+    maintenance: 0,
+    insurance: 0,
+    energy: 0,
+    service: 0,
+    registration: 0,
+    certificate: 0,
     sign: "",
     start: "",
     deposit: "",
@@ -96,7 +105,16 @@ export function migrate(data) {
     reduction: p.reason ? p.reduction : 0,
   };
 }
-export function normalize(raw, advanced = false) {
+// Le vecchie pratiche chiamavano “none” anche la voce “Da acquisire”.
+// Solo un’esplicita rinuncia nella nuova guida significa senza attestazione.
+export function certificateMode(p) {
+  if (p.cert === "two" || p.cert === "one") return p.cert;
+  return p.answers?.attestation === "none" ? "none" : "planned";
+}
+export function bilateralPlan(p) {
+  return ["two", "planned"].includes(certificateMode(p));
+}
+export function normalize(raw) {
   const p = { ...raw },
     ans = p.answers;
   p.year = Math.min(2099, Math.max(2025, Math.trunc(+p.year) || 2026));
@@ -105,30 +123,29 @@ export function normalize(raw, advanced = false) {
   const validDate = (d) => /^20\d\d-\d\d-\d\d$/.test(d);
   p.sign = validDate(p.sign) ? p.sign : today();
   p.start = validDate(p.start) ? p.start : p.year + "-01-01";
-  if (!advanced)
-    Object.assign(p, {
-      rates: {},
-      opts: {},
-      values: {},
-      depositDate: blank.depositDate,
-      cash: false,
-      discount: 3,
-      vacant: 0,
-      arrears: 0,
-      legal: 0,
-      release: 0,
-      gap: 0,
-      growth: 0,
-      newCaps: {},
-      isa: false,
-      income: "",
-      purchase: "",
-      sale: "",
-      renewYears: 4,
-    });
-  else p.opts = { ...p.opts, noMinus: false };
+  Object.assign(p, {
+    contractArea: "",
+    rates: {},
+    opts: {},
+    values: {},
+    depositDate: blank.depositDate,
+    cash: false,
+    discount: 3,
+    vacant: 0,
+    arrears: 0,
+    legal: 0,
+    release: 0,
+    gap: 0,
+    growth: 0,
+    newCaps: {},
+    isa: false,
+    income: "",
+    purchase: "",
+    sale: "",
+    renewYears: 4,
+  });
   p.guarantee = ans.bond === "yes" || ans.other === "yes";
-  p.items = p.items.filter((id) => !["13", "14", "17"].includes(id));
+  p.items = linkedItems(p).filter((id) => !["13", "14", "17"].includes(id));
   const n = +ans.services;
   if (Number.isInteger(n) && n > 0 && n <= 100) p.items.push("13");
   if (p.items.includes("13") && n > 1) p.items.push("14");
@@ -138,13 +155,9 @@ export function normalize(raw, advanced = false) {
     (ans.furnishing === "full" && ans.kitchen === "yes")
   )
     p.items.push("17");
-  if (
-    !["part", "kitchen", "full"].includes(ans.furnishing) ||
-    ans.purchase !== "yes"
-  ) {
-    p.bought = "";
-    p.costE = "";
-  }
+  p.arrediDocumentabili =
+    ["part", "kitchen", "full"].includes(ans.furnishing) &&
+    furnitureAnswer(raw) === "yes";
   if (ans.renovation !== "yes") {
     p.works = "";
     p.costC = "";
@@ -156,39 +169,21 @@ export function normalize(raw, advanced = false) {
     p.resTo = "";
   }
   p.reduction = p.reason ? K.minRid : 0;
-  p.advanced = advanced;
   return { ...p, ...zero };
 }
 
 export const pendingDocs = (p) => p.cert !== "two" || !p.documented;
-function preferences(p, k, max) {
-  const a = p.answers;
-  if (!p.advanced || !a.note?.trim()) return max;
-  if (a["skip" + k] === "yes") return 0;
-  const value = a["pct" + k];
-  return value !== undefined &&
-    value !== "" &&
-    +value <= max &&
-    +value >= 0 &&
-    ("bce".includes(k) || k === "Min" || p.opts.partial)
-    ? +value
-    : max;
-}
 export function eligibility(p) {
   const a = p.answers,
     full = a.furnishing === "full";
   const guarantee =
     p.deposit !== "" && +p.deposit === 0 && a.bond === "no" && a.other === "no";
-  const open =
-    p.opts.either &&
-    ((p.deposit !== "" && !+p.deposit) ||
-      (a.bond === "no" && a.other === "no"));
   return {
     b: recent(p.built, p.sign, K.anni.b),
     c: recent(p.works, p.sign, K.anni.c) && +p.costC > 0,
     d: energy(p) > 0,
-    e: recent(p.bought, p.sign, K.anni.e) && +p.costE >= K.arredo,
-    f: guarantee || !!open,
+    e: qualifyingPurchase(p),
+    f: guarantee,
     g: a.exit === "yes",
     h: full,
     i: p.items.includes("17"),
@@ -207,27 +202,29 @@ export function candidates(
   const a = surfaces(p);
   if (!+p.zone || a.home <= 0 || Object.keys(labels).some((k) => +p[k] < 0))
     return [];
-  const proved = !pendingDocs(p);
+  const bilateral = bilateralPlan(p);
+  const proved = bilateral && (!proof || !pendingDocs(p));
   const facts = eligibility(p);
   const limit = (k) =>
     baseOnly ||
     (lowest && !"hi".includes(k)) ||
     !facts[k] ||
-    (proof && !proved && ["c", "e"].includes(k))
+    (!proved && ["c", "e"].includes(k))
       ? 0
-      : preferences(p, k, k === "d" ? energy(p) : K.bonus[k]);
-  const reason =
-    (!proof || proved) && preferences(p, "Min", K.minRid) ? p.reason : "";
+      : k === "d"
+        ? energy(p)
+        : K.bonus[k];
+  const reason = proved ? p.reason : "";
   const start = {
     ...p,
     ...zero,
     type,
     reason,
-    reduction: reason ? preferences(p, "Min", K.minRid) : 0,
+    reduction: reason ? K.minRid : 0,
     values: {},
     offers: {},
   };
-  if (!proof)
+  if (!proof && bilateral)
     Object.assign(start, {
       cert: "two",
       interventions: true,
@@ -254,10 +251,7 @@ export function candidates(
         s.band = band;
         s.j = false;
       } // solo scenari separati, nessuna dotazione attribuita
-      const j =
-        s.j && !baseOnly && !lowest && (!proof || proved)
-          ? preferences(p, "j", K.bonus.j)
-          : 0;
+      const j = s.j && !baseOnly && !lowest && proved ? K.bonus.j : 0;
       const top = K.massimi[type][+p.zone - 1][s.band - 1];
       const floor = K.minimi[s.band - 1];
       const low = reason ? round(inc(floor, -start.reduction)) : floor;
@@ -287,8 +281,6 @@ export function candidates(
                   q.min,
                   round(inc(round(D(low).times(a.mq)), q.delta)),
                 );
-                // Con personalizzazione motivata il limite è quello della scelta,
-                // non la somma dei massimali astrattamente disponibili.
                 const ceiling = q.calc;
                 rents.push({
                   params,
@@ -304,24 +296,21 @@ export function candidates(
 export function best(p, type, options) {
   return candidates(p, type, options)[0];
 }
-export function keyFor(v) {
-  return (
-    Object.keys(bonuses)
-      .filter((k) => +v[k] > 0)
-      .join("") || "none"
-  );
+// Un’unica ipotesi per tutte le proiezioni. La firma singola conserva
+// soltanto i benefici nazionali nell’ipotesi da confermare (Q-02).
+function taxes(p, mode = certificateMode(p)) {
+  return {
+    ...p,
+    cert: mode === "planned" ? "two" : mode,
+    ordinaryCedolare: mode === "none",
+    opts: { ...p.opts, single: mode === "one" },
+  };
 }
-function taxes(p, con) {
-  // La simulazione di confronto suppone una valida opzione. Senza prove
-  // si espone separatamente anche il carico ordinario di riferimento.
-  if (!con) return p;
+function bilateralScenario(p) {
   return {
     ...p,
     cert: "two",
-    substitute: true,
-    resident: true,
-    resFrom: p.resident ? p.resFrom : "",
-    resTo: p.resident ? p.resTo : "",
+    answers: { ...p.answers, attestation: "planned" },
   };
 }
 function pick(p, type) {
@@ -337,31 +326,21 @@ function pick(p, type) {
   const peak = possible[0],
     baseline = best(p, type, { baseOnly: true }),
     actual = best(p, type, { proof: true });
-  const choice = p.answers["plan" + type];
-  const explicit =
-    choice === "base"
-      ? baseline
-      : choice === "proof"
-        ? actual
-        : possible.find((x) => keyFor(x.q.vals) === choice);
-  const selected = explicit || peak;
+  const selected = peak;
+  const bilateral = bilateralPlan(p) ? peak : best(bilateralScenario(p), type);
   const offer = p.offers[type],
     checking = offer != null && offer !== "";
-  const user = p.values[type];
   let hit = selected;
   let calculated = selected.q;
   // Il punto cucina può alzare la fascia anche quando si rinuncia agli aumenti.
   // Se lo si perde, per quella fascia inferiore va realmente usato il relativo aumento.
-  const floorCases =
-    !explicit && p.items.includes("17")
-      ? candidates(p, type, { lowest: true })
-      : [baseline];
-  const min = explicit
-    ? selected.minFixed
-    : Math.min(...floorCases.map((x) => x.minFixed));
+  const floorCases = p.items.includes("17")
+    ? candidates(p, type, { lowest: true })
+    : [baseline];
+  const min = Math.min(...floorCases.map((x) => x.minFixed));
   const max = selected.ceiling;
   if (checking && +offer <= max && +offer >= min) {
-    if (+offer < selected.minFixed && !explicit)
+    if (+offer < selected.minFixed)
       hit = candidates(p, type, { all: true }).find(
         (x) => x.minFixed <= +offer && x.ceiling >= +offer,
       );
@@ -374,13 +353,6 @@ function pick(p, type) {
       );
       calculated.base = round(D(offer).div(inc(1, calculated.delta)));
     }
-  } else if (!checking && user != null && user !== "") {
-    calculated = quote(
-      { ...selected.params, values: { [type]: user } },
-      type,
-      undefined,
-      selected.s,
-    );
   }
   const rejected = checking && (+offer > max || +offer < min || !hit);
   const invalid =
@@ -432,8 +404,8 @@ function pick(p, type) {
     rejected,
     invalid: !!invalid,
     excess,
-    taxInput: taxes(p, true),
-    lostChoice: !!choice && !explicit,
+    taxInput: taxes(p),
+    bilateral,
   };
 }
 
@@ -457,7 +429,7 @@ export function simulate(p) {
         row.q.rent > 0
       ) {
         const provisional = annual(
-          { ...p, rent: 0, extras: [] },
+          { ...info.taxInput, rent: 0, extras: [] },
           t,
           row.q.rent,
         );
@@ -470,30 +442,37 @@ export function simulate(p) {
       p.cert === "two" &&
       (!info.docNeeded || !pendingDocs(p)) &&
       (!info.interventionProof || p.interventions);
-    const real = {
-      ...p,
-      cert: allowed ? "two" : "none",
-      opts: {
-        ...p.opts,
-        single: false,
-        noResidence: false,
-        extra: false,
-        noAnnex: false,
-      },
-    };
-    const actual = annual(real, t, row.q.rent);
-    const reference = annual({ ...real, cert: "none" }, free, row.q.rent);
-    if (t !== free && !allowed) {
-      actual.net = round(
-        D(actual.net).add(actual.ced.tax).minus(reference.ced.tax),
-      );
-      actual.ced = reference.ced;
-    }
+    const at = (data) => annual(data, t, row.q.rent);
+    const reference = at(taxes(p, "none"));
+    const actual = t === free || allowed ? row.first : reference;
     const tax = (a) => sum([a.ced.tax, a.property.tax]);
     row.currentTax = actual;
     row.taxConfirmed = t === free || allowed;
     row.saving = round(tax(actual).minus(tax(row.first)));
     row.advantage = round(tax(reference).minus(tax(row.first)));
+    if (t !== free) {
+      // A parità di canone e degli altri requisiti, isolare il costo
+      // fiscale della scelta. Mai sommare perdite di canone a imposte.
+      const signed = at(taxes(p, "two"));
+      const target = at({
+        ...taxes(p, "two"),
+        resident: true,
+        substitute: true,
+        resFrom: p.resident ? p.resFrom : "",
+        resTo: p.resident ? p.resTo : "",
+      });
+      const loss = (a, b) => {
+        const ced = round(D(a.ced.tax).minus(b.ced.tax));
+        const imu = round(D(a.property.tax).minus(b.property.tax));
+        const year = round(sum([ced, imu]));
+        return { ced, imu, year, month: round(D(year).div(12)) };
+      };
+      row.loss = loss(row.first, signed);
+      row.risk = loss(reference, row.first);
+      row.target = target;
+      row.additional = loss(row.first, target);
+    }
+    row.costTotal = round(sum(row.years.map((a) => a.costs)));
     row.netTotal = round(sum(row.years.map((y) => y.net)));
     row.taxTotal = round(
       sum(row.years.flatMap((y) => [y.property.tax, y.ced.tax])),
@@ -516,11 +495,20 @@ export function simulate(p) {
     } else row.parity = null;
   }
   const focus = r.current.plan ? r.current : r.rows[0];
-  r.s = focus.plan?.s || score({ ...p, cert: "two", interventions: true });
+  r.s =
+    focus.plan?.s ||
+    score(bilateralPlan(p) ? { ...p, cert: "two", interventions: true } : p);
   r.focus = focus;
   r.simulation = true;
   r.fiscalNote =
-    "Ipotesi di contratto conforme con cedolare e requisiti IMU conseguiti. Le agevolazioni restano da verificare.";
+    {
+      planned:
+        "Attestazione bilaterale prevista alla stipula, non ancora acquisita. Benefici nazionali ipotizzati.",
+      two: "Attestazione bilaterale indicata. Verificare le prove dei requisiti.",
+      one: "Firma singola. Benefici nazionali ipotizzati solo se riconosciuti, senza aliquota comunale agevolata.",
+      none: "Senza attestazione. Cedolare al 21% e IMU senza riduzioni come riferimento prudenziale.",
+    }[certificateMode(p)] +
+    " Per i concordati l’aliquota comunale agevolata richiede due firme, residenza o dimora e dichiarazione IMU.";
   return r;
 }
 export function impact(p, type, k, current) {
@@ -549,6 +537,16 @@ export function impact(p, type, k, current) {
     before: surfaces(without),
   };
 }
+// Il delta è la differenza tra due canoni arrotondati sulla stessa base.
+// In questo modo si include anche il centesimo dovuto agli altri aumenti.
+export function clauseImpact(row) {
+  const q = row.peak?.q;
+  if (!q) return null;
+  const percent = round(sum([q.vals.f, q.vals.g]));
+  const without = round(inc(q.base, D(q.delta).minus(percent)));
+  const month = round(D(q.calc).minus(without));
+  return { percent, month, year: round(D(month).mul(12)) };
+}
 export function alternatives(p, row) {
   if (!row.peak) return [];
   const t = row.q.type;
@@ -562,8 +560,8 @@ export function alternatives(p, row) {
     const net =
       row.first &&
       round(
-        D(annual(taxes(alt, true), t, candidate.ceiling).net).minus(
-          annual(taxes(p, true), t, row.peak.ceiling).net,
+        D(annual(taxes(alt), t, candidate.ceiling).net).minus(
+          annual(taxes(p), t, row.peak.ceiling).net,
         ),
       );
     if (delta > 0)
@@ -576,7 +574,7 @@ export function alternatives(p, row) {
     answers: { bond: "no", other: "no" },
   };
   const early = { exit: "yes" };
-  if (a.lockF !== "yes")
+  if (!row.peak.q.vals.f)
     add(
       "Rinuncia a deposito e a tutte le garanzie",
       noGuarantees,
@@ -584,7 +582,7 @@ export function alternatives(p, row) {
       "Rischio di insolvenza a tuo carico",
       "Clausole",
     );
-  if (a.lockG !== "yes")
+  if (!row.peak.q.vals.g)
     add(
       "Concedi il recesso libero con tre mesi di preavviso",
       { answers: early },
@@ -593,26 +591,18 @@ export function alternatives(p, row) {
       "Clausole",
     );
   const clauses = {
-    ...(a.lockF !== "yes" ? noGuarantees : {}),
-    answers: {
-      ...(a.lockF !== "yes" ? noGuarantees.answers : {}),
-      ...(a.lockG !== "yes" ? early : {}),
-    },
+    ...noGuarantees,
+    answers: { ...noGuarantees.answers, ...early },
   };
-  if (
-    a.lockF !== "yes" &&
-    a.lockG !== "yes" &&
-    !row.peak.q.vals.g &&
-    !row.peak.q.vals.f
-  )
+  if (!row.peak.q.vals.g && !row.peak.q.vals.f)
     add(
       "Rinuncia alle garanzie e recesso libero insieme",
       clauses,
-      "Conferma le clausole indicate, senza cambiare quelle bloccate",
+      "Indica entrambe le clausole nel contratto",
       "Valuta tutela e durata degli incassi",
       "Clausole",
     );
-  if (a.lockHouse !== "yes") {
+  {
     const enhancements = [
       ["10", "Installa un videocitofono", "Fattura e foto"],
       [
@@ -650,9 +640,8 @@ export function alternatives(p, row) {
     });
     const energyUpgrade = { ape: "A4", study: false, future: "" };
     const newFurniture = {
-      bought: p.sign,
-      costE: K.arredo,
-      answers: { ...furniture, purchase: "yes" },
+      arrediDocumentabili: true,
+      answers: { ...furniture, furnitureProof: "yes" },
       items: [...new Set([...p.items, "17"])],
     };
     const workLimit = round(
@@ -670,20 +659,22 @@ export function alternatives(p, row) {
       "Verifica la fattibilità e richiedi preventivi",
       "Interventi",
     );
-    add(
-      "Ristruttura entro la stipula superando 24 canoni base",
-      renovation,
-      "Fatture, motivazione e due firme. L’aumento è discrezionale",
-      (c) => "Spesa superiore a " + needed(c),
-      "Interventi",
-    );
-    add(
-      "Acquista l’arredo completo di cucina entro la stipula",
-      newFurniture,
-      "Fatture, foto, inventario e due firme. Verifica il cumulo fra acquisto e arredo completo",
-      "Almeno " + currency.format(K.arredo),
-      "Interventi",
-    );
+    if (bilateralPlan(p))
+      add(
+        "Ristruttura entro la stipula superando 24 canoni base",
+        renovation,
+        "Fatture, motivazione e due firme. L’aumento è discrezionale",
+        (c) => "Spesa superiore a " + needed(c),
+        "Interventi",
+      );
+    if (bilateralPlan(p))
+      add(
+        "Acquista l’arredo completo di cucina entro la stipula",
+        newFurniture,
+        "Fatture, foto, inventario e due firme. Verifica il cumulo fra acquisto e arredo completo",
+        "Almeno " + currency.format(K.arredo),
+        "Interventi",
+      );
     if (!["kitchen", "full"].includes(a.furnishing))
       add(
         "Installa una cucina con frigorifero e lavatrice",
@@ -702,35 +693,79 @@ export function alternatives(p, row) {
       "Richiedi preventivo",
       "Interventi",
     );
-    add(
-      "Valuta insieme gli interventi mancanti e le clausole sbloccate",
-      {
-        ...clauses,
-        ...newFurniture,
-        ...renovation,
-        ...energyUpgrade,
-        items: [...new Set([...allItems, "17", "21"])],
-        effDate: p.sign,
-        answers: {
-          ...clauses.answers,
-          ...newFurniture.answers,
-          renovation: "yes",
+    const changes = [
+      !row.peak.q.vals.f && "rinuncia alle garanzie",
+      !row.peak.q.vals.g && "recesso libero a tre mesi",
+      !row.peak.q.vals.c && "ristrutturazione",
+      (!p.items.includes("21") || p.ape !== "A4") &&
+        "efficientamento fino alla classe A4",
+      (!p.arrediDocumentabili ||
+        a.furnishing !== "full" ||
+        a.kitchen !== "yes") &&
+        "acquisto di arredo completo con cucina",
+      ...enhancements
+        .filter(([id]) => !p.items.includes(id))
+        .map(([, name]) => name.toLowerCase()),
+    ].filter(Boolean);
+    if (bilateralPlan(p))
+      add(
+        "Valuta insieme gli interventi e le clausole mancanti",
+        {
+          ...clauses,
+          ...newFurniture,
+          ...renovation,
+          ...energyUpgrade,
+          items: [...new Set([...allItems, "17", "21"])],
+          effDate: p.sign,
+          answers: {
+            ...clauses.answers,
+            ...newFurniture.answers,
+            renovation: "yes",
+          },
         },
-      },
-      "Inventario, fatture, APE e attestazione bilaterale. Ipotesi di ristrutturazione ed efficientamento fino ad A4 con acquisto di arredo completo e cucina, clima fisso, porta blindata, videocitofono, vetri e lavanderia entro la firma" +
-        (a.lockF !== "yes" ? ", senza garanzie" : "") +
-        (a.lockG !== "yes" ? ", con recesso libero" : "") +
-        ". Verifica i cumuli e la fattibilità",
-      (c) =>
-        [
-          c.q.vals.c ? "Lavori oltre " + needed(c) : "",
-          c.q.vals.e ? "Arredi da " + currency.format(K.arredo) : "",
-          "Altri costi da preventivare",
-        ]
-          .filter(Boolean)
-          .join(" · "),
-      "Interventi",
-    );
+        "Ipotesi da realizzare entro la stipula. " +
+          changes.join(", ") +
+          ". Occorrono inventario, fatture, APE e attestazione bilaterale. Verifica costi, cumuli e fattibilità",
+        (c) =>
+          [
+            c.q.vals.c ? "Lavori oltre " + needed(c) : "",
+            c.q.vals.e ? "Arredi da " + currency.format(K.arredo) : "",
+            "Altri costi da preventivare",
+          ]
+            .filter(Boolean)
+            .join(" · "),
+        "Interventi",
+      );
   }
-  return options.sort((a, b) => b.delta - a.delta);
+  // Se un intervento più oneroso non supera l’incremento semplice,
+  // non serve riproporlo con le stesse condizioni o in un pacchetto.
+  const seen = new Map();
+  return options
+    .sort((a, b) => b.delta - a.delta)
+    .filter((v) => {
+      const same = v.candidate.q;
+      const key = [
+        v.group,
+        v.delta,
+        JSON.stringify(same.vals),
+        v.candidate.s.band,
+      ].join("/");
+      if (
+        v.name.startsWith("Valuta insieme") &&
+        options.some((x) => x !== v && x.delta >= v.delta)
+      )
+        return false;
+      if (v.name.startsWith("Acquista l’arredo") && !same.vals.e) return false;
+      if (seen.has(key)) {
+        const first = seen.get(key);
+        (first.equivalent ??= []).push({
+          name: v.name,
+          docs: v.docs,
+          cost: v.cost,
+        });
+        return false;
+      }
+      seen.set(key, v);
+      return true;
+    });
 }

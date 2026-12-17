@@ -120,17 +120,6 @@ function Practices() {
               }}
             />
           </label>
-          <button
-            onClick={() =>
-              download(
-                "pratica.json",
-                JSON.stringify(p, null, 2),
-                "application/json",
-              )
-            }
-          >
-            Esporta JSON
-          </button>
         </div>
         {!items.length && (
           <p>Nessuna pratica salvata. Usa “Salva” per conservare i dati.</p>
@@ -219,8 +208,7 @@ function Practices() {
   );
 }
 function App() {
-  const [advanced, setAdvanced] = useState(false),
-    [revision, bump] = useState(0);
+  const [revision, bump] = useState(0);
   const [p, set] = useState(fresh),
     [id, setId] = useState(null),
     [dirty, mark] = useState(false),
@@ -319,7 +307,7 @@ function App() {
     if (open) drawer.current.showModal();
     else drawer.current.close();
   }, [open]);
-  const safe = useMemo(() => normalize(p, advanced), [p, advanced]);
+  const safe = useMemo(() => normalize(p), [p]);
   const r = useMemo(() => simulate(safe), [safe]);
   function answer(k, v) {
     patch({ answers: { ...p.answers, [k]: v } });
@@ -338,10 +326,10 @@ function App() {
   }
   const nav = (
     <>
-      <a href="#panoramica" className="brand" onClick={() => menu(false)}>
+      <div className="brand">
         <img src="./icona-192.png" alt="" />
         Pinerolo <span>Affitti</span>
-      </a>
+      </div>
       <nav aria-label="Principale">
         {sections.map(([k, label, Icon, , group]) => (
           <React.Fragment key={k}>
@@ -366,14 +354,13 @@ function App() {
   return (
     <Ctx.Provider
       value={{
+        section: key,
         p,
         patch,
         r,
         geo,
         reset,
         notify,
-        advanced,
-        setAdvanced,
         answer,
         dirty,
         offline,
@@ -423,18 +410,14 @@ function App() {
             </button>
           </div>
         </header>
-        <main
-          tabIndex={-1}
-          key={revision}
-          className={advanced ? "guided advanced" : "guided"}
-        >
+        <main tabIndex={-1} key={revision} className="guided">
           <Progress section={key} />
           <React.Suspense fallback={<p role="status">Apertura sezione…</p>}>
             <View key={key + (key === "pratiche" ? String(dirty) : "")} />
           </React.Suspense>
           <FooterNav section={key} />
           <footer>
-            Anteprima F06 · {notice} <a href="#fonti">Dati al 15/12/2026</a> ·{" "}
+            F06 · 1.2.0 · {notice} Dati al 15/12/2026 ·{" "}
             {offline ? "Disponibile offline" : "Versione web"}
           </footer>
         </main>

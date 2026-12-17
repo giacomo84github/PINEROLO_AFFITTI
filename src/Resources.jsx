@@ -3,103 +3,11 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { useArchive, OfflineCard, FileButton } from "./Offline.jsx";
 import { toWorld } from "./geo.js";
-import Markdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import { Navigation, Phone, Mail } from "lucide-react";
 import offices from "../DOCUMENTAZIONE/ELENCO_UFFICI.json";
-import tasks from "../DOCUMENTAZIONE/OBBLIGHI_E_SCADENZE.md?raw";
-import questions from "../DOCUMENTAZIONE/QUESTIONI_NORMATIVE_APERTE.md?raw";
 import catalog from "./data/fonti.json";
-import { youthNote } from "./report.js";
 
-import {
-  Page,
-  Card,
-  Link,
-  Grid,
-  Input,
-  Check,
-  Rules,
-  useApp,
-  Source,
-  rules,
-} from "./ui.jsx";
-const MD = ({ text }) => (
-  <div className="md">
-    <Markdown
-      remarkPlugins={[remarkGfm]}
-      components={{ h1: ({ children }) => <h3>{children}</h3> }}
-    >
-      {text}
-    </Markdown>
-  </div>
-);
-const todo = tasks
-  .split("## 4. Documenti necessari")[1]
-  .split("## 5.")[0]
-  .split(/### 4\.\d /)
-  .slice(1)
-  .map((s) => s.trim().split("\n").filter(Boolean));
-todo.splice(3, 0, [
-  "Proroga e rinnovo",
-  "- Comunicazioni di rinnovo o disdetta e ricevute.",
-  "- Modello RLI di proroga e conferma della cedolare.",
-  "- Nuove condizioni e aggiornamento della documentazione, se necessario.",
-]);
-export function DocumentArchive() {
-  const { p, patch } = useApp();
-  return (
-    <>
-      <Card title="Moduli in PDF">
-        <div className="files">
-          {Object.entries({
-            All03: "Contratto concordato",
-            All08: "Attestazione di congruità",
-            All10: "Oneri accessori",
-            All11: "Arredo minimo",
-            AE_RLI_Mod: "Modello RLI",
-            AE_RLI_Ist: "Istruzioni RLI",
-            IMU_Contratti: "Dichiarazione sostitutiva IMU",
-            IMU_Comunicazione: "Perdita agevolazioni",
-            Lista_: "Firmatari",
-            "00_Accordo": "Accordo territoriale",
-          }).map(([k, v]) => (
-            <Source file={k} key={k}>
-              {v}
-            </Source>
-          ))}
-        </div>
-      </Card>
-      <Link to="fonti">Scarica i documenti per usarli offline</Link>
-      <Card title="Lista di controllo">
-        {todo.map(([title, ...lines], i) => (
-          <details key={i} open={!i}>
-            <summary>{title}</summary>
-            {lines.map((l, j) => {
-              const k = i + "-" + j;
-              return (
-                <Check
-                  key={k}
-                  k={k}
-                  label={l.replace(/^\s*- /, "")}
-                  obj={p.done}
-                  on={(v) => patch({ done: { ...p.done, [k]: v } })}
-                />
-              );
-            })}
-          </details>
-        ))}
-      </Card>
-      <Card title="Adempimenti e sanzioni">
-        <details>
-          <summary>Guida completa per fase</summary>
-          <MD text={tasks} />
-        </details>
-        <Rules ids="REG CON APE" />
-      </Card>
-    </>
-  );
-}
+import { Page, Card, Grid, Input, Check, useApp, rules } from "./ui.jsx";
 function OfficeMap({ rows, choose, online }) {
   const ref = useRef();
   useEffect(() => {
@@ -148,6 +56,10 @@ function OfficeMap({ rows, choose, online }) {
     }
     drawMarkers();
     m.on("zoomend", drawMarkers);
+    // A ogni cambio di filtro il contenitore resta lo stesso ma Leaflet
+    // ricrea la mappa. Il caricamento appartiene solo all’istanza corrente.
+    const request = new AbortController();
+    let img;
     if (online) {
       L.control.attribution({ prefix: false }).addTo(m);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -158,15 +70,17 @@ function OfficeMap({ rows, choose, online }) {
     } else if (pin.length && pin.length === rows.length) {
       // Immagine dell’accordo rettificata localmente per il centro.
       (async () => {
-        const geo = await (await fetch("./zone.geojson")).json();
-        if (!ref.current || !m.getContainer()._leaflet_id) return;
+        const geo = await (
+          await fetch("./zone.geojson", { signal: request.signal })
+        ).json();
+        if (request.signal.aborted) return;
         const bounds = [
           [4600, 550],
           [7000, 2700],
         ].map(([x, y]) => toWorld(geo.metadata, x, y).reverse());
-        const img = new Image();
+        img = new Image();
         img.onload = () => {
-          if (!m.getContainer()._leaflet_id) return;
+          if (request.signal.aborted) return;
           const c = document.createElement("canvas");
           c.width = 1200;
           c.height = 1075;
@@ -186,7 +100,11 @@ function OfficeMap({ rows, choose, online }) {
         img.src = "./accordo.webp";
       })().catch(() => {});
     }
-    return () => m.remove();
+    return () => {
+      request.abort();
+      if (img) img.onload = null;
+      m.remove();
+    };
   }, [rows, online]);
   return (
     <div
@@ -327,42 +245,8 @@ export function Offices() {
     </Page>
   );
 }
-const alternatives = {
-  2: {
-    single:
-      "Simula i benefici nazionali anche con una firma. Per quelli comunali e le voci certificate restano necessarie entrambe.",
-  },
-  6: {
-    home: "Usa il solo alloggio per la soglia",
-    join: "Raccorda le discontinuità a 41 e 51 m²",
-    floor: "Estendi il minimo a 80,40 m² nella fascia 80–80,40",
-  },
-  7: { lift: "Somma le sottovoci 6 compatibili, salvo k" },
-  8: { kitchen: "Consenti 17 con e", noEH: "Escludi il cumulo di e e h" },
-  9: { either: "Per f basta che manchi una delle due garanzie" },
-  10: {
-    partial:
-      "Permetti percentuali parziali anche per gli importi fissi positivi",
-  },
-  12: {
-    parking: "Posto coperto non chiuso al 80%",
-    veranda: "Verande al 25% (Q-12 invece del valore zero del §4.2)",
-    cap: "Limita lo scoperto usando la mansarda bassa ponderata",
-  },
-  15: { noResidence: "Simula l’aliquota locale anche senza residenza" },
-  16: {
-    extra: "Riduzione al 75% anche per le pertinenze ulteriori",
-    noAnnex: "Niente riduzione al 75% per le pertinenze ammesse",
-  },
-  17: { limitExtension: "Simula il tetto 3+2 in proroga e rinnovo" },
-
-  24: {
-    noStack:
-      "Non cumulare la riduzione del minimo e quella energetica nel limite inferiore",
-  },
-};
 export function Sources() {
-  const { p, patch, offline, advanced } = useApp(),
+  const { offline } = useApp(),
     archive = useArchive(offline),
     [term, search] = useState("");
   const hit = (s) => s.toLowerCase().includes(term.toLowerCase());
@@ -372,75 +256,6 @@ export function Sources() {
       sub="Accordo dal 1° gennaio 2025 · fonti del 15/12/2026 · zona aggiornata con V-01 del 16/12/2026"
     >
       <OfflineCard archive={archive} />
-      {advanced && (
-        <>
-          <Card title="25 questioni normative">
-            <p>
-              22 aperte, 2 parzialmente risolte e Q-25 risolta. Usa le
-              alternative solo per confronto. Le letture interpretative vanno
-              confermate dalle associazioni. Le questioni senza alternativa
-              operativa sono informative.
-            </p>
-            <button
-              onClick={() =>
-                patch({ opts: {}, depositDate: "2025-01-22", renewYears: 4 })
-              }
-            >
-              Ripristina letture prudenti
-            </button>
-            {questions
-              .split(/^## Q-/m)
-              .slice(1)
-              .map((text, i) => {
-                const n = i + 1,
-                  [title, ...body] = text.split("\n"),
-                  opts = Object.entries(alternatives[n] || {});
-                return (
-                  <details key={n}>
-                    <summary>
-                      Q-{title.replaceAll("**", "")}
-                      {opts.some(([k]) => p.opts[k])
-                        ? " · alternativa attiva"
-                        : ""}
-                    </summary>
-                    {opts.map(([k, label]) => (
-                      <Check
-                        key={k}
-                        k={k}
-                        label={label}
-                        obj={p.opts}
-                        on={(v) => patch({ opts: { ...p.opts, [k]: v } })}
-                      />
-                    ))}
-                    {n === 1 && <Link to="imposte">Aliquote annuali</Link>}
-                    {n === 4 && (
-                      <Input
-                        type="date"
-                        k="depositDate"
-                        label="Data deposito da confermare"
-                      />
-                    )}
-                    {n === 5 && <Link to="immobile">Seleziona la zona</Link>}
-                    {n === 22 && (
-                      <Input
-                        k="renewYears"
-                        min={1}
-                        max={20}
-                        step={1}
-                        label="Durata pattuita del rinnovo dopo l’ottavo anno"
-                      />
-                    )}
-                    <MD text={body.join("\n")} />
-                  </details>
-                );
-              })}
-          </Card>
-          <Card title="Altra questione interpretativa · detrazione giovani">
-            <p>{youthNote}</p>
-            <Link to="imposte">Controlla il periodo della pratica</Link>
-          </Card>
-        </>
-      )}
       <Card title="Archivio normativo">
         <Input
           label="Cerca fra 105 regole e 77 documenti"
@@ -502,16 +317,6 @@ export function Sources() {
               ))}
           </details>
         )}
-        <p>
-          12.288 combinazioni concordate, 6.144 compatibili e un contratto
-          libero.{" "}
-          <a download href="./DOCUMENTAZIONE/MATRICE_COMBINAZIONI.tsv">
-            Scarica matrice
-          </a>
-        </p>
-        <a href="./DOCUMENTAZIONE/FONTI_NORMATIVE.md">
-          Inventario e limiti della verifica
-        </a>
       </Card>
     </Page>
   );

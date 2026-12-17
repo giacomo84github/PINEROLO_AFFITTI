@@ -1,5 +1,5 @@
 import React, { createContext, useContext } from "react";
-import { ArrowRight, ChevronDown, BookOpen, TriangleAlert } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { types } from "./model.js";
 import rulesText from "../DOCUMENTAZIONE/MATRICE_REGOLE_NORMATIVE.tsv?raw";
 import catalog from "./data/fonti.json";
@@ -60,32 +60,6 @@ export function Source({ file, children }) {
     </a>
   ) : null;
 }
-export function Rules({ ids }) {
-  const prefixes = ids.split(" ").map((k) => "R-" + k);
-  const list = rules.filter(([k]) =>
-    prefixes.some((prefix) => k.startsWith(prefix)),
-  );
-  return (
-    <details className="rules">
-      <summary>
-        <BookOpen size={16} /> Regole e fonti · {list.length}
-        <ChevronDown size={16} />
-      </summary>
-      {list.map(([id, , name, value, req, ex, source, level, why, q]) => (
-        <article key={id}>
-          <b>
-            {id} · {name}
-          </b>
-          <p>{[value, req, ex, why, q].filter(Boolean).join(" · ")}</p>
-          <small>
-            {level} · {source}
-          </small>
-        </article>
-      ))}
-      <Link to="fonti">Consulta le fonti originali</Link>
-    </details>
-  );
-}
 function DecimalInput({ value, set, min, max, step, money, ...props }) {
   const [draft, edit] = React.useState(null);
   const editValue = String(value).replace(".", ",");
@@ -110,7 +84,7 @@ function DecimalInput({ value, set, min, max, step, money, ...props }) {
         value={text}
         aria-invalid={invalid}
         onFocus={() => {
-          if (draft === null) edit(editValue);
+          if (draft === null) edit(money && editValue === "0" ? "" : editValue);
         }}
         onChange={(event) => {
           let raw = event.target.value.replace(/\s/g, "");
@@ -234,19 +208,6 @@ export function Input({
     </label>
   );
 }
-export function Certificate() {
-  return (
-    <Input
-      k="cert"
-      label="Attestazione di congruità"
-      options={[
-        ["none", "Da acquisire"],
-        ["one", "Una firma"],
-        ["two", "Bilaterale · proprietari e inquilini"],
-      ]}
-    />
-  );
-}
 export function Check(props) {
   return <Input {...props} type="check" />;
 }
@@ -280,99 +241,4 @@ export function Stats({ list }) {
       ))}
     </div>
   );
-}
-export function Table({ head, rows }) {
-  return (
-    <div className="scroll" tabIndex={0}>
-      <table>
-        <thead>
-          <tr>
-            {head.map((h, i) => (
-              <th key={i} scope="col">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(([label, ...row], i) => (
-            <tr key={i}>
-              <th scope="row">{label}</th>
-              {row.map((v, j) => (
-                <td key={j}>{v}</td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-export const messages = {
-  "E-CLASSE": "Seleziona la classe finale documentata.",
-  "E-ARR-HI": "Arredo completo e cucina non si cumulano.",
-  "E-ARR-EH": "Acquisto e arredo completo esclusi insieme nelle opzioni Q-08.",
-  "E-J-SUB": "Per j servono almeno 8 punti e 9 elementi.",
-  "E-BD-CUM": "Scegli tra nuova costruzione e bonus energetico positivo.",
-  "E-C-SOGLIA":
-    "Servono lavori entro 10 anni e spesa superiore a 24 canoni base. Prova con un valore al m² inferiore.",
-  "E-B-ANNI": "La costruzione deve precedere la firma di massimo 8 anni.",
-  "E-E-ARREDO":
-    "Verifica spesa di almeno 5.000 € e acquisto nei 5 anni precedenti.",
-  "E-SERVIZI":
-    "Per il secondo servizio (14) serve il bagno completo (13). Per gli ulteriori servizi (15) servono entrambi. Correggi le dotazioni.",
-  "E-ALT-ELEM": "Dotazioni incompatibili. Scegli una sola alternativa.",
-  "E-FUORI-AMBITO":
-    "Fuori ambito. Verifica comune, categoria, parti e data di stipula.",
-  "E-GARANZIE": "Il bonus f non è compatibile con le garanzie richieste.",
-  "E-RANGE": "Percentuale non ammessa. Controlla i limiti e le opzioni.",
-  "E-CERT":
-    "Servono doppia firma e conferma delle motivazioni e dei documenti.",
-  "E-DEPOSITO": "Deposito massimo di tre mensilità.",
-  "E-SUP": "Inserisci la superficie netta.",
-  "E-VALORE": "Il valore scelto al m² è fuori dall’intervallo.",
-  "E-LIBERO": "Indica il canone mensile del 4+4 in Canoni.",
-  "E-DATE": "Verifica firma, decorrenza e risoluzione.",
-  "E-RENDITA": "Inserisci le rendite catastali in Immobile.",
-  "E-QUOTE": "Verifica le quote dei comproprietari.",
-  "E-DATI": "Verifica i campi evidenziati, le date e i limiti numerici.",
-  "W-ATTESTAZIONE":
-    "Senza attestazione bilaterale i benefici sono a rischio. Cedolare ridotta simulata solo come ipotesi.",
-  "W-IMU":
-    "Senza dichiarazione sostitutiva non si applica l’aliquota comunale agevolata.",
-  "W-RINUNCIA":
-    "Per la cedolare serve la rinuncia espressa agli aggiornamenti o la raccomandata preventiva.",
-  "W-SUP-NONMONO":
-    "Presso 41 e 51 m² una superficie maggiore può dare un canone minore.",
-  "W-APE-ASSENTE":
-    "APE mancante. Riduzione del 5% salvo classe finale documentata o alternativa Q-18. Verifica le sanzioni.",
-  "W-ECCEDENTE":
-    "Eccedenza nulla, possibile restituzione entro sei mesi dalla riconsegna (art. 13 L. 431/98).",
-  "W-INFERIORE":
-    "Fuori fascia. Riporta il canone ai minimi o verifica la riduzione motivata. Benefici a rischio.",
-  "W-RIPARTIRE":
-    "Importo entro i limiti teorici, ma incoerente con le percentuali applicate. Ridistribuisci le maggiorazioni.",
-  "E-ZONA":
-    "Scegli la zona in Immobile e zona per calcolare i canoni concordati.",
-  "W-CERT-BILATERALE":
-    "Necessaria la firma delle associazioni di entrambe le parti per gli elementi o le variazioni selezionati.",
-  "W-CEDOLARE-IMPRESA":
-    "Conduttore professionale. Ammissibilità della cedolare contestata, verificare Q-11.",
-  "W-DATI-SCADUTI":
-    "Aliquote non verificate dal 2027. Si usano le ultime disponibili o quelle inserite manualmente (Q-01).",
-};
-export function Alerts({ codes = [] }) {
-  return [...new Set(codes)].map((k) => (
-    <div
-      key={k}
-      className={
-        "alert " + (k.startsWith("E-") || k === "W-ECCEDENTE" ? "bad" : "")
-      }
-    >
-      <TriangleAlert size={18} />
-      <span>
-        <b>{k}</b> {messages[k]}
-      </span>
-    </div>
-  ));
 }

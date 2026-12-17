@@ -43,24 +43,6 @@ main.guided > * {
 .pathTop {
   flex-wrap: wrap;
 }
-.modes {
-  display: flex;
-  border: 1px solid #d5e0dc;
-  border-radius: 13px;
-  background: #e8efeb;
-  padding: 3px;
-}
-.modes button {
-  min-height: 44px;
-  background: transparent;
-  border: 0;
-  color: #34514e;
-}
-.modes button[aria-pressed="true"] {
-  color: var(--green);
-  box-shadow: 0 1px 5px #1a413421;
-  background: #fff;
-}
 .tracker {
   border: none;
   margin-top: -17px;
@@ -487,10 +469,6 @@ summary {
   .pathTop {
     gap: 4px;
   }
-  .guided .modes button {
-    font-size: 13px;
-    padding: 7px 10px;
-  }
   .guided .homeLink {
     font-size: 13px;
     gap: 6px;
@@ -577,10 +555,6 @@ summary {
   }
   .homeLink svg {
     display: none;
-  }
-  .guided .modes button {
-    padding: 6px 7px;
-    font-size: 12px;
   }
   .guided .card {
     padding: 14px;
